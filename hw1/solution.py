@@ -259,7 +259,7 @@ def create_model(tokenizer, attention_implementation="flash_attention_2"):
     return model
 
 
-def train_model(data_dir, output_dir, attention_implementation):
+def train_model(data_dir, output_dir, attention_implementation, learning_rate):
     wall_start = time.perf_counter()
     output = Path(output_dir)
     output.mkdir(parents=True, exist_ok=False)
@@ -274,7 +274,9 @@ def train_model(data_dir, output_dir, attention_implementation):
     if len(dataset) != manifest["total_rows"]:
         raise ValueError("Loaded Parquet row count differs from the manifest")
     train_dataset, eval_dataset = split_dataset(dataset)
-    actual_training_config = dict(TRAINING_CONFIG, output_dir=str(output.resolve()))
+    actual_training_config = dict(
+        TRAINING_CONFIG, output_dir=str(output.resolve()), learning_rate=learning_rate
+    )
     training_args = TrainingArguments(**actual_training_config)
     set_seed(training_args.seed)
     model = create_model(tokenizer, attention_implementation)
@@ -363,8 +365,11 @@ def main():
     mode.add_argument("--train", action="store_true", help="Train for 900 seconds, then evaluate, save and generate")
     parser.add_argument("--data-dir", type=Path, default=DATA_DIR)
     parser.add_argument("--output-dir", type=Path, default=Path(TRAINING_CONFIG["output_dir"]))
+    parser.add_argument("--learning-rate", type=float, default=TRAINING_CONFIG["learning_rate"])
     parser.add_argument("--attention-implementation", choices=["flash_attention_2", "sdpa"], default="flash_attention_2")
     args = parser.parse_args()
+    if not math.isfinite(args.learning_rate) or args.learning_rate <= 0:
+        parser.error("--learning-rate must be finite and positive")
     if not args.prepare_only and args.output_dir.exists():
         raise FileExistsError(f"Choose a new --output-dir; {args.output_dir} already exists")
     if not (args.data_dir / "manifest.json").exists():
@@ -373,7 +378,7 @@ def main():
         manifest = verify_manifest(args.data_dir)
         print(f"Prepared {manifest['total_rows']} rows in {args.data_dir.resolve()}", flush=True)
         return
-    train_model(args.data_dir, args.output_dir, args.attention_implementation)
+    train_model(args.data_dir, args.output_dir, args.attention_implementation, args.learning_rate)
 
 
 if __name__ == "__main__":

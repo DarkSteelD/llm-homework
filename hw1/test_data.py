@@ -1,7 +1,9 @@
 """Dependency-free CPU checks: python test_data.py (no model or downloads)."""
 
 import ast
+import contextlib
 import importlib.util
+import io
 import json
 import sys
 import tempfile
@@ -63,6 +65,16 @@ solution = load_solution_without_ml_libraries()
 
 
 class DataChecks(unittest.TestCase):
+    def test_invalid_learning_rate_is_rejected_before_data_preparation(self):
+        for value in ["0", "-1", "nan", "inf"]:
+            with self.subTest(value=value), patch.object(sys, "argv", [
+                "solution.py", "--train", "--learning-rate", value
+            ]), patch.object(solution, "prepare_dataset") as prepare, contextlib.redirect_stderr(io.StringIO()):
+                with self.assertRaises(SystemExit) as error:
+                    solution.main()
+                self.assertEqual(error.exception.code, 2)
+                prepare.assert_not_called()
+
     def test_fixed_length_and_eos_is_not_padding(self):
         def tokenizer(texts, **kwargs):
             self.assertEqual(texts, ["short", "long"])
