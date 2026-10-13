@@ -81,6 +81,7 @@ TRAINING_CONFIG: dict[str, Any] = dict(
 RECIPES = {
     "baseline": ("sdpa", {}),
     "batch64": ("sdpa", {"per_device_train_batch_size": 64, "gradient_accumulation_steps": 1}),
+    "batch16": ("sdpa", {"per_device_train_batch_size": 16, "gradient_accumulation_steps": 4}),
     "fa2": ("flash_attention_2", {}),
     "liger": ("sdpa", {"use_liger_kernel": True}),
     "fa2-packing": ("flash_attention_2", {"packing": True}),
@@ -275,7 +276,7 @@ def evaluate(
 
 def main() -> None:
     global DATA, TRAIN_SECONDS, ATTENTION_IMPLEMENTATION
-    parser = argparse.ArgumentParser(description="HW2: unchanged benchmark with six optimization recipes")
+    parser = argparse.ArgumentParser(description="HW2: unchanged benchmark with optimization recipes")
     parser.add_argument("--experiment", choices=RECIPES, default="baseline")
     parser.add_argument("--seconds", type=int, choices=[75, 300], help="Defaults to 300 for baseline and 75 for pilots")
     parser.add_argument("--data-dir", type=Path, default=Path("data/hw2"))

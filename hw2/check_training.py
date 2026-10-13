@@ -44,7 +44,7 @@ def main():
     recipe_config = namespace["experiment_config"]
     attention, resolved = recipe_config("baseline")
     assert attention == "sdpa" and resolved == baseline
-    assert len(namespace["RECIPES"]) == 6
+    assert len(namespace["RECIPES"]) == 7
     permitted_changes = {"output_dir", "per_device_train_batch_size", "gradient_accumulation_steps",
                          "packing", "use_liger_kernel"}
     for recipe in namespace["RECIPES"]:
@@ -61,7 +61,7 @@ def main():
     assert recipe_config("fa2-packing-liger")[1]["packing"]
     assert recipe_config("fa2-packing-liger")[1]["use_liger_kernel"]
     assert baseline["per_device_train_batch_size"] == 32 and not baseline["packing"]
-    print("OK: starter metrics/data/model/config unchanged; all six recipes preserve training invariants")
+    print("OK: starter metrics/data/model/config unchanged; all recipes preserve training invariants")
 
 
 if __name__ == "__main__":
