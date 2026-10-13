@@ -1,0 +1,27 @@
+.DS_Store
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.env
+.env.*
+!.env.example
+
+# Local copies of course materials.
+/source/
+/starter/
+
+# Datasets, model weights and caches; reports and JSON metrics remain trackable.
+data/
+dataset/
+datasets/
+.cache/
+wandb/
+*.parquet
+*.arrow
+*.safetensors
+*.pt
+*.pth
+*.bin
+*.ckpt
+checkpoint-*/
