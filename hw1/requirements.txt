@@ -1,0 +1,6 @@
+# PyTorch 2.6.0 with CUDA is supplied by the GPU environment (not installed here).
+transformers==4.56.2
+datasets==3.6.0
+accelerate==1.6.0
+# Optional for --attention-implementation flash_attention_2 (the default):
+# python -m pip install --no-build-isolation flash-attn==2.7.3
