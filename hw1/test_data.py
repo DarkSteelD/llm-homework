@@ -52,7 +52,7 @@ def load_solution_without_ml_libraries():
     datasets = types.ModuleType("datasets")
     datasets.load_dataset = fake_load_dataset
     modules = {"torch": types.ModuleType("torch"), "datasets": datasets, "transformers": transformers}
-    spec = importlib.util.spec_from_file_location("hw1_solution", ROOT / "your_solution.py")
+    spec = importlib.util.spec_from_file_location("hw1_solution", ROOT / "solution.py")
     module = importlib.util.module_from_spec(spec)
     with patch.dict(sys.modules, modules):
         spec.loader.exec_module(module)
@@ -114,7 +114,7 @@ class DataChecks(unittest.TestCase):
             "hidden_act": "silu", "initializer_range": 0.02,
             "scale_attn_weights": True, "use_cache": True,
         }
-        self.assertEqual(model_config(ROOT / "your_solution.py"), expected_architecture)
+        self.assertEqual(model_config(ROOT / "solution.py"), expected_architecture)
         self.assertEqual(solution.MAX_TRAINING_TIME_SECONDS, 900)
         self.assertEqual(solution.MAX_LENGTH, 512)
         self.assertEqual(solution.VALIDATION_SIZE, 5000)

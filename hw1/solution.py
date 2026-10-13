@@ -32,12 +32,12 @@ LABELS = "labels"
 TOKENIZER_NAME = "ai-forever/rugpt3small_based_on_gpt2"
 TOKENIZER_REVISION = "a9307e696cd3c5b7f953ff4cb19d76a4d81821d5"
 DATASET_REVISION = "b04c8d1ceb2f5cd4588862100d08de323dccfbaa"
-OUTPUT_DIR = "./output_dir"
+DATA_DIR = Path("data/hw1")
 NUM_SHARDS = 32
 VALIDATION_SIZE = 5000
 
 TRAINING_CONFIG = {
-    "output_dir": f"{OUTPUT_DIR}/gpt2-1b-russian",
+    "output_dir": "runs/qwen3-baseline",
     "optim": "adamw_torch_fused",
     "num_train_epochs": 1,
     "per_device_train_batch_size": 16,
@@ -119,7 +119,7 @@ def tokenize_function(examples, tokenizer):
     return encoded
 
 
-def save_as_parquets(ds, output_dir=OUTPUT_DIR, num_shards=NUM_SHARDS):
+def save_as_parquets(ds, output_dir=DATA_DIR, num_shards=NUM_SHARDS):
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
     if list(output_dir.glob("*.parquet")):
@@ -213,7 +213,7 @@ def verify_manifest(data_dir):
     return manifest
 
 
-def load_tokenized_dataset(data_dir=OUTPUT_DIR):
+def load_tokenized_dataset(data_dir=DATA_DIR):
     files = sorted(str(path) for path in Path(data_dir).glob("*.parquet") if path.is_file())
     if not files:
         raise FileNotFoundError(f"No Parquet shards found in {data_dir}")
@@ -361,7 +361,7 @@ def main():
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--prepare-only", action="store_true", help="Tokenize the full dataset without creating a model")
     mode.add_argument("--train", action="store_true", help="Train for 900 seconds, then evaluate, save and generate")
-    parser.add_argument("--data-dir", type=Path, default=Path(OUTPUT_DIR) / "data")
+    parser.add_argument("--data-dir", type=Path, default=DATA_DIR)
     parser.add_argument("--output-dir", type=Path, default=Path(TRAINING_CONFIG["output_dir"]))
     parser.add_argument("--attention-implementation", choices=["flash_attention_2", "sdpa"], default="flash_attention_2")
     args = parser.parse_args()

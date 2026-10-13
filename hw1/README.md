@@ -30,9 +30,9 @@ python hw1/test_data.py
 Для обучения нужны PyTorch 2.6.0 с CUDA, пакеты из `requirements.txt` и FlashAttention 2.7.3. В командах ниже следует указать UUID одной доступной A100 80GB. Каталог результатов должен быть новым.
 
 ```bash
-python hw1/your_solution.py --prepare-only --data-dir data/hw1
-CUDA_VISIBLE_DEVICES=<GPU_UUID> python hw1/your_solution.py --train \
-  --data-dir data/hw1 --output-dir runs/hw1-first \
+python hw1/solution.py --prepare-only --data-dir data/hw1
+CUDA_VISIBLE_DEVICES=<GPU_UUID> python hw1/solution.py --train \
+  --data-dir data/hw1 --output-dir runs/qwen3-baseline \
   --attention-implementation flash_attention_2
 ```
 
