@@ -19,4 +19,4 @@ ENV HF_DISABLE_TELEMETRY=true \
 
 ENV PATH="$PROJECT_ROOT/bin:$PATH" PYTHONPATH="$PROJECT_ROOT:$PYTHONPATH"
 
-COPY train.py communications.ipynb collectives.py check.py ./
+COPY train.py communications.ipynb collectives.py check.py check_training.py ./

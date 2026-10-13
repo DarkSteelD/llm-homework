@@ -1,0 +1,29 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+Packing train dataset:   0%|          | 0/244768 [00:00<?, ? examples/s]Packing train dataset:   4%|▍         | 10000/244768 [00:00<00:02, 93961.58 examples/s]Packing train dataset:   9%|▊         | 21000/244768 [00:00<00:02, 98596.77 examples/s]Packing train dataset:  13%|█▎        | 33000/244768 [00:00<00:02, 99740.66 examples/s]Packing train dataset:  18%|█▊        | 45000/244768 [00:00<00:01, 100313.28 examples/s]Packing train dataset:  23%|██▎       | 57000/244768 [00:00<00:01, 101063.91 examples/s]Packing train dataset:  28%|██▊       | 69000/244768 [00:00<00:01, 101444.39 examples/s]Packing train dataset:  33%|███▎      | 80000/244768 [00:00<00:01, 101401.06 examples/s]Packing train dataset:  39%|███▉      | 95000/244768 [00:00<00:01, 100227.86 examples/s]Packing train dataset:  45%|████▍     | 110000/244768 [00:01<00:01, 98654.32 examples/s]Packing train dataset:  50%|████▉     | 122000/244768 [00:01<00:01, 99330.91 examples/s]Packing train dataset:  55%|█████▍    | 134000/244768 [00:01<00:01, 100039.57 examples/s]Packing train dataset:  60%|█████▉    | 146000/244768 [00:01<00:00, 100363.83 examples/s]Packing train dataset:  65%|██████▍   | 158000/244768 [00:01<00:00, 101763.85 examples/s]Packing train dataset:  69%|██████▉   | 170000/244768 [00:01<00:00, 102027.82 examples/s]Packing train dataset:  74%|███████▍  | 182000/244768 [00:01<00:00, 102786.42 examples/s]Packing train dataset:  79%|███████▉  | 194000/244768 [00:01<00:00, 103352.73 examples/s]Packing train dataset:  84%|████████▍ | 205000/244768 [00:02<00:00, 102648.37 examples/s]Packing train dataset:  89%|████████▊ | 217000/244768 [00:02<00:00, 103055.14 examples/s]Packing train dataset:  94%|█████████▎| 229000/244768 [00:02<00:00, 103709.31 examples/s]Packing train dataset:  98%|█████████▊| 241000/244768 [00:02<00:00, 104087.90 examples/s]Packing train dataset: 100%|██████████| 244768/244768 [00:02<00:00, 94615.14 examples/s] 
+{"step": 10, "elapsed_seconds": 15.324274329468608, "step_seconds": 1.4143834374845028, "target_tokens": 31521, "warmup": true}
+{'loss': 11.2191, 'grad_norm': 2.59375, 'learning_rate': 1.3499999999999998e-05, 'epoch': 0.01451378809869376}
+{"step": 20, "elapsed_seconds": 29.704008964821696, "step_seconds": 1.4302008207887411, "target_tokens": 31779, "warmup": false}
+{'loss': 11.0896, 'grad_norm': 2.8125, 'learning_rate': 2.8499999999999998e-05, 'epoch': 0.02902757619738752}
+{"step": 30, "elapsed_seconds": 44.08842722699046, "step_seconds": 1.4381786677986383, "target_tokens": 32091, "warmup": false}
+{'loss': 10.4473, 'grad_norm': 3.21875, 'learning_rate': 4.3499999999999993e-05, 'epoch': 0.04354136429608128}
+{"step": 40, "elapsed_seconds": 58.4492009896785, "step_seconds": 1.440343625843525, "target_tokens": 32008, "warmup": false}
+{'loss': 9.4218, 'grad_norm': 1.1953125, 'learning_rate': 5.85e-05, 'epoch': 0.05805515239477504}
+{"step": 50, "elapsed_seconds": 72.79674657434225, "step_seconds": 1.441439427435398, "target_tokens": 32081, "warmup": false}
+{'loss': 8.6912, 'grad_norm': 0.9453125, 'learning_rate': 7.35e-05, 'epoch': 0.07256894049346879}
+{'train_runtime': 75.6481, 'train_loss': 10.108239393967848, 'epoch': 0.07547169811320754}
+{
+  "train_seconds": 75.64735859073699,
+  "optimizer_steps": 52,
+  "target_tokens": 1663681,
+  "tokens_per_second_including_warmup": 21992.585478109708,
+  "warmup_steps": 10,
+  "measured_steps": 42,
+  "measured_seconds": 60.32308426126838,
+  "tokens_per_second": 22281.602747275352,
+  "seconds_per_optimizer_step": 1.4362639109825803,
+  "peak_allocated_gib": 40.150208473205566,
+  "peak_reserved_gib": 76.201171875,
+  "validation_loss": 8.312801570973603,
+  "validation_target_tokens": 50694
+}

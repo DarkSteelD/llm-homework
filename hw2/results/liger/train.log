@@ -1,0 +1,33 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+{"step": 10, "elapsed_seconds": 14.513186529278755, "step_seconds": 1.0157660879194736, "target_tokens": 5417, "warmup": true}
+{'loss': 11.2276, 'grad_norm': 5.90625, 'learning_rate': 1.3499999999999998e-05, 'epoch': 0.002614720878546215}
+{"step": 20, "elapsed_seconds": 23.53700003027916, "step_seconds": 1.0494772028177977, "target_tokens": 5687, "warmup": false}
+{'loss': 11.1715, 'grad_norm': 5.78125, 'learning_rate': 2.8499999999999998e-05, 'epoch': 0.00522944175709243}
+{"step": 30, "elapsed_seconds": 32.456468768417835, "step_seconds": 0.8285855613648891, "target_tokens": 5617, "warmup": false}
+{'loss': 10.9338, 'grad_norm': 6.0, 'learning_rate': 4.3499999999999993e-05, 'epoch': 0.007844162635638646}
+{"step": 40, "elapsed_seconds": 40.84932362474501, "step_seconds": 0.7787456195801497, "target_tokens": 5080, "warmup": false}
+{'loss': 10.0834, 'grad_norm': 3.25, 'learning_rate': 5.85e-05, 'epoch': 0.01045888351418486}
+{"step": 50, "elapsed_seconds": 47.83941156230867, "step_seconds": 0.6710674110800028, "target_tokens": 5460, "warmup": false}
+{'loss': 9.0875, 'grad_norm': 1.625, 'learning_rate': 7.35e-05, 'epoch': 0.013073604392731076}
+{"step": 60, "elapsed_seconds": 55.883887246251106, "step_seconds": 0.8759032413363457, "target_tokens": 6316, "warmup": false}
+{'loss': 8.5979, 'grad_norm': 1.09375, 'learning_rate': 8.849999999999998e-05, 'epoch': 0.015688325271277292}
+{"step": 70, "elapsed_seconds": 63.137022273615, "step_seconds": 0.681390443816781, "target_tokens": 6375, "warmup": false}
+{'loss': 8.4641, 'grad_norm': 1.3203125, 'learning_rate': 0.00010349999999999998, 'epoch': 0.018303046149823508}
+{"step": 80, "elapsed_seconds": 70.20593047514558, "step_seconds": 0.5795660093426704, "target_tokens": 5204, "warmup": false}
+{'loss': 8.4435, 'grad_norm': 1.171875, 'learning_rate': 0.0001185, 'epoch': 0.02091776702836972}
+{'train_runtime': 75.6256, 'train_loss': 9.640974549041397, 'epoch': 0.02274807164335207}
+{
+  "train_seconds": 75.62464927695692,
+  "optimizer_steps": 87,
+  "target_tokens": 495177,
+  "tokens_per_second_including_warmup": 6547.825407910779,
+  "warmup_steps": 10,
+  "measured_steps": 77,
+  "measured_seconds": 61.11146274767816,
+  "tokens_per_second": 7162.207879185963,
+  "seconds_per_optimizer_step": 0.7936553603594566,
+  "peak_allocated_gib": 26.832211017608643,
+  "peak_reserved_gib": 28.466796875,
+  "validation_loss": 8.262718266395204,
+  "validation_target_tokens": 50694
+}

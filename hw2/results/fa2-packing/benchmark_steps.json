@@ -1,0 +1,366 @@
+[
+  {
+    "step": 1,
+    "elapsed_seconds": 2.0037431307137012,
+    "step_seconds": 2.0037431307137012,
+    "target_tokens": 31990,
+    "warmup": true
+  },
+  {
+    "step": 2,
+    "elapsed_seconds": 3.43342512473464,
+    "step_seconds": 1.4296819940209389,
+    "target_tokens": 32192,
+    "warmup": true
+  },
+  {
+    "step": 3,
+    "elapsed_seconds": 4.8537748623639345,
+    "step_seconds": 1.4203497376292944,
+    "target_tokens": 31699,
+    "warmup": true
+  },
+  {
+    "step": 4,
+    "elapsed_seconds": 6.28396312892437,
+    "step_seconds": 1.4301882665604353,
+    "target_tokens": 32119,
+    "warmup": true
+  },
+  {
+    "step": 5,
+    "elapsed_seconds": 7.720014976337552,
+    "step_seconds": 1.4360518474131823,
+    "target_tokens": 32141,
+    "warmup": true
+  },
+  {
+    "step": 6,
+    "elapsed_seconds": 9.622891085222363,
+    "step_seconds": 1.9028761088848114,
+    "target_tokens": 32241,
+    "warmup": true
+  },
+  {
+    "step": 7,
+    "elapsed_seconds": 11.043990077450871,
+    "step_seconds": 1.421098992228508,
+    "target_tokens": 31811,
+    "warmup": true
+  },
+  {
+    "step": 8,
+    "elapsed_seconds": 12.471884410828352,
+    "step_seconds": 1.4278943333774805,
+    "target_tokens": 31782,
+    "warmup": true
+  },
+  {
+    "step": 9,
+    "elapsed_seconds": 13.909890891984105,
+    "step_seconds": 1.4380064811557531,
+    "target_tokens": 32090,
+    "warmup": true
+  },
+  {
+    "step": 10,
+    "elapsed_seconds": 15.324274329468608,
+    "step_seconds": 1.4143834374845028,
+    "target_tokens": 31521,
+    "warmup": true
+  },
+  {
+    "step": 11,
+    "elapsed_seconds": 16.763599503785372,
+    "step_seconds": 1.4393251743167639,
+    "target_tokens": 32095,
+    "warmup": false
+  },
+  {
+    "step": 12,
+    "elapsed_seconds": 18.200760120525956,
+    "step_seconds": 1.4371606167405844,
+    "target_tokens": 32104,
+    "warmup": false
+  },
+  {
+    "step": 13,
+    "elapsed_seconds": 19.6355690471828,
+    "step_seconds": 1.4348089266568422,
+    "target_tokens": 31983,
+    "warmup": false
+  },
+  {
+    "step": 14,
+    "elapsed_seconds": 21.075985223054886,
+    "step_seconds": 1.4404161758720875,
+    "target_tokens": 32160,
+    "warmup": false
+  },
+  {
+    "step": 15,
+    "elapsed_seconds": 22.509129947051406,
+    "step_seconds": 1.43314472399652,
+    "target_tokens": 32054,
+    "warmup": false
+  },
+  {
+    "step": 16,
+    "elapsed_seconds": 23.948694568127394,
+    "step_seconds": 1.4395646210759878,
+    "target_tokens": 32102,
+    "warmup": false
+  },
+  {
+    "step": 17,
+    "elapsed_seconds": 25.394892616197467,
+    "step_seconds": 1.4461980480700731,
+    "target_tokens": 32316,
+    "warmup": false
+  },
+  {
+    "step": 18,
+    "elapsed_seconds": 26.837270233780146,
+    "step_seconds": 1.4423776175826788,
+    "target_tokens": 32139,
+    "warmup": false
+  },
+  {
+    "step": 19,
+    "elapsed_seconds": 28.273808144032955,
+    "step_seconds": 1.4365379102528095,
+    "target_tokens": 32160,
+    "warmup": false
+  },
+  {
+    "step": 20,
+    "elapsed_seconds": 29.704008964821696,
+    "step_seconds": 1.4302008207887411,
+    "target_tokens": 31779,
+    "warmup": false
+  },
+  {
+    "step": 21,
+    "elapsed_seconds": 31.13935750350356,
+    "step_seconds": 1.4353485386818647,
+    "target_tokens": 31870,
+    "warmup": false
+  },
+  {
+    "step": 22,
+    "elapsed_seconds": 32.57828998193145,
+    "step_seconds": 1.438932478427887,
+    "target_tokens": 32019,
+    "warmup": false
+  },
+  {
+    "step": 23,
+    "elapsed_seconds": 34.01933382079005,
+    "step_seconds": 1.4410438388586044,
+    "target_tokens": 32104,
+    "warmup": false
+  },
+  {
+    "step": 24,
+    "elapsed_seconds": 35.450306782498956,
+    "step_seconds": 1.4309729617089033,
+    "target_tokens": 31873,
+    "warmup": false
+  },
+  {
+    "step": 25,
+    "elapsed_seconds": 36.89243094809353,
+    "step_seconds": 1.4421241655945778,
+    "target_tokens": 32054,
+    "warmup": false
+  },
+  {
+    "step": 26,
+    "elapsed_seconds": 38.33664550445974,
+    "step_seconds": 1.4442145563662052,
+    "target_tokens": 32106,
+    "warmup": false
+  },
+  {
+    "step": 27,
+    "elapsed_seconds": 39.76136123761535,
+    "step_seconds": 1.4247157331556082,
+    "target_tokens": 31698,
+    "warmup": false
+  },
+  {
+    "step": 28,
+    "elapsed_seconds": 41.2063670810312,
+    "step_seconds": 1.4450058434158564,
+    "target_tokens": 32025,
+    "warmup": false
+  },
+  {
+    "step": 29,
+    "elapsed_seconds": 42.65024855919182,
+    "step_seconds": 1.4438814781606197,
+    "target_tokens": 32120,
+    "warmup": false
+  },
+  {
+    "step": 30,
+    "elapsed_seconds": 44.08842722699046,
+    "step_seconds": 1.4381786677986383,
+    "target_tokens": 32091,
+    "warmup": false
+  },
+  {
+    "step": 31,
+    "elapsed_seconds": 45.52896665222943,
+    "step_seconds": 1.440539425238967,
+    "target_tokens": 32100,
+    "warmup": false
+  },
+  {
+    "step": 32,
+    "elapsed_seconds": 46.962516862899065,
+    "step_seconds": 1.4335502106696367,
+    "target_tokens": 31999,
+    "warmup": false
+  },
+  {
+    "step": 33,
+    "elapsed_seconds": 48.399066960439086,
+    "step_seconds": 1.436550097540021,
+    "target_tokens": 31958,
+    "warmup": false
+  },
+  {
+    "step": 34,
+    "elapsed_seconds": 49.82929748669267,
+    "step_seconds": 1.430230526253581,
+    "target_tokens": 31826,
+    "warmup": false
+  },
+  {
+    "step": 35,
+    "elapsed_seconds": 51.263897808268666,
+    "step_seconds": 1.4346003215759993,
+    "target_tokens": 31984,
+    "warmup": false
+  },
+  {
+    "step": 36,
+    "elapsed_seconds": 52.69886498712003,
+    "step_seconds": 1.434967178851366,
+    "target_tokens": 32152,
+    "warmup": false
+  },
+  {
+    "step": 37,
+    "elapsed_seconds": 54.12627272866666,
+    "step_seconds": 1.4274077415466309,
+    "target_tokens": 31742,
+    "warmup": false
+  },
+  {
+    "step": 38,
+    "elapsed_seconds": 55.56919942982495,
+    "step_seconds": 1.4429267011582851,
+    "target_tokens": 32091,
+    "warmup": false
+  },
+  {
+    "step": 39,
+    "elapsed_seconds": 57.00885736383498,
+    "step_seconds": 1.4396579340100288,
+    "target_tokens": 32065,
+    "warmup": false
+  },
+  {
+    "step": 40,
+    "elapsed_seconds": 58.4492009896785,
+    "step_seconds": 1.440343625843525,
+    "target_tokens": 32008,
+    "warmup": false
+  },
+  {
+    "step": 41,
+    "elapsed_seconds": 59.892663922160864,
+    "step_seconds": 1.4434629324823618,
+    "target_tokens": 32063,
+    "warmup": false
+  },
+  {
+    "step": 42,
+    "elapsed_seconds": 61.335042433813214,
+    "step_seconds": 1.4423785116523504,
+    "target_tokens": 32105,
+    "warmup": false
+  },
+  {
+    "step": 43,
+    "elapsed_seconds": 62.770607840269804,
+    "step_seconds": 1.4355654064565897,
+    "target_tokens": 32047,
+    "warmup": false
+  },
+  {
+    "step": 44,
+    "elapsed_seconds": 64.20752698928118,
+    "step_seconds": 1.4369191490113735,
+    "target_tokens": 32073,
+    "warmup": false
+  },
+  {
+    "step": 45,
+    "elapsed_seconds": 65.63630075007677,
+    "step_seconds": 1.4287737607955933,
+    "target_tokens": 31916,
+    "warmup": false
+  },
+  {
+    "step": 46,
+    "elapsed_seconds": 67.05948359332979,
+    "step_seconds": 1.4231828432530165,
+    "target_tokens": 31736,
+    "warmup": false
+  },
+  {
+    "step": 47,
+    "elapsed_seconds": 68.4939300622791,
+    "step_seconds": 1.434446468949318,
+    "target_tokens": 32005,
+    "warmup": false
+  },
+  {
+    "step": 48,
+    "elapsed_seconds": 69.93259117007256,
+    "step_seconds": 1.4386611077934504,
+    "target_tokens": 32073,
+    "warmup": false
+  },
+  {
+    "step": 49,
+    "elapsed_seconds": 71.35530714690685,
+    "step_seconds": 1.4227159768342972,
+    "target_tokens": 31674,
+    "warmup": false
+  },
+  {
+    "step": 50,
+    "elapsed_seconds": 72.79674657434225,
+    "step_seconds": 1.441439427435398,
+    "target_tokens": 32081,
+    "warmup": false
+  },
+  {
+    "step": 51,
+    "elapsed_seconds": 74.23275231942534,
+    "step_seconds": 1.4360057450830936,
+    "target_tokens": 32007,
+    "warmup": false
+  },
+  {
+    "step": 52,
+    "elapsed_seconds": 75.64735859073699,
+    "step_seconds": 1.4146062713116407,
+    "target_tokens": 31538,
+    "warmup": false
+  }
+]

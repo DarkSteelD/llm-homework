@@ -1,0 +1,30 @@
+{
+  "command": [
+    "/home/dzkhomidov/llm-homework/.venv/bin/python",
+    "-u",
+    "/home/dzkhomidov/llm-homework/code/1ef5b8c9e9b3ea1de3e08b9c088869c4519619fc/hw2/train.py",
+    "--experiment",
+    "baseline",
+    "--seconds",
+    "300",
+    "--data-dir",
+    "/home/dzkhomidov/llm-homework/data/hw2",
+    "--output-dir",
+    "/home/dzkhomidov/llm-homework/runs/hw2-baseline-300-1ef5b8c"
+  ],
+  "source_commit": "1ef5b8c9e9b3ea1de3e08b9c088869c4519619fc",
+  "source_sha256": "c19e567faf5c74c9b02c65d25fa392e57b557f236d7d0d4eeac0dccdeff3235a",
+  "exit_code": 0,
+  "start_unix": 1791917480.4809473,
+  "end_unix": 1791917825.540231,
+  "environment": {
+    "TMPDIR": "/home/dzkhomidov/llm-homework/tmp",
+    "HF_HOME": "/home/dzkhomidov/llm-homework/cache/huggingface",
+    "XDG_CACHE_HOME": "/home/dzkhomidov/llm-homework/cache",
+    "PYTHONUNBUFFERED": "1",
+    "TOKENIZERS_PARALLELISM": "false",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "CUDA_VISIBLE_DEVICES": "GPU-2c8d4008-6550-3a05-50ff-be6e909057e4"
+  }
+}
