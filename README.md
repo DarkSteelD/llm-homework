@@ -12,6 +12,6 @@
 - [ДЗ 1: Pretrain](https://docs.google.com/document/d/1SmVSN7Ku06Q3cgTwZwJGXD7qqi90gc3W/edit)
 - [ДЗ 2: Параллелизм](https://docs.google.com/document/d/1iSkQW1CGczC6W9aODuWpV7fq9mra-EAJXKuZ7qIuTt8/edit)
 
-Решение ДЗ1 — `hw1/solution.py`. Результатов обучения пока нет.
+Решение ДЗ1 — `hw1/solution.py`; метрики, логи и график первого запуска — в `hw1/results/baseline/`.
 
 Репозиторий создан приватным. Перед сдачей потребуется настроить доступ согласно требованиям курса.

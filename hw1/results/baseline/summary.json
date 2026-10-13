@@ -1,0 +1,24 @@
+{
+  "train": {
+    "train_runtime": 900.1609,
+    "train_samples_per_second": 2155.24,
+    "train_steps_per_second": 134.703,
+    "total_flos": 9.846746435813376e+16,
+    "train_loss": 4.962603441193476,
+    "epoch": 0.019257096673099446
+  },
+  "evaluation": {
+    "eval_loss": 4.588307857513428,
+    "eval_runtime": 44.0824,
+    "eval_samples_per_second": 113.424,
+    "eval_steps_per_second": 14.178,
+    "epoch": 0.019257096673099446
+  },
+  "perplexity": 98.32790448430075,
+  "training_elapsed_seconds": 900.5313834957778,
+  "callback_elapsed_seconds": 900.1484973430634,
+  "optimizer_steps": 2335,
+  "train_rows": 1940063,
+  "validation_rows": 5000,
+  "wall_seconds_through_model_save": 1014.4623336289078
+}
