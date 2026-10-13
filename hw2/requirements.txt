@@ -1,0 +1,8 @@
+# PyTorch 2.6.0 + CUDA 12.4 is supplied by the GPU environment / Docker image.
+transformers==4.56.2
+datasets==3.6.0
+accelerate==1.6.0
+trl==0.23.1
+liger-kernel==0.6.2
+jupyterlab==4.4.9
+# Install separately after PyTorch: pip install --no-build-isolation flash-attn==2.7.3
