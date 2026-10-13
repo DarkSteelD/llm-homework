@@ -1,0 +1,476 @@
+{
+  "training_arguments": {
+    "output_dir": "/home/dzkhomidov/llm-homework/runs/qwen3-lr-1e-3",
+    "overwrite_output_dir": false,
+    "do_train": false,
+    "do_eval": false,
+    "do_predict": false,
+    "eval_strategy": "no",
+    "prediction_loss_only": true,
+    "per_device_train_batch_size": 16,
+    "per_device_eval_batch_size": 8,
+    "per_gpu_train_batch_size": null,
+    "per_gpu_eval_batch_size": null,
+    "gradient_accumulation_steps": 1,
+    "eval_accumulation_steps": null,
+    "eval_delay": 0,
+    "torch_empty_cache_steps": null,
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "adam_beta1": 0.9,
+    "adam_beta2": 0.999,
+    "adam_epsilon": 1e-08,
+    "max_grad_norm": 1.0,
+    "num_train_epochs": 1,
+    "max_steps": -1,
+    "lr_scheduler_type": "constant_with_warmup",
+    "lr_scheduler_kwargs": {},
+    "warmup_ratio": 0.0,
+    "warmup_steps": 200,
+    "log_level": "passive",
+    "log_level_replica": "warning",
+    "log_on_each_node": true,
+    "logging_dir": "/home/dzkhomidov/llm-homework/runs/qwen3-lr-1e-3/runs/Oct13_21-15-04_avi-ling-gpu03",
+    "logging_strategy": "steps",
+    "logging_first_step": false,
+    "logging_steps": 10,
+    "logging_nan_inf_filter": true,
+    "save_strategy": "no",
+    "save_steps": 500,
+    "save_total_limit": null,
+    "save_safetensors": true,
+    "save_on_each_node": false,
+    "save_only_model": false,
+    "restore_callback_states_from_checkpoint": false,
+    "no_cuda": false,
+    "use_cpu": false,
+    "use_mps_device": false,
+    "seed": 42,
+    "data_seed": 42,
+    "jit_mode_eval": false,
+    "use_ipex": false,
+    "bf16": true,
+    "fp16": false,
+    "fp16_opt_level": "O1",
+    "half_precision_backend": "auto",
+    "bf16_full_eval": false,
+    "fp16_full_eval": false,
+    "tf32": true,
+    "local_rank": 0,
+    "ddp_backend": null,
+    "tpu_num_cores": null,
+    "tpu_metrics_debug": false,
+    "debug": [],
+    "dataloader_drop_last": false,
+    "eval_steps": null,
+    "dataloader_num_workers": 4,
+    "dataloader_prefetch_factor": null,
+    "past_index": -1,
+    "run_name": null,
+    "disable_tqdm": false,
+    "remove_unused_columns": true,
+    "label_names": null,
+    "load_best_model_at_end": false,
+    "metric_for_best_model": null,
+    "greater_is_better": null,
+    "ignore_data_skip": false,
+    "fsdp": [],
+    "fsdp_min_num_params": 0,
+    "fsdp_config": {
+      "min_num_params": 0,
+      "xla": false,
+      "xla_fsdp_v2": false,
+      "xla_fsdp_grad_ckpt": false
+    },
+    "fsdp_transformer_layer_cls_to_wrap": null,
+    "accelerator_config": {
+      "split_batches": false,
+      "dispatch_batches": null,
+      "even_batches": true,
+      "use_seedable_sampler": true,
+      "non_blocking": false,
+      "gradient_accumulation_kwargs": null
+    },
+    "parallelism_config": null,
+    "deepspeed": null,
+    "label_smoothing_factor": 0.0,
+    "optim": "adamw_torch_fused",
+    "optim_args": null,
+    "adafactor": false,
+    "group_by_length": false,
+    "length_column_name": "length",
+    "report_to": [],
+    "ddp_find_unused_parameters": null,
+    "ddp_bucket_cap_mb": null,
+    "ddp_broadcast_buffers": null,
+    "dataloader_pin_memory": true,
+    "dataloader_persistent_workers": false,
+    "skip_memory_metrics": true,
+    "use_legacy_prediction_loop": false,
+    "push_to_hub": false,
+    "resume_from_checkpoint": null,
+    "hub_model_id": null,
+    "hub_strategy": "every_save",
+    "hub_token": "<HUB_TOKEN>",
+    "hub_private_repo": null,
+    "hub_always_push": false,
+    "hub_revision": null,
+    "gradient_checkpointing": false,
+    "gradient_checkpointing_kwargs": null,
+    "include_inputs_for_metrics": false,
+    "include_for_metrics": [],
+    "eval_do_concat_batches": true,
+    "fp16_backend": "auto",
+    "push_to_hub_model_id": null,
+    "push_to_hub_organization": null,
+    "push_to_hub_token": "<PUSH_TO_HUB_TOKEN>",
+    "mp_parameters": "",
+    "auto_find_batch_size": false,
+    "full_determinism": false,
+    "torchdynamo": null,
+    "ray_scope": "last",
+    "ddp_timeout": 1800,
+    "torch_compile": false,
+    "torch_compile_backend": null,
+    "torch_compile_mode": null,
+    "include_tokens_per_second": false,
+    "include_num_input_tokens_seen": false,
+    "neftune_noise_alpha": null,
+    "optim_target_modules": null,
+    "batch_eval_metrics": false,
+    "eval_on_start": false,
+    "use_liger_kernel": false,
+    "liger_kernel_config": null,
+    "eval_use_gather_object": false,
+    "average_tokens_across_devices": false
+  },
+  "model_config": {
+    "vocab_size": 50257,
+    "max_position_embeddings": 32768,
+    "hidden_size": 2048,
+    "intermediate_size": 8192,
+    "num_hidden_layers": 12,
+    "num_attention_heads": 16,
+    "use_sliding_window": false,
+    "sliding_window": null,
+    "max_window_layers": 28,
+    "num_key_value_heads": 8,
+    "head_dim": 128,
+    "hidden_act": "silu",
+    "initializer_range": 0.02,
+    "rms_norm_eps": 1e-06,
+    "use_cache": true,
+    "rope_theta": 10000.0,
+    "rope_scaling": null,
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "layer_types": [
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention"
+    ],
+    "return_dict": true,
+    "output_hidden_states": false,
+    "torchscript": false,
+    "dtype": null,
+    "pruned_heads": {},
+    "tie_word_embeddings": false,
+    "chunk_size_feed_forward": 0,
+    "is_encoder_decoder": false,
+    "is_decoder": false,
+    "cross_attention_hidden_size": null,
+    "add_cross_attention": false,
+    "tie_encoder_decoder": false,
+    "architectures": null,
+    "finetuning_task": null,
+    "id2label": {
+      "0": "LABEL_0",
+      "1": "LABEL_1"
+    },
+    "label2id": {
+      "LABEL_0": 0,
+      "LABEL_1": 1
+    },
+    "task_specific_params": null,
+    "problem_type": null,
+    "tokenizer_class": null,
+    "prefix": null,
+    "bos_token_id": 1,
+    "pad_token_id": 2,
+    "eos_token_id": 2,
+    "sep_token_id": null,
+    "decoder_start_token_id": null,
+    "max_length": 20,
+    "min_length": 0,
+    "do_sample": false,
+    "early_stopping": false,
+    "num_beams": 1,
+    "num_beam_groups": 1,
+    "diversity_penalty": 0.0,
+    "temperature": 1.0,
+    "top_k": 50,
+    "top_p": 1.0,
+    "typical_p": 1.0,
+    "repetition_penalty": 1.0,
+    "length_penalty": 1.0,
+    "no_repeat_ngram_size": 0,
+    "encoder_no_repeat_ngram_size": 0,
+    "bad_words_ids": null,
+    "num_return_sequences": 1,
+    "output_scores": false,
+    "return_dict_in_generate": false,
+    "forced_bos_token_id": null,
+    "forced_eos_token_id": null,
+    "remove_invalid_values": false,
+    "exponential_decay_length_penalty": null,
+    "suppress_tokens": null,
+    "begin_suppress_tokens": null,
+    "_name_or_path": "",
+    "transformers_version": "4.56.2",
+    "scale_attn_weights": true,
+    "tf_legacy_loss": false,
+    "use_bfloat16": false,
+    "model_type": "qwen3",
+    "output_attentions": false
+  },
+  "model_parameters": 960881664,
+  "attention_implementation": "flash_attention_2",
+  "max_training_time_seconds": 900,
+  "seed": 42,
+  "data_manifest_sha256": "760a6be79e08cc60aa8d3c262657e319672d08393ecd8952cc5b9c3bb3be2344",
+  "data_manifest": {
+    "dataset": "wikimedia/wikipedia",
+    "dataset_config": "20231101.ru",
+    "dataset_revision": "b04c8d1ceb2f5cd4588862100d08de323dccfbaa",
+    "source_fingerprint": "4e96921cfbae4238",
+    "tokenized_fingerprint": "5d3aaf478f9757c5",
+    "tokenizer": "ai-forever/rugpt3small_based_on_gpt2",
+    "tokenizer_revision": "a9307e696cd3c5b7f953ff4cb19d76a4d81821d5",
+    "max_length": 512,
+    "num_shards": 32,
+    "validation_size": 5000,
+    "total_rows": 1945063,
+    "train_rows": 1940063,
+    "validation_rows": 5000,
+    "tokens": {
+      "train": {
+        "input_tokens": 675716393,
+        "target_tokens": 674941691
+      },
+      "validation": {
+        "input_tokens": 2159235,
+        "target_tokens": 2155967
+      }
+    },
+    "files": [
+      {
+        "name": "00000.parquet",
+        "rows": 60784,
+        "sha256": "02e865d00aac9e76a9a6462b7b77695e643b2d1c772e1b8c73087108f2eb4a6b"
+      },
+      {
+        "name": "00001.parquet",
+        "rows": 60784,
+        "sha256": "0592d94586a2f49484039be553938a38270e0c06e4c64b64dd33fb2a77f98c1a"
+      },
+      {
+        "name": "00002.parquet",
+        "rows": 60784,
+        "sha256": "0be98c1797ae9b7b34ce7f151aaf4f2251236d15fc797797450e3bd41700e04f"
+      },
+      {
+        "name": "00003.parquet",
+        "rows": 60784,
+        "sha256": "7c5a25495870e28627403955b92b671e4a7a8bd2b0e338ef18404ce96a8b59be"
+      },
+      {
+        "name": "00004.parquet",
+        "rows": 60784,
+        "sha256": "99eb1bdaf79b04b199f361c475c3caf9e72260df82477392431694dfb53eab59"
+      },
+      {
+        "name": "00005.parquet",
+        "rows": 60784,
+        "sha256": "fb58bb9c59a582af2f11d6692281b451e6723b32e2a9c3f3b8947c0ac6acac95"
+      },
+      {
+        "name": "00006.parquet",
+        "rows": 60784,
+        "sha256": "01bd36e4cc170a4bb45b94a7cad0fd2e16bb70558357728c22c0436667b0b880"
+      },
+      {
+        "name": "00007.parquet",
+        "rows": 60783,
+        "sha256": "513c02724d941bb386d31e7555d0e32de8e20a7b40de822bb5176177d25abb14"
+      },
+      {
+        "name": "00008.parquet",
+        "rows": 60783,
+        "sha256": "8c48b244e9b9c9da06e500862cddbdade237aaaedc139bd8c79543be9986237a"
+      },
+      {
+        "name": "00009.parquet",
+        "rows": 60783,
+        "sha256": "d51ef210a53802516fb0b71a39321c6719ff2d191e88360349e536f3d00d84e2"
+      },
+      {
+        "name": "00010.parquet",
+        "rows": 60783,
+        "sha256": "1e0af4f3901b609bb2d95206e5434a89eacb492c53cda6f7ffd7cef1f9ff31c3"
+      },
+      {
+        "name": "00011.parquet",
+        "rows": 60783,
+        "sha256": "3b6f10122014a0f5bae690f68ac8381c5d8631c25195c5f5299099f545f1abd6"
+      },
+      {
+        "name": "00012.parquet",
+        "rows": 60783,
+        "sha256": "1b29da704cf0fb813fb829472d55d22b0fff7ab1d8817273e4846a95500776aa"
+      },
+      {
+        "name": "00013.parquet",
+        "rows": 60783,
+        "sha256": "7f7ebd18274bd3a0844f964ae4d311ac9b7e681bea8175343f1b061c71cbb0b5"
+      },
+      {
+        "name": "00014.parquet",
+        "rows": 60783,
+        "sha256": "673cc797e749e9279e6c53e54143db0bd02929db28cc0a62569f5ac3f79902ea"
+      },
+      {
+        "name": "00015.parquet",
+        "rows": 60783,
+        "sha256": "d63e5a639e5221b394cadacdea63bee679dd5031b1e03ac4fcabe6e9239ef3d7"
+      },
+      {
+        "name": "00016.parquet",
+        "rows": 60783,
+        "sha256": "dd1e334c35a52e6700034e982926648e2d7a67663b906390df99f71ab6ca4adf"
+      },
+      {
+        "name": "00017.parquet",
+        "rows": 60783,
+        "sha256": "a53ada828d3ab597638edda1a20935f1293f3392b62f3758383cfecb5ad2ab40"
+      },
+      {
+        "name": "00018.parquet",
+        "rows": 60783,
+        "sha256": "c55acdbb033bec99fd0b89199c4097a4742e3ec36f4db1547d28009209a00e97"
+      },
+      {
+        "name": "00019.parquet",
+        "rows": 60783,
+        "sha256": "940b0a813a0f21d104fb1d01bf3f21c7241ce7cae9ee96659fa8669eba91f735"
+      },
+      {
+        "name": "00020.parquet",
+        "rows": 60783,
+        "sha256": "84697df2a4f2acb45acbb0a5e44f39f1188534b33e31ea10a832917ccbe746ba"
+      },
+      {
+        "name": "00021.parquet",
+        "rows": 60783,
+        "sha256": "bf7db240b68c2b65d07fd33c83b176173ad045b075e2633f2372fd80b2778e68"
+      },
+      {
+        "name": "00022.parquet",
+        "rows": 60783,
+        "sha256": "80e51a8232765fe288631f19420dc119478fa751f3009ba582932d4be4103958"
+      },
+      {
+        "name": "00023.parquet",
+        "rows": 60783,
+        "sha256": "9f0bb83a5fc7328e24bf1fb11e2f2a7931b694cc43c6d2eb8f7e6268889d4d91"
+      },
+      {
+        "name": "00024.parquet",
+        "rows": 60783,
+        "sha256": "56ac107e15367ac03cd44e28ca6718c2b6464f90fd019a6ef3da01b2b07f8bb4"
+      },
+      {
+        "name": "00025.parquet",
+        "rows": 60783,
+        "sha256": "0393fcfc7efe6ef49bbae0613574e794bac0c49a58627dee81c2ca22024f5346"
+      },
+      {
+        "name": "00026.parquet",
+        "rows": 60783,
+        "sha256": "5475bd8bb5888a843dba6471d75384c29f9f1de9a71fd6b720f61f544aa096ac"
+      },
+      {
+        "name": "00027.parquet",
+        "rows": 60783,
+        "sha256": "326618e94395ba3a5142a639032742effd047e381f2edd33195c9abdfb849cfd"
+      },
+      {
+        "name": "00028.parquet",
+        "rows": 60783,
+        "sha256": "d2f7a4bd44b2ee72da3e60d533931402ab91e5b64166d0786a2fa302b6e3d28e"
+      },
+      {
+        "name": "00029.parquet",
+        "rows": 60783,
+        "sha256": "3a28ae0b6662d6768175f8b8d181c88722936e4b622b875bce39abb4d9d17b3f"
+      },
+      {
+        "name": "00030.parquet",
+        "rows": 60783,
+        "sha256": "d92d54e488279b37bc525857c12fd20c70a8c229f4d9255f6d8bdedec5943730"
+      },
+      {
+        "name": "00031.parquet",
+        "rows": 60783,
+        "sha256": "763c08b91631c9e11130adbc26c83d984539a5b159d6d4128e681022810c5e0c"
+      }
+    ],
+    "tokenizer_files": [
+      {
+        "name": "merges.txt",
+        "sha256": "bd05ba8658a199897510cd84cd98ec1424c812259db6e03319c33a5bfcac2b90"
+      },
+      {
+        "name": "special_tokens_map.json",
+        "sha256": "e53a361197eef930e9ffc9382610779bd5e0b3ebe421a03dcc5b37f8a8f508e9"
+      },
+      {
+        "name": "tokenizer.json",
+        "sha256": "bace5a9e4a9ef304608936eec1147d02b6735a32479dc7116e9b5f87363f307d"
+      },
+      {
+        "name": "tokenizer_config.json",
+        "sha256": "15667560e6a366438eaebff4259da2bcd6e8edf867aafd791a2cb3b9d5d11013"
+      },
+      {
+        "name": "vocab.json",
+        "sha256": "a7be5387908a52936262a09514bf0a9327ff17981097b6b2225c67120fd905a5"
+      }
+    ]
+  },
+  "source_sha256": "a5a276a59db048b6720a549dcbd08c3948cc4076c8e0c844af2680053f2e6992",
+  "versions": {
+    "torch": "2.6.0+cu124",
+    "transformers": "4.56.2",
+    "datasets": "3.6.0",
+    "accelerate": "1.6.0",
+    "flash-attn": "2.7.3"
+  },
+  "python": "3.11.9",
+  "cuda": "12.4",
+  "cudnn": 90100,
+  "gpu": {
+    "name": "NVIDIA A100 80GB PCIe",
+    "uuid": "2c8d4008-6550-3a05-50ff-be6e909057e4",
+    "memory_bytes": 84974239744
+  },
+  "cuda_visible_devices": "GPU-2c8d4008-6550-3a05-50ff-be6e909057e4"
+}
