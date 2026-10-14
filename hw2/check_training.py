@@ -44,18 +44,22 @@ def main():
     recipe_config = namespace["experiment_config"]
     attention, resolved = recipe_config("baseline")
     assert attention == "sdpa" and resolved == baseline
-    assert len(namespace["RECIPES"]) == 7
+    assert len(namespace["RECIPES"]) == 9
     permitted_changes = {"output_dir", "per_device_train_batch_size", "gradient_accumulation_steps",
-                         "packing", "use_liger_kernel"}
+                         "packing", "padding_free", "use_liger_kernel"}
     for recipe in namespace["RECIPES"]:
         attention, resolved = recipe_config(recipe, Path("results") / recipe)
         changed = {key for key in baseline if baseline[key] != resolved[key]}
         assert changed <= permitted_changes, (recipe, changed)
         assert resolved["per_device_train_batch_size"] * resolved["gradient_accumulation_steps"] == 64
         assert resolved["output_dir"] == str(Path("results") / recipe)
-        if resolved["packing"]:
-            assert attention == "flash_attention_2", "BFD packing requires document-aware FlashAttention"
+        if resolved["packing"] or resolved["padding_free"]:
+            assert attention == "flash_attention_2", "Packing/padding-free requires document-aware FlashAttention"
     assert recipe_config("batch64")[1]["gradient_accumulation_steps"] == 1
+    assert recipe_config("fa2-padding-free")[1]["padding_free"]
+    assert not recipe_config("fa2-padding-free")[1]["packing"]
+    assert recipe_config("fa2-packing-liger-batch64")[1]["per_device_train_batch_size"] == 64
+    assert recipe_config("fa2-packing-liger-batch64")[1]["use_liger_kernel"]
     assert recipe_config("liger")[1]["use_liger_kernel"]
     assert recipe_config("fa2-packing")[1]["packing"]
     assert recipe_config("fa2-packing-liger")[1]["packing"]

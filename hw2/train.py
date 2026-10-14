@@ -83,9 +83,11 @@ RECIPES = {
     "batch64": ("sdpa", {"per_device_train_batch_size": 64, "gradient_accumulation_steps": 1}),
     "batch16": ("sdpa", {"per_device_train_batch_size": 16, "gradient_accumulation_steps": 4}),
     "fa2": ("flash_attention_2", {}),
+    "fa2-padding-free": ("flash_attention_2", {"padding_free": True}),
     "liger": ("sdpa", {"use_liger_kernel": True}),
     "fa2-packing": ("flash_attention_2", {"packing": True}),
     "fa2-packing-liger": ("flash_attention_2", {"packing": True, "use_liger_kernel": True}),
+    "fa2-packing-liger-batch64": ("flash_attention_2", {"packing": True, "use_liger_kernel": True, "per_device_train_batch_size": 64, "gradient_accumulation_steps": 1}),
 }
 
 
@@ -278,12 +280,12 @@ def main() -> None:
     global DATA, TRAIN_SECONDS, ATTENTION_IMPLEMENTATION
     parser = argparse.ArgumentParser(description="HW2: unchanged benchmark with optimization recipes")
     parser.add_argument("--experiment", choices=RECIPES, default="baseline")
-    parser.add_argument("--seconds", type=int, choices=[75, 300], help="Defaults to 300 for baseline and 75 for pilots")
+    parser.add_argument("--seconds", type=int, choices=[75, 300], default=300, help="Training budget in seconds (default: 300)")
     parser.add_argument("--data-dir", type=Path, default=Path("data/hw2"))
     parser.add_argument("--output-dir", type=Path, help="Must be a new directory; use a separate directory for the 300s final")
     cli = parser.parse_args()
     DATA = cli.data_dir
-    TRAIN_SECONDS = cli.seconds if cli.seconds is not None else (300 if cli.experiment == "baseline" else 75)
+    TRAIN_SECONDS = cli.seconds
     ATTENTION_IMPLEMENTATION, training_config = experiment_config(cli.experiment, cli.output_dir)
     training_args = SFTConfig(**training_config)
 
