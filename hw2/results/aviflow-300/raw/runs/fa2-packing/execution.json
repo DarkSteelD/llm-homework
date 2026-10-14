@@ -1,0 +1,36 @@
+{
+  "command": [
+    "/tmp/hw2-aviflow-_swdph0_/venv/bin/python",
+    "-u",
+    "/tmp/hw2-aviflow-_swdph0_/results/train.py",
+    "--experiment",
+    "fa2-packing",
+    "--seconds",
+    "300",
+    "--data-dir",
+    "/tmp/hw2-aviflow-_swdph0_/data/hw2",
+    "--output-dir",
+    "/tmp/hw2-aviflow-_swdph0_/results/runs/fa2-packing"
+  ],
+  "source_commit": "0d715a380539a4b3a1d4924cff392c54b715f639",
+  "source_sha256": "93879788b9fbd1bac4990cab7b0d638895c2402f18ebfda910d39182b413d7e1",
+  "environment": {
+    "TMPDIR": "/tmp/hw2-aviflow-_swdph0_/tmp",
+    "HF_HOME": "/tmp/hw2-aviflow-_swdph0_/hf",
+    "XDG_CACHE_HOME": "/tmp/hw2-aviflow-_swdph0_/cache",
+    "PYTHONUNBUFFERED": "1",
+    "TOKENIZERS_PARALLELISM": "false",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "CUDA_VISIBLE_DEVICES": "0"
+  },
+  "pid": 769,
+  "start_unix": 1791972206.5373554,
+  "end_unix": 1791972546.3057346,
+  "exit_code": 0,
+  "gpu": {
+    "name": "NVIDIA A100 80GB PCIe",
+    "uuid": "15b8d429-5c4e-249a-c502-bb60406e25b9",
+    "memory_bytes": 85093777408
+  }
+}

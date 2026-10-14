@@ -1,0 +1,15 @@
+{
+  "train_seconds": 300.07567605841905,
+  "optimizer_steps": 963,
+  "target_tokens": 5513902,
+  "tokens_per_second_including_warmup": 18375.038165127877,
+  "warmup_steps": 10,
+  "measured_steps": 953,
+  "measured_seconds": 296.3141028638929,
+  "tokens_per_second": 18414.30410251623,
+  "seconds_per_optimizer_step": 0.3109277049988383,
+  "peak_allocated_gib": 15.175484657287598,
+  "peak_reserved_gib": 25.787109375,
+  "validation_loss": 5.15212647065602,
+  "validation_target_tokens": 50694
+}

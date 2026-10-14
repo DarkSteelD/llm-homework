@@ -5,14 +5,14 @@
   "namespace": "students",
   "queue": "default",
   "created_at": "2026-10-14T09:23:14Z",
-  "observed_at": "2026-10-14T09:25:27Z",
-  "observed_pipeline_state": "RUNNING",
+  "observed_at": "2026-10-14T10:31:37Z",
+  "observed_pipeline_state": "SUCCEEDED",
   "benchmark_pod": "experiment-mr54m-system-container-impl-2478003884",
-  "benchmark_pod_phase": "Running",
+  "benchmark_pod_phase": "Succeeded",
   "main_container_ready": true,
   "setup_started_confirmed": true,
   "result_artifact_uri": "s3://linguistics-new/experiment/b8c36727-032f-4457-aa41-60728e651f00/benchmark/c69cc225-aec0-4f3e-a61d-d1bc0f0a1d22/results",
-  "gpu_training_started_confirmed": false,
+  "gpu_training_started_confirmed": true,
   "training_source_commit": "0d715a380539a4b3a1d4924cff392c54b715f639",
   "training_source_sha256": "93879788b9fbd1bac4990cab7b0d638895c2402f18ebfda910d39182b413d7e1",
   "pipeline_repository_commit": "0f1221d9fdbab95ab217f060b7a0956b9931867f",
@@ -31,5 +31,10 @@
     "fa2-packing",
     "fa2-packing-liger"
   ],
-  "results_available": false
+  "results_available": true,
+  "all_eight_succeeded": true,
+  "finished_at": "2026-10-14T10:15:51Z",
+  "artifact_sha256": "b5139cfe468771ab2f55a9b457f7adce9e23d3b8ec69dda14e6f06f79db7bf41",
+  "artifact_bytes": 176987,
+  "raw_files": 66
 }
