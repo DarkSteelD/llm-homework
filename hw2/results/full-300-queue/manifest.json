@@ -1,0 +1,147 @@
+{
+  "source_commit": "0d715a380539a4b3a1d4924cff392c54b715f639",
+  "source_sha256": "93879788b9fbd1bac4990cab7b0d638895c2402f18ebfda910d39182b413d7e1",
+  "runner_sha256": "173d21a0896ea5ddf53f3e3bc7d173ada2939bd4114db643db63f5f356b2abf1",
+  "gpu_uuid": "GPU-2c8d4008-6550-3a05-50ff-be6e909057e4",
+  "environment": {
+    "TMPDIR": "/home/dzkhomidov/llm-homework/tmp",
+    "HF_HOME": "/home/dzkhomidov/llm-homework/cache/huggingface",
+    "XDG_CACHE_HOME": "/home/dzkhomidov/llm-homework/cache",
+    "PYTHONUNBUFFERED": "1",
+    "TOKENIZERS_PARALLELISM": "false",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "CUDA_VISIBLE_DEVICES": "GPU-2c8d4008-6550-3a05-50ff-be6e909057e4"
+  },
+  "remote_runner": "/home/dzkhomidov/llm-homework/queues/hw2-all300-0d715a3.py",
+  "queue_log": "/home/dzkhomidov/llm-homework/logs/hw2-all300-0d715a3.queue.log",
+  "queue_status": "/home/dzkhomidov/llm-homework/logs/hw2-all300-0d715a3.queue.json",
+  "queue_pid_file": "/home/dzkhomidov/llm-homework/logs/hw2-all300-0d715a3.queue.pid",
+  "queue_exit": "/home/dzkhomidov/llm-homework/logs/hw2-all300-0d715a3.queue.exit",
+  "jobs": [
+    {
+      "recipe": "fa2-padding-free",
+      "seconds": 300,
+      "output_dir": "/home/dzkhomidov/llm-homework/runs/hw2-fa2-padding-free-300-0d715a3-retry1",
+      "log": "/home/dzkhomidov/llm-homework/logs/hw2-fa2-padding-free-300-0d715a3-retry1.log",
+      "exit_path": "/home/dzkhomidov/llm-homework/logs/hw2-fa2-padding-free-300-0d715a3-retry1.exit",
+      "command": [
+        "/home/dzkhomidov/llm-homework/.venv/bin/python",
+        "-u",
+        "/home/dzkhomidov/llm-homework/code/0d715a380539a4b3a1d4924cff392c54b715f639/hw2/train.py",
+        "--experiment",
+        "fa2-padding-free",
+        "--seconds",
+        "300",
+        "--data-dir",
+        "/home/dzkhomidov/llm-homework/data/hw2",
+        "--output-dir",
+        "/home/dzkhomidov/llm-homework/runs/hw2-fa2-padding-free-300-0d715a3-retry1"
+      ]
+    },
+    {
+      "recipe": "fa2-packing-liger-batch64",
+      "seconds": 300,
+      "output_dir": "/home/dzkhomidov/llm-homework/runs/hw2-fa2-packing-liger-batch64-300-0d715a3",
+      "log": "/home/dzkhomidov/llm-homework/logs/hw2-fa2-packing-liger-batch64-300-0d715a3.log",
+      "exit_path": "/home/dzkhomidov/llm-homework/logs/hw2-fa2-packing-liger-batch64-300-0d715a3.exit",
+      "command": [
+        "/home/dzkhomidov/llm-homework/.venv/bin/python",
+        "-u",
+        "/home/dzkhomidov/llm-homework/code/0d715a380539a4b3a1d4924cff392c54b715f639/hw2/train.py",
+        "--experiment",
+        "fa2-packing-liger-batch64",
+        "--seconds",
+        "300",
+        "--data-dir",
+        "/home/dzkhomidov/llm-homework/data/hw2",
+        "--output-dir",
+        "/home/dzkhomidov/llm-homework/runs/hw2-fa2-packing-liger-batch64-300-0d715a3"
+      ]
+    },
+    {
+      "recipe": "batch16",
+      "seconds": 300,
+      "output_dir": "/home/dzkhomidov/llm-homework/runs/hw2-batch16-300-0d715a3",
+      "log": "/home/dzkhomidov/llm-homework/logs/hw2-batch16-300-0d715a3.log",
+      "exit_path": "/home/dzkhomidov/llm-homework/logs/hw2-batch16-300-0d715a3.exit",
+      "command": [
+        "/home/dzkhomidov/llm-homework/.venv/bin/python",
+        "-u",
+        "/home/dzkhomidov/llm-homework/code/0d715a380539a4b3a1d4924cff392c54b715f639/hw2/train.py",
+        "--experiment",
+        "batch16",
+        "--seconds",
+        "300",
+        "--data-dir",
+        "/home/dzkhomidov/llm-homework/data/hw2",
+        "--output-dir",
+        "/home/dzkhomidov/llm-homework/runs/hw2-batch16-300-0d715a3"
+      ]
+    },
+    {
+      "recipe": "fa2",
+      "seconds": 300,
+      "output_dir": "/home/dzkhomidov/llm-homework/runs/hw2-fa2-300-0d715a3",
+      "log": "/home/dzkhomidov/llm-homework/logs/hw2-fa2-300-0d715a3.log",
+      "exit_path": "/home/dzkhomidov/llm-homework/logs/hw2-fa2-300-0d715a3.exit",
+      "command": [
+        "/home/dzkhomidov/llm-homework/.venv/bin/python",
+        "-u",
+        "/home/dzkhomidov/llm-homework/code/0d715a380539a4b3a1d4924cff392c54b715f639/hw2/train.py",
+        "--experiment",
+        "fa2",
+        "--seconds",
+        "300",
+        "--data-dir",
+        "/home/dzkhomidov/llm-homework/data/hw2",
+        "--output-dir",
+        "/home/dzkhomidov/llm-homework/runs/hw2-fa2-300-0d715a3"
+      ]
+    },
+    {
+      "recipe": "liger",
+      "seconds": 300,
+      "output_dir": "/home/dzkhomidov/llm-homework/runs/hw2-liger-300-0d715a3",
+      "log": "/home/dzkhomidov/llm-homework/logs/hw2-liger-300-0d715a3.log",
+      "exit_path": "/home/dzkhomidov/llm-homework/logs/hw2-liger-300-0d715a3.exit",
+      "command": [
+        "/home/dzkhomidov/llm-homework/.venv/bin/python",
+        "-u",
+        "/home/dzkhomidov/llm-homework/code/0d715a380539a4b3a1d4924cff392c54b715f639/hw2/train.py",
+        "--experiment",
+        "liger",
+        "--seconds",
+        "300",
+        "--data-dir",
+        "/home/dzkhomidov/llm-homework/data/hw2",
+        "--output-dir",
+        "/home/dzkhomidov/llm-homework/runs/hw2-liger-300-0d715a3"
+      ]
+    },
+    {
+      "recipe": "fa2-packing",
+      "seconds": 300,
+      "output_dir": "/home/dzkhomidov/llm-homework/runs/hw2-fa2-packing-300-0d715a3",
+      "log": "/home/dzkhomidov/llm-homework/logs/hw2-fa2-packing-300-0d715a3.log",
+      "exit_path": "/home/dzkhomidov/llm-homework/logs/hw2-fa2-packing-300-0d715a3.exit",
+      "command": [
+        "/home/dzkhomidov/llm-homework/.venv/bin/python",
+        "-u",
+        "/home/dzkhomidov/llm-homework/code/0d715a380539a4b3a1d4924cff392c54b715f639/hw2/train.py",
+        "--experiment",
+        "fa2-packing",
+        "--seconds",
+        "300",
+        "--data-dir",
+        "/home/dzkhomidov/llm-homework/data/hw2",
+        "--output-dir",
+        "/home/dzkhomidov/llm-homework/runs/hw2-fa2-packing-300-0d715a3"
+      ]
+    }
+  ],
+  "wait_budget_seconds": 7200,
+  "poll_seconds": 30,
+  "stable_free_seconds": 60,
+  "idle_memory_allowance_mib": 1024
+}

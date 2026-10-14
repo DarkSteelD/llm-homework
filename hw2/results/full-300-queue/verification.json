@@ -1,0 +1,157 @@
+{
+  "verified_unix": 1791968599.5349388,
+  "all_six_succeeded": false,
+  "queue_exit_code": 43,
+  "queue_phase": "hold_resource_collision",
+  "processed_attempts": 1,
+  "successful_recipes": [],
+  "failed_attempts": [
+    {
+      "recipe": "fa2-padding-free",
+      "classification": "resource_collision",
+      "exit_code": 1,
+      "completed_steps": 0,
+      "global_step": 0,
+      "summary_present": false,
+      "requested_seconds": 300,
+      "actual_training_duration_seconds": null,
+      "process_elapsed_seconds": 43.75568222999573,
+      "result_valid": false
+    }
+  ],
+  "not_started_recipes": [
+    {
+      "recipe": "fa2-packing-liger-batch64",
+      "seconds": 300,
+      "output_dir": "/home/dzkhomidov/llm-homework/runs/hw2-fa2-packing-liger-batch64-300-0d715a3",
+      "log": "/home/dzkhomidov/llm-homework/logs/hw2-fa2-packing-liger-batch64-300-0d715a3.log",
+      "exit_path": "/home/dzkhomidov/llm-homework/logs/hw2-fa2-packing-liger-batch64-300-0d715a3.exit",
+      "command": [
+        "/home/dzkhomidov/llm-homework/.venv/bin/python",
+        "-u",
+        "/home/dzkhomidov/llm-homework/code/0d715a380539a4b3a1d4924cff392c54b715f639/hw2/train.py",
+        "--experiment",
+        "fa2-packing-liger-batch64",
+        "--seconds",
+        "300",
+        "--data-dir",
+        "/home/dzkhomidov/llm-homework/data/hw2",
+        "--output-dir",
+        "/home/dzkhomidov/llm-homework/runs/hw2-fa2-packing-liger-batch64-300-0d715a3"
+      ]
+    },
+    {
+      "recipe": "batch16",
+      "seconds": 300,
+      "output_dir": "/home/dzkhomidov/llm-homework/runs/hw2-batch16-300-0d715a3",
+      "log": "/home/dzkhomidov/llm-homework/logs/hw2-batch16-300-0d715a3.log",
+      "exit_path": "/home/dzkhomidov/llm-homework/logs/hw2-batch16-300-0d715a3.exit",
+      "command": [
+        "/home/dzkhomidov/llm-homework/.venv/bin/python",
+        "-u",
+        "/home/dzkhomidov/llm-homework/code/0d715a380539a4b3a1d4924cff392c54b715f639/hw2/train.py",
+        "--experiment",
+        "batch16",
+        "--seconds",
+        "300",
+        "--data-dir",
+        "/home/dzkhomidov/llm-homework/data/hw2",
+        "--output-dir",
+        "/home/dzkhomidov/llm-homework/runs/hw2-batch16-300-0d715a3"
+      ]
+    },
+    {
+      "recipe": "fa2",
+      "seconds": 300,
+      "output_dir": "/home/dzkhomidov/llm-homework/runs/hw2-fa2-300-0d715a3",
+      "log": "/home/dzkhomidov/llm-homework/logs/hw2-fa2-300-0d715a3.log",
+      "exit_path": "/home/dzkhomidov/llm-homework/logs/hw2-fa2-300-0d715a3.exit",
+      "command": [
+        "/home/dzkhomidov/llm-homework/.venv/bin/python",
+        "-u",
+        "/home/dzkhomidov/llm-homework/code/0d715a380539a4b3a1d4924cff392c54b715f639/hw2/train.py",
+        "--experiment",
+        "fa2",
+        "--seconds",
+        "300",
+        "--data-dir",
+        "/home/dzkhomidov/llm-homework/data/hw2",
+        "--output-dir",
+        "/home/dzkhomidov/llm-homework/runs/hw2-fa2-300-0d715a3"
+      ]
+    },
+    {
+      "recipe": "liger",
+      "seconds": 300,
+      "output_dir": "/home/dzkhomidov/llm-homework/runs/hw2-liger-300-0d715a3",
+      "log": "/home/dzkhomidov/llm-homework/logs/hw2-liger-300-0d715a3.log",
+      "exit_path": "/home/dzkhomidov/llm-homework/logs/hw2-liger-300-0d715a3.exit",
+      "command": [
+        "/home/dzkhomidov/llm-homework/.venv/bin/python",
+        "-u",
+        "/home/dzkhomidov/llm-homework/code/0d715a380539a4b3a1d4924cff392c54b715f639/hw2/train.py",
+        "--experiment",
+        "liger",
+        "--seconds",
+        "300",
+        "--data-dir",
+        "/home/dzkhomidov/llm-homework/data/hw2",
+        "--output-dir",
+        "/home/dzkhomidov/llm-homework/runs/hw2-liger-300-0d715a3"
+      ]
+    },
+    {
+      "recipe": "fa2-packing",
+      "seconds": 300,
+      "output_dir": "/home/dzkhomidov/llm-homework/runs/hw2-fa2-packing-300-0d715a3",
+      "log": "/home/dzkhomidov/llm-homework/logs/hw2-fa2-packing-300-0d715a3.log",
+      "exit_path": "/home/dzkhomidov/llm-homework/logs/hw2-fa2-packing-300-0d715a3.exit",
+      "command": [
+        "/home/dzkhomidov/llm-homework/.venv/bin/python",
+        "-u",
+        "/home/dzkhomidov/llm-homework/code/0d715a380539a4b3a1d4924cff392c54b715f639/hw2/train.py",
+        "--experiment",
+        "fa2-packing",
+        "--seconds",
+        "300",
+        "--data-dir",
+        "/home/dzkhomidov/llm-homework/data/hw2",
+        "--output-dir",
+        "/home/dzkhomidov/llm-homework/runs/hw2-fa2-packing-300-0d715a3"
+      ]
+    }
+  ],
+  "checks": {
+    "source_commit": true,
+    "source_sha256": true,
+    "runner_sha256": true,
+    "environment": true,
+    "fixed_metadata": true,
+    "exit_marker": true,
+    "completed_steps_match": true
+  },
+  "fixed_fields_match": {
+    "learning_rate": true,
+    "optim": true,
+    "lr_scheduler_type": true,
+    "warmup_steps": true,
+    "bf16": true,
+    "tf32": true,
+    "seed": true,
+    "data_seed": true,
+    "max_length": true,
+    "per_device_train_batch_size": true,
+    "gradient_accumulation_steps": true,
+    "weight_decay": true,
+    "max_steps": true,
+    "dataloader_num_workers": true,
+    "gradient_checkpointing": true,
+    "torch_compile": true,
+    "model_config": true,
+    "versions": true,
+    "gpu": true,
+    "dataset": true,
+    "train_seconds": true
+  },
+  "limitation": "GPU became occupied by foreign vLLM after the final idle guard. No completed training steps or comparable metrics; remaining five jobs were not launched. No processes killed, no GPU switching, no further retries."
+}

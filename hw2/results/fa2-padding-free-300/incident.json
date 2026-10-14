@@ -1,0 +1,33 @@
+{
+  "classification": "resource_collision",
+  "training_result_valid": false,
+  "training_pid": 3985620,
+  "foreign_pid": 3985529,
+  "foreign_owner": "root",
+  "foreign_ppid": 3985514,
+  "foreign_model": "Qwen/Qwen2.5-7B-Instruct",
+  "evidence": {
+    "kind": "resource_collision",
+    "foreign_pids": [
+      3985529
+    ],
+    "observation": {
+      "observed_unix": 1791968522.969487,
+      "compute_apps": [
+        "GPU-2c8d4008-6550-3a05-50ff-be6e909057e4, 3985529, /app/app_cp/app/llm-compression/src/techniques/kv_cache/methods/vllm_env/bin/python, 72758 MiB"
+      ],
+      "pids": [
+        3985529
+      ],
+      "free_mib": 8270,
+      "total_mib": 81920,
+      "idle": false
+    }
+  },
+  "oom_foreign_memory_gib": 71.05,
+  "oom_own_memory_gib": 8.05,
+  "oom_free_mib": 25.19,
+  "oom_request_mib": 30,
+  "queue_exit_code": 43,
+  "completed_steps": 0
+}

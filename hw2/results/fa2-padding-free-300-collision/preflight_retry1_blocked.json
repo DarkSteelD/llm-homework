@@ -1,0 +1,15 @@
+{
+  "classification": "resource_contention_detected_before_retry",
+  "retry_training_started": false,
+  "retry_count": 0,
+  "gpu_uuid": "GPU-2c8d4008-6550-3a05-50ff-be6e909057e4",
+  "foreign_pid": 3967056,
+  "foreign_owner": "root",
+  "foreign_ppid": 2088415,
+  "foreign_variant": "fp8_dynamic_scales",
+  "foreign_memory_mib_at_launch_guard": 3658,
+  "stable_free_seconds_observed": 12,
+  "guard_exit_code": 42,
+  "our_process_created": false,
+  "queue_status": "hold"
+}

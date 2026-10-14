@@ -1,0 +1,57 @@
+{
+  "queue_pid": 3984270,
+  "source_commit": "0d715a380539a4b3a1d4924cff392c54b715f639",
+  "source_sha256": "93879788b9fbd1bac4990cab7b0d638895c2402f18ebfda910d39182b413d7e1",
+  "gpu_uuid": "GPU-2c8d4008-6550-3a05-50ff-be6e909057e4",
+  "seconds_per_job": 300,
+  "phase": "hold_resource_collision",
+  "active": null,
+  "completed": [
+    {
+      "recipe": "fa2-padding-free",
+      "pid": 3985620,
+      "exit_code": 1,
+      "output_dir": "/home/dzkhomidov/llm-homework/runs/hw2-fa2-padding-free-300-0d715a3-retry1",
+      "log": "/home/dzkhomidov/llm-homework/logs/hw2-fa2-padding-free-300-0d715a3-retry1.log",
+      "classification": "resource_collision"
+    }
+  ],
+  "waited_seconds": 60.43147439323366,
+  "max_wait_seconds": 7200,
+  "stable_free_seconds": 60,
+  "poll_seconds": 30,
+  "idle_memory_allowance_mib": 1024,
+  "updated_unix": 1791968536.618326,
+  "pending_recipe": null,
+  "gpu_observation": {
+    "observed_unix": 1791968522.969487,
+    "compute_apps": [
+      "GPU-2c8d4008-6550-3a05-50ff-be6e909057e4, 3985529, /app/app_cp/app/llm-compression/src/techniques/kv_cache/methods/vllm_env/bin/python, 72758 MiB"
+    ],
+    "pids": [
+      3985529
+    ],
+    "free_mib": 8270,
+    "total_mib": 81920,
+    "idle": false
+  },
+  "stable_seconds": 60.213695865124464,
+  "collision": {
+    "kind": "resource_collision",
+    "foreign_pids": [
+      3985529
+    ],
+    "observation": {
+      "observed_unix": 1791968522.969487,
+      "compute_apps": [
+        "GPU-2c8d4008-6550-3a05-50ff-be6e909057e4, 3985529, /app/app_cp/app/llm-compression/src/techniques/kv_cache/methods/vllm_env/bin/python, 72758 MiB"
+      ],
+      "pids": [
+        3985529
+      ],
+      "free_mib": 8270,
+      "total_mib": 81920,
+      "idle": false
+    }
+  }
+}
