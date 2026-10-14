@@ -1,0 +1,16 @@
+{
+  "classification": "resource_collision",
+  "training_result_valid": false,
+  "gpu_uuid": "GPU-2c8d4008-6550-3a05-50ff-be6e909057e4",
+  "our_pid": 3956411,
+  "foreign_pid": 3956886,
+  "foreign_owner": "root",
+  "foreign_ppid": 2088415,
+  "foreign_command": "/app/app_cp/app/llm-compression/src/techniques/kv_cache/methods/vllm_env/bin/python vllm_kv_cache_quant_kq0_capability/kq1_kv_cache_worker.py --model-id Qwen/Qwen2.5-1.5B-Instruct --revision 989aa7980e4cf806f80c7fef2b1adb7bc71aa306 --model-alias qwen25_15b --method kv_cache --download-dir /app/llm-compression/src/techniques/kv_cache/methods/models --num-layers 28 --hidden-size 1536 --intermediate-size 8960 --q-width 1536 --kv-width 256 --warmups 2 --repeats 5 --max-model-len 16384 --variant auto --bits 16 --cache-dtype auto --outdir vllm_kv_cache_quant_kq0_capability/measure_qwen25_15b_auto",
+  "foreign_memory_mib_at_inspection": 73900,
+  "foreign_memory_gib_in_oom_trace": 70.97,
+  "our_memory_gib_in_oom_trace": 8.03,
+  "selected_gpu_free_at_launch_preflight": true,
+  "processes_killed": false,
+  "queue_status": "hold"
+}

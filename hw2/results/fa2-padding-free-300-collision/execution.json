@@ -1,0 +1,30 @@
+{
+  "command": [
+    "/home/dzkhomidov/llm-homework/.venv/bin/python",
+    "-u",
+    "/home/dzkhomidov/llm-homework/code/0d715a380539a4b3a1d4924cff392c54b715f639/hw2/train.py",
+    "--experiment",
+    "fa2-padding-free",
+    "--seconds",
+    "300",
+    "--data-dir",
+    "/home/dzkhomidov/llm-homework/data/hw2",
+    "--output-dir",
+    "/home/dzkhomidov/llm-homework/runs/hw2-fa2-padding-free-300-0d715a3"
+  ],
+  "source_commit": "0d715a380539a4b3a1d4924cff392c54b715f639",
+  "source_sha256": "93879788b9fbd1bac4990cab7b0d638895c2402f18ebfda910d39182b413d7e1",
+  "exit_code": 1,
+  "start_unix": 1791967452.7938323,
+  "end_unix": 1791967496.2132165,
+  "environment": {
+    "TMPDIR": "/home/dzkhomidov/llm-homework/tmp",
+    "HF_HOME": "/home/dzkhomidov/llm-homework/cache/huggingface",
+    "XDG_CACHE_HOME": "/home/dzkhomidov/llm-homework/cache",
+    "PYTHONUNBUFFERED": "1",
+    "TOKENIZERS_PARALLELISM": "false",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "CUDA_VISIBLE_DEVICES": "GPU-2c8d4008-6550-3a05-50ff-be6e909057e4"
+  }
+}
