@@ -25,3 +25,4 @@ wandb/
 *.bin
 *.ckpt
 checkpoint-*/
+/hw3/outputs/full_sft/
