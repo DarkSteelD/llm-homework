@@ -1,0 +1,37 @@
+{
+  "compile_only": true,
+  "submitted": false,
+  "intended_namespace": "students",
+  "custom_priority_queue": "",
+  "source_commit": "0d715a380539a4b3a1d4924cff392c54b715f639",
+  "source_sha256": "93879788b9fbd1bac4990cab7b0d638895c2402f18ebfda910d39182b413d7e1",
+  "aviflow_sdk": "0.3.0.dev121",
+  "recipes": [
+    "baseline",
+    "fa2-padding-free",
+    "fa2-packing-liger-batch64",
+    "batch16",
+    "fa2",
+    "liger",
+    "fa2-packing",
+    "fa2-packing-liger"
+  ],
+  "seconds_per_recipe": 300,
+  "checks": [
+    "Python and embedded preparation compile",
+    "YAML both documents parse; GPU-only selector/shm and native artifact edge",
+    "61 distribution pins match captured training environment",
+    "Source/pins/data defaults losslessly roundtrip",
+    "CPU validator accepts raw metric fixture and rejects failed audit/duplicate/short/UUID mismatch/wrong speed"
+  ],
+  "files_sha256": {
+    "hw2/run_aviflow.py": "26adc8e540f252162ced065a9fcf372faf0bf14d758b43b28fa4be014bc23803",
+    "hw2/aviflow-requirements.txt": "02ec1c108180b5548dfa920c4ccf5e17739de5b4a48c0a7ccb593feeb439c6a3",
+    "hw2/results/aviflow-300/expected_data.json": "f65b947dc9f345f322063d86130ccf051af223e28782cf1575c560fa9184640f",
+    "hw2/results/aviflow-300/pipeline.yaml": "5e9bca5866bf172ae6474caa5d6cf0fd46995efb3375fc253d7a47f9f582ff19"
+  },
+  "limitations": [
+    "Base image setup/network/GPU runtime and native artifact upload remain untested until an authorized submit.",
+    "Synthetic validator fixtures are temporary CPU test data, not measurements."
+  ]
+}

@@ -1,0 +1,529 @@
+# PIPELINE DEFINITION
+# Name: experiment
+# Inputs:
+#    custom_priority_queue: str [Default: '']
+#    expected_data: str [Default: '{"format":"hw2-logical-v1","source_commit":"0d715a380539a4b3a1d4924cff392c54b715f639","source_sha256":"93879788b9fbd1bac4990cab7b0d638895c2402f18ebfda910d39182b413d7e1","datasets_version":"3.6.0","column_order":["input_ids","article_id","paragraph_index"],"algorithm":{"digest":"sha256","row_order":"Dataset iteration order; no sorting/shuffling/normalization","input_ids":"For each row: struct.pack('<I', len(ids)) + each ID encoded as uint32 little-endian; concatenate records across rows","article_id":"For each row: struct.pack('<I', len(article_id.encode('utf-8'))) + exact UTF-8 bytes; concatenate records across rows","paragraph_index":"For each row: struct.pack('<q', paragraph_index), signed int64 little-endian; concatenate records across rows","combined_rows":"For each row: input_ids record + article_id record + paragraph_index record, in column_order; concatenate rows; no extra header","tokenizer_files":"SHA256 of exact saved file bytes, independently for each filename"},"splits":{"train":{"rows":244768,"fingerprint":"7ed67a9b798194a8","features":{"input_ids":{"feature":{"dtype":"int32","_type":"Value"},"_type":"Sequence"},"article_id":{"dtype":"string","_type":"Value"},"paragraph_index":{"dtype":"int64","_type":"Value"}},"columns":["input_ids","article_id","paragraph_index"],"input_tokens":22270215,"min_input_length":33,"max_input_length":512,"sha256":{"input_ids":"601286fb9bbe447ea935782611c421fc7f3bb2f6f3b57893a0f01ade64f6dc71","article_id":"fe7dd70c5afc62168ff73094637615e8a39643c1b5289543dbc0e26166191e7a","paragraph_index":"4ecace8ea6361a53a3b48b2ff0b2723808efa9fb87c5d387504ea50e9e372bfa","combined_rows":"f5d4955440020bb5358c26081f94be1928723567e3b53de10722471e2e048134"}},"validation":{"rows":2928,"fingerprint":"90356f835f384930","features":{"input_ids":{"feature":{"dtype":"int32","_type":"Value"},"_type":"Sequence"},"article_id":{"dtype":"string","_type":"Value"},"paragraph_index":{"dtype":"int64","_type":"Value"}},"columns":["input_ids","article_id","paragraph_index"],"input_tokens":269304,"min_input_length":33,"max_input_length":512,"sha256":{"input_ids":"902063a7f22909782f9a75bd50f4ba92876e3397717047226f7fd3369ed13a94","article_id":"77152aa1877314107dfdd031b59523850bbef85e357515a856b60da655ec8e0e","paragraph_index":"d55b7578bd34431c4847f30c7103ba965561913f3b43456bedee367ce022976e","combined_rows":"7ebf0eb6e08d14195ece39d28189b2fd127e91c93738541acbbc847c30301132"}}},"tokenizer_files":{"merges.txt":{"bytes":1270925,"sha256":"bd05ba8658a199897510cd84cd98ec1424c812259db6e03319c33a5bfcac2b90"},"special_tokens_map.json":{"bytes":574,"sha256":"e53a361197eef930e9ffc9382610779bd5e0b3ebe421a03dcc5b37f8a8f508e9"},"tokenizer.json":{"bytes":5187206,"sha256":"bf63967a23ce498b4b8c776dae8ba6045150c6b05fc83f44e3b81b36c1f70bed"},"tokenizer_config.json":{"bytes":1281,"sha256":"15667560e6a366438eaebff4259da2bcd6e8edf867aafd791a2cb3b9d5d11013"},"vocab.json":{"bytes":1612610,"sha256":"a7be5387908a52936262a09514bf0a9327ff17981097b6b2225c67120fd905a5"}},"fingerprint_note":"Dataset fingerprint is recorded as observed, never replaced. Logical SHA256 values validate content independently of serialization/path metadata."}']
+#    notifications: list [Default: []]
+#    run_priority: str [Default: '']
+#    runtime_pins: str [Default: '"# Exact 61-distribution training snapshot; Aviflow SDK is compile-time only.\n--extra-index-url https://download.pytorch.org/whl/cu124\naccelerate==1.6.0\naiohappyeyeballs==2.7.1\naiohttp==3.14.5\naiosignal==1.4.0\nattrs==26.1.0\ncertifi==2026.7.22\ncharset-normalizer==3.5.2\ndatasets==3.6.0\ndill==0.3.8\neinops==0.8.2\nfilelock==4.1.1\nflash-attn @ https://github.com/Dao-AILab/flash-attention/releases/download/v2.7.3/flash_attn-2.7.3+cu12torch2.6cxx11abiFALSE-cp311-cp311-linux_x86_64.whl\nfrozenlist==1.8.0\nfsspec==2025.3.0\nhf-xet==1.7.0\nhuggingface_hub==0.36.2\nidna==3.20\nJinja2==3.1.6\nliger_kernel==0.6.2\nMarkupSafe==3.0.4\nmpmath==1.3.0\nmultidict==7.1.0\nmultiprocess==0.70.16\nnetworkx==3.6.1\nnumpy==2.4.6\nnvidia-cublas-cu12==12.4.5.8\nnvidia-cuda-cupti-cu12==12.4.127\nnvidia-cuda-nvrtc-cu12==12.4.127\nnvidia-cuda-runtime-cu12==12.4.127\nnvidia-cudnn-cu12==9.1.0.70\nnvidia-cufft-cu12==11.2.1.3\nnvidia-curand-cu12==10.3.5.147\nnvidia-cusolver-cu12==11.6.1.9\nnvidia-cusparse-cu12==12.3.1.170\nnvidia-cusparselt-cu12==0.6.2\nnvidia-nccl-cu12==2.21.5\nnvidia-nvjitlink-cu12==12.4.127\nnvidia-nvtx-cu12==12.4.127\npackaging==26.3\npandas==3.0.6\npropcache==0.5.4\npsutil==7.2.2\npyarrow==26.0.0\npython-dateutil==2.9.0.post0\nPyYAML==6.0.3\nregex==2026.9.29\nrequests==2.34.2\nsafetensors==0.8.0\nsetuptools==80.9.0\nsix==1.17.0\nsympy==1.13.1\ntokenizers==0.22.2\ntorch==2.6.0+cu124\ntqdm==4.70.1\ntransformers==4.56.2\ntriton==3.2.0\ntrl==0.23.1\ntyping_extensions==4.16.0\nurllib3==2.8.0\nxxhash==4.0.1\nyarl==1.25.1\n\n"']
+#    source_code: str [Default: '"import argparse\nimport importlib.metadata\nimport json\nimport math\nimport time\nfrom pathlib import Path\nfrom typing import Any\n\nimport torch\nfrom datasets import Dataset, DatasetDict, load_dataset, load_from_disk\nfrom torch.utils.data import DataLoader\nfrom transformers import (\n    AutoTokenizer,\n    PreTrainedTokenizerBase,\n    Qwen3Config,\n    Qwen3ForCausalLM,\n    Trainer,\n    TrainerCallback,\n    TrainerControl,\n    TrainerState,\n    TrainingArguments,\n    set_seed,\n)\nfrom transformers.utils import ModelOutput\nfrom trl import SFTConfig, SFTTrainer\nfrom trl.trainer.sft_trainer import DataCollatorForLanguageModeling\n\n\nDATA: Path = Path(\"data\")\nTRAIN_SECONDS: float = 300\nATTENTION_IMPLEMENTATION: str = \"sdpa\"\n\nMODEL_CONFIG: dict[str, Any] = dict(\n    hidden_size=2048,\n    num_hidden_layers=12,\n    num_attention_heads=16,\n    num_key_value_heads=8,\n    intermediate_size=8192,\n    head_dim=128,\n    use_cache=False,\n)\n\nTRAINING_CONFIG: dict[str, Any] = dict(\n    output_dir=\"results/baseline\",\n    # \u041d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0438 \u0434\u043b\u044f \u044d\u043a\u0441\u043f\u0435\u0440\u0438\u043c\u0435\u043d\u0442\u043e\u0432.\n    per_device_train_batch_size=32,\n    gradient_accumulation_steps=2,\n    gradient_checkpointing=False,\n    torch_compile=False,\n    use_liger_kernel=False,\n    activation_offloading=False,\n    packing=False,\n    padding_free=False,\n    # \u041e\u0431\u0449\u0438\u0435 \u043f\u0430\u0440\u0430\u043c\u0435\u0442\u0440\u044b \u043e\u0431\u0443\u0447\u0435\u043d\u0438\u044f \u0438 \u0437\u0430\u043c\u0435\u0440\u0430.\n    max_steps=1_000_000,\n    learning_rate=3e-4,\n    lr_scheduler_type=\"constant_with_warmup\",\n    warmup_steps=200,\n    weight_decay=0.01,\n    optim=\"adamw_torch_fused\",\n    bf16=True,\n    tf32=True,\n    gradient_checkpointing_kwargs={\"use_reentrant\": False},\n    packing_strategy=\"bfd\",\n    max_length=512,\n    completion_only_loss=False,\n    loss_type=\"nll\",\n    dataloader_num_workers=2,\n    dataloader_pin_memory=True,\n    logging_steps=10,\n    logging_nan_inf_filter=False,\n    report_to=\"none\",\n    save_strategy=\"no\",\n    eval_strategy=\"no\",\n    seed=42,\n    data_seed=42,\n    disable_tqdm=True,\n)\n\n\nRECIPES = {\n    \"baseline\": (\"sdpa\", {}),\n    \"batch64\": (\"sdpa\", {\"per_device_train_batch_size\": 64, \"gradient_accumulation_steps\": 1}),\n    \"batch16\": (\"sdpa\", {\"per_device_train_batch_size\": 16, \"gradient_accumulation_steps\": 4}),\n    \"fa2\": (\"flash_attention_2\", {}),\n    \"fa2-padding-free\": (\"flash_attention_2\", {\"padding_free\": True}),\n    \"liger\": (\"sdpa\", {\"use_liger_kernel\": True}),\n    \"fa2-packing\": (\"flash_attention_2\", {\"packing\": True}),\n    \"fa2-packing-liger\": (\"flash_attention_2\", {\"packing\": True, \"use_liger_kernel\": True}),\n    \"fa2-packing-liger-batch64\": (\"flash_attention_2\", {\"packing\": True, \"use_liger_kernel\": True, \"per_device_train_batch_size\": 64, \"gradient_accumulation_steps\": 1}),\n}\n\n\ndef experiment_config(experiment: str, output_dir: Path | None = None) -> tuple[str, dict[str, Any]]:\n    attention, overrides = RECIPES[experiment]\n    training_config = dict(TRAINING_CONFIG, **overrides)\n    if output_dir is not None:\n        training_config[\"output_dir\"] = str(output_dir)\n    elif experiment != \"baseline\":\n        training_config[\"output_dir\"] = f\"results/{experiment}\"\n    return attention, training_config\n\n\ndef prepare_data() -> None:\n    tokenizer = AutoTokenizer.from_pretrained(\n        \"ai-forever/rugpt3small_based_on_gpt2\",\n        revision=\"a9307e696cd3c5b7f953ff4cb19d76a4d81821d5\",\n    )\n    tokenizer.pad_token = tokenizer.eos_token\n    source = load_dataset(\n        \"wikimedia/wikipedia\",\n        \"20231101.ru\",\n        split=\"train\",\n        streaming=True,\n        revision=\"b04c8d1ceb2f5cd4588862100d08de323dccfbaa\",\n    )\n    rows: dict[str, list[dict[str, Any]]] = {\"train\": [], \"validation\": []}\n    for index, article in enumerate(source.take(50_500)):\n        split = \"validation\" if index < 500 else \"train\"\n        paragraphs = [\n            p.strip() for p in article[\"text\"].splitlines() if len(p.strip()) >= 80\n        ][:8]\n        if paragraphs:\n            encoded = tokenizer(\n                paragraphs,\n                add_special_tokens=False,\n                truncation=True,\n                max_length=511,\n                return_attention_mask=False,\n            )[\"input_ids\"]\n            for paragraph_index, tokens in enumerate(encoded):\n                if len(tokens) >= 32:\n                    rows[split].append(\n                        dict(\n                            input_ids=tokens + [tokenizer.eos_token_id],\n                            article_id=article[\"id\"],\n                            paragraph_index=paragraph_index,\n                        )\n                    )\n        if (index + 1) % 5000 == 0:\n            print(f\"\u041f\u043e\u0434\u0433\u043e\u0442\u043e\u0432\u043b\u0435\u043d\u043e {index + 1}/50500 \u0441\u0442\u0430\u0442\u0435\u0439\", flush=True)\n    DatasetDict(\n        {name: Dataset.from_list(items) for name, items in rows.items()}\n    ).save_to_disk(str(DATA / \"dataset\"))\n    tokenizer.save_pretrained(DATA / \"tokenizer\")\n\n\nclass CausalCollator(DataCollatorForLanguageModeling):\n    def torch_call(self, examples: list[dict[str, Any]]) -> dict[str, torch.Tensor]:\n        batch = super().torch_call(examples)\n        batch[\"labels\"][:, 0] = -100\n        return batch\n\n\nclass BenchmarkTrainer(SFTTrainer):\n    target_tokens: torch.Tensor\n\n    def compute_loss(\n        self,\n        model: torch.nn.Module,\n        inputs: dict[str, Any],\n        return_outputs: bool = False,\n        num_items_in_batch: torch.Tensor | None = None,\n    ) -> torch.Tensor | tuple[torch.Tensor, ModelOutput]:\n        return Trainer.compute_loss(\n            self,\n            model,\n            inputs,\n            return_outputs=return_outputs,\n            num_items_in_batch=num_items_in_batch,\n        )\n\n    def training_step(\n        self,\n        model: torch.nn.Module,\n        inputs: dict[str, Any],\n        num_items_in_batch: torch.Tensor | None = None,\n    ) -> torch.Tensor:\n        self.target_tokens += inputs[\"labels\"].ne(-100).sum()\n        return super().training_step(model, inputs, num_items_in_batch)\n\n    def log(self, logs: dict[str, float], start_time: float | None = None) -> None:\n        for key in (\"loss\", \"grad_norm\", \"train_loss\"):\n            if key in logs and not math.isfinite(logs[key]):\n                raise FloatingPointError(f\"\u0417\u043d\u0430\u0447\u0435\u043d\u0438\u0435 {key} \u043d\u0435 \u0432\u0430\u043b\u0438\u0434\u043d\u043e\u0435\")\n        logs.pop(\"train_samples_per_second\", None)\n        logs.pop(\"train_steps_per_second\", None)\n        super().log(logs, start_time)\n\n\nclass Benchmark(TrainerCallback):\n    start: float\n    previous_end: float\n    previous_tokens: int\n\n    def __init__(self, trainer: BenchmarkTrainer, seconds: float) -> None:\n        self.trainer, self.seconds = trainer, seconds\n        self.steps: list[dict[str, float | int | bool]] = []\n\n    def on_train_begin(\n        self,\n        args: TrainingArguments,\n        state: TrainerState,\n        control: TrainerControl,\n        **kwargs: Any,\n    ) -> None:\n        torch.cuda.synchronize()\n        torch.cuda.reset_peak_memory_stats()\n        self.start = self.previous_end = time.perf_counter()\n        self.previous_tokens = 0\n\n    def on_step_end(\n        self,\n        args: TrainingArguments,\n        state: TrainerState,\n        control: TrainerControl,\n        **kwargs: Any,\n    ) -> None:\n        torch.cuda.synchronize()\n        now = time.perf_counter()\n        tokens = self.trainer.target_tokens.item()\n        record: dict[str, float | int | bool] = dict(\n            step=state.global_step,\n            elapsed_seconds=now - self.start,\n            step_seconds=now - self.previous_end,\n            target_tokens=tokens - self.previous_tokens,\n            warmup=state.global_step <= 10,\n        )\n        self.steps.append(record)\n        if state.global_step % 10 == 0:\n            print(json.dumps(record), flush=True)\n        self.previous_end, self.previous_tokens = now, tokens\n        if now - self.start >= self.seconds:\n            control.should_training_stop = True\n\n    def summary(self) -> dict[str, float | int | None]:\n        measured = self.steps[10:]\n        duration = sum(step[\"step_seconds\"] for step in measured)\n        tokens = sum(step[\"target_tokens\"] for step in measured)\n        elapsed = self.previous_end - self.start\n        return dict(\n            train_seconds=elapsed,\n            optimizer_steps=len(self.steps),\n            target_tokens=self.previous_tokens,\n            tokens_per_second_including_warmup=self.previous_tokens / elapsed,\n            warmup_steps=10,\n            measured_steps=len(measured),\n            measured_seconds=duration,\n            tokens_per_second=tokens / duration if measured else None,\n            seconds_per_optimizer_step=duration / len(measured) if measured else None,\n            peak_allocated_gib=torch.cuda.max_memory_allocated() / 2**30,\n            peak_reserved_gib=torch.cuda.max_memory_reserved() / 2**30,\n        )\n\n\n@torch.no_grad()\ndef evaluate(\n    model: torch.nn.Module,\n    dataset: Dataset,\n    tokenizer: PreTrainedTokenizerBase,\n) -> dict[str, float | int]:\n    loader = DataLoader(\n        dataset.select_columns([\"input_ids\"]),\n        batch_size=8,\n        collate_fn=CausalCollator(tokenizer.pad_token_id, completion_only_loss=False),\n    )\n    model.eval()\n    loss_sum, tokens = 0.0, 0\n    for batch in loader:\n        batch = {key: value.cuda() for key, value in batch.items()}\n        count = batch[\"labels\"].ne(-100).sum().item()\n        loss_sum += model(**batch).loss.item() * count\n        tokens += count\n    loss = loss_sum / tokens\n\n    return dict(validation_loss=loss, validation_target_tokens=tokens)\n\n\ndef main() -> None:\n    global DATA, TRAIN_SECONDS, ATTENTION_IMPLEMENTATION\n    parser = argparse.ArgumentParser(description=\"HW2: unchanged benchmark with optimization recipes\")\n    parser.add_argument(\"--experiment\", choices=RECIPES, default=\"baseline\")\n    parser.add_argument(\"--seconds\", type=int, choices=[75, 300], default=300, help=\"Training budget in seconds (default: 300)\")\n    parser.add_argument(\"--data-dir\", type=Path, default=Path(\"data/hw2\"))\n    parser.add_argument(\"--output-dir\", type=Path, help=\"Must be a new directory; use a separate directory for the 300s final\")\n    cli = parser.parse_args()\n    DATA = cli.data_dir\n    TRAIN_SECONDS = cli.seconds\n    ATTENTION_IMPLEMENTATION, training_config = experiment_config(cli.experiment, cli.output_dir)\n    training_args = SFTConfig(**training_config)\n\n    if not torch.cuda.is_available() or torch.cuda.device_count() != 1:\n        raise RuntimeError(\"Expose exactly one A100 using CUDA_VISIBLE_DEVICES\")\n    gpu = torch.cuda.get_device_properties(0)\n    if \"A100\" not in gpu.name:\n        raise RuntimeError(f\"Expected an A100, found {gpu.name}\")\n\n    output = Path(training_args.output_dir)\n    output.mkdir(parents=True, exist_ok=False)\n    if not (DATA / \"dataset\").exists():\n        prepare_data()\n    tokenizer = AutoTokenizer.from_pretrained(DATA / \"tokenizer\")\n    dataset = load_from_disk(str(DATA / \"dataset\"))\n\n    set_seed(training_args.seed)\n    config = Qwen3Config(\n        vocab_size=tokenizer.vocab_size,\n        bos_token_id=tokenizer.bos_token_id,\n        eos_token_id=tokenizer.eos_token_id,\n        pad_token_id=tokenizer.pad_token_id,\n        **MODEL_CONFIG,\n    )\n    model = Qwen3ForCausalLM._from_config(\n        config,\n        attn_implementation=ATTENTION_IMPLEMENTATION,\n        torch_dtype=torch.bfloat16,\n    )\n\n    trainer = BenchmarkTrainer(\n        model=model,\n        args=training_args,\n        train_dataset=dataset[\"train\"],\n        processing_class=tokenizer,\n        data_collator=(\n            None\n            if training_args.packing or training_args.padding_free\n            else CausalCollator(tokenizer.pad_token_id)\n        ),\n    )\n    trainer.target_tokens = torch.zeros((), dtype=torch.int64, device=\"cuda\")\n    benchmark = Benchmark(trainer, TRAIN_SECONDS)\n    trainer.add_callback(benchmark)\n\n    versions = {}\n    for package in (\"torch\", \"transformers\", \"datasets\", \"accelerate\", \"trl\", \"liger-kernel\", \"flash-attn\"):\n        try:\n            versions[package] = importlib.metadata.version(package)\n        except importlib.metadata.PackageNotFoundError:\n            versions[package] = None\n    actual_config = dict(\n        experiment=cli.experiment,\n        train_seconds=TRAIN_SECONDS,\n        data_dir=str(DATA.resolve()),\n        training_arguments=training_args.to_dict(),\n        model_config=model.config.to_dict(),\n        attention_implementation=model.config._attn_implementation,\n        effective_padding_free=trainer.padding_free,\n        seed=training_args.seed,\n        versions=versions,\n        cuda=torch.version.cuda,\n        gpu=dict(name=gpu.name, uuid=str(gpu.uuid), memory_bytes=gpu.total_memory),\n        dataset={name: dict(rows=len(split), fingerprint=split._fingerprint) for name, split in dataset.items()},\n    )\n    (output / \"actual_config.json\").write_text(json.dumps(actual_config, indent=2) + \"\\n\")\n    try:\n        trainer.train()\n    finally:\n        trainer.save_state()\n        (output / \"benchmark_steps.json\").write_text(json.dumps(benchmark.steps, indent=2) + \"\\n\")\n    summary = benchmark.summary()\n    summary.update(\n        evaluate(trainer.model, dataset[\"validation\"].select(range(512)), tokenizer)\n    )\n    (output / \"summary.json\").write_text(json.dumps(summary, indent=2) + \"\\n\")\n    print(json.dumps(summary, indent=2), flush=True)\n\n\nif __name__ == \"__main__\":\n    main()\n"']
+#    source_sha256: str [Default: '93879788b9fbd1bac4990cab7b0d638895c2402f18ebfda910d39182b413d7e1']
+components:
+  comp-benchmark:
+    executorLabel: exec-benchmark
+    inputDefinitions:
+      parameters:
+        expected_data:
+          parameterType: STRING
+        runtime_pins:
+          parameterType: STRING
+        source_code:
+          parameterType: STRING
+        source_sha256:
+          parameterType: STRING
+    outputDefinitions:
+      artifacts:
+        results:
+          artifactType:
+            schemaTitle: system.Artifact
+            schemaVersion: 0.0.1
+      parameters:
+        Output:
+          parameterType: STRING
+  comp-validate:
+    executorLabel: exec-validate
+    inputDefinitions:
+      artifacts:
+        results:
+          artifactType:
+            schemaTitle: system.Artifact
+            schemaVersion: 0.0.1
+deploymentSpec:
+  executors:
+    exec-benchmark:
+      container:
+        args:
+        - --executor_input
+        - '{{$}}'
+        - --function_to_execute
+        - benchmark
+        command:
+        - sh
+        - -c
+        - "\nif ! [ -x \"$(command -v pip)\" ]; then\n    python3 -m ensurepip ||\
+          \ python3 -m ensurepip --user || apt-get install python3-pip\nfi\n\nPIP_DISABLE_PIP_VERSION_CHECK=1\
+          \ python3 -m pip install --quiet --no-warn-script-location --index-url https://pypi.k.avito.ru/pypi/\
+          \ --extra-index-url http://pypi.org/simple --trusted-host https://pypi.k.avito.ru/pypi/\
+          \ --trusted-host http://pypi.org/simple 'kfp==2.14.6' '--no-deps' 'typing-extensions>=3.7.4,<5;\
+          \ python_version<\"3.9\"' && \"$0\" \"$@\"\n"
+        - sh
+        - -ec
+        - 'program_path=$(mktemp -d)
+
+
+          printf "%s" "$0" > "$program_path/ephemeral_component.py"
+
+          _KFP_RUNTIME=true python3 -m kfp.dsl.executor_main                         --component_module_path                         "$program_path/ephemeral_component.py"                         "$@"
+
+          '
+        - "\nimport kfp\nfrom kfp import dsl\nfrom kfp.dsl import *\nfrom typing import\
+          \ *\n\ndef benchmark(source_code: str, source_sha256: str, runtime_pins:\
+          \ str,\n              expected_data: str, results: Output[Artifact]) ->\
+          \ str:\n    import hashlib\n    import json\n    import os\n    from pathlib\
+          \ import Path\n    import subprocess\n    import sys\n    import tarfile\n\
+          \    import tempfile\n    import time\n    import traceback\n\n    scratch\
+          \ = Path(tempfile.mkdtemp(prefix=\"hw2-aviflow-\"))\n    bundle = scratch\
+          \ / \"results\"\n    bundle.mkdir()\n    (bundle / \"logs\").mkdir()\n \
+          \   (bundle / \"runs\").mkdir()\n    recipes = [\"baseline\", \"fa2-padding-free\"\
+          , \"fa2-packing-liger-batch64\", \"batch16\",\n               \"fa2\", \"\
+          liger\", \"fa2-packing\", \"fa2-packing-liger\"]\n    audit = dict(all_eight_succeeded=False,\
+          \ source_commit=\"0d715a380539a4b3a1d4924cff392c54b715f639\",\n        \
+          \         source_sha256=source_sha256, recipes=recipes, runs=[])\n    env\
+          \ = dict(os.environ, TMPDIR=str(scratch / \"tmp\"), HF_HOME=str(scratch\
+          \ / \"hf\"),\n               XDG_CACHE_HOME=str(scratch / \"cache\"), PYTHONUNBUFFERED=\"\
+          1\",\n               TOKENIZERS_PARALLELISM=\"false\", OMP_NUM_THREADS=\"\
+          1\", OPENBLAS_NUM_THREADS=\"1\",\n               PIP_INDEX_URL=\"https://pypi.org/simple\"\
+          , PIP_NO_INPUT=\"1\")\n    env.setdefault(\"CUDA_VISIBLE_DEVICES\", \"0\"\
+          )\n    for directory in (env[\"TMPDIR\"], env[\"HF_HOME\"], env[\"XDG_CACHE_HOME\"\
+          ]):\n        Path(directory).mkdir()\n    recorded_env = {key: env[key]\
+          \ for key in (\"TMPDIR\", \"HF_HOME\", \"XDG_CACHE_HOME\", \"PYTHONUNBUFFERED\"\
+          ,\n                    \"TOKENIZERS_PARALLELISM\", \"OMP_NUM_THREADS\",\
+          \ \"OPENBLAS_NUM_THREADS\", \"CUDA_VISIBLE_DEVICES\")}\n    try:\n     \
+          \   source_code, runtime_pins = json.loads(source_code), json.loads(runtime_pins)\n\
+          \        assert sys.version_info[:2] == (3, 11), sys.version\n        assert\
+          \ hashlib.sha256(source_code.encode()).hexdigest() == source_sha256\n  \
+          \      assert source_sha256 == \"93879788b9fbd1bac4990cab7b0d638895c2402f18ebfda910d39182b413d7e1\"\
+          \n        source = bundle / \"train.py\"\n        source.write_text(source_code)\n\
+          \        (bundle / \"requirements.txt\").write_text(runtime_pins)\n    \
+          \    (bundle / \"expected_data.json\").write_text(expected_data)\n     \
+          \   python = scratch / \"venv/bin/python\"\n        print(\"SETUP: fresh\
+          \ Python 3.11 environment and exact runtime pins\", flush=True)\n      \
+          \  with (bundle / \"logs/setup.log\").open(\"x\") as log:\n            subprocess.run([sys.executable,\
+          \ \"-m\", \"venv\", str(scratch / \"venv\")], env=env,\n               \
+          \            stdout=log, stderr=subprocess.STDOUT, check=True)\n       \
+          \     subprocess.run([str(python), \"-m\", \"pip\", \"install\", \"--disable-pip-version-check\"\
+          ,\n                            \"--no-cache-dir\", \"-r\", str(bundle /\
+          \ \"requirements.txt\")], env=env,\n                           stdout=log,\
+          \ stderr=subprocess.STDOUT, check=True)\n            subprocess.run([str(python),\
+          \ \"-m\", \"pip\", \"check\"], env=env,\n                           stdout=log,\
+          \ stderr=subprocess.STDOUT, check=True)\n        # This process exits before\
+          \ training, releasing its CUDA preflight context.\n        preparation =\
+          \ r'''\nfrom array import array\nimport hashlib, importlib.metadata, importlib.util,\
+          \ json, os\nfrom pathlib import Path\nimport struct, sys\nimport torch\n\
+          from flash_attn import flash_attn_func\nfrom datasets import load_from_disk\n\
+          \nbundle, data = map(Path, sys.argv[1:])\nexpected = json.loads((bundle\
+          \ / \"expected_data.json\").read_text())\npins = {}\nfor line in (bundle\
+          \ / \"requirements.txt\").read_text().splitlines():\n    line = line.strip()\n\
+          \    if not line or line.startswith((\"#\", \"--\")):\n        continue\n\
+          \    if \" @ \" in line:\n        name, url = line.split(\" @ \", 1)\n \
+          \       assert name == \"flash-attn\" and url == \"https://github.com/Dao-AILab/flash-attention/releases/download/v2.7.3/flash_attn-2.7.3+cu12torch2.6cxx11abiFALSE-cp311-cp311-linux_x86_64.whl\"\
+          \n        version = \"2.7.3\"\n    else:\n        name, version = line.split(\"\
+          ==\")\n    assert name not in pins\n    pins[name] = version\nassert len(pins)\
+          \ == 61\nversions = {name: importlib.metadata.version(name) for name in\
+          \ pins}\nassert versions == pins, {name: (pins[name], versions[name]) for\
+          \ name in pins if pins[name] != versions[name]}\nassert sys.version_info[:2]\
+          \ == (3, 11)\nassert torch.__version__ == \"2.6.0+cu124\" and torch.version.cuda\
+          \ == \"12.4\"\nassert torch._C._GLIBCXX_USE_CXX11_ABI is False\nassert torch.cuda.is_available()\
+          \ and torch.cuda.device_count() == 1\ngpu = torch.cuda.get_device_properties(0)\n\
+          assert \"A100\" in gpu.name and gpu.total_memory >= 79 * 2**30\nhardware\
+          \ = dict(name=gpu.name, uuid=str(gpu.uuid), memory_bytes=gpu.total_memory)\n\
+          q = torch.randn(1, 4, 2, 128, device=\"cuda\", dtype=torch.bfloat16)\nattention\
+          \ = flash_attn_func(q, q, q, causal=True)\ntorch.cuda.synchronize()\nassert\
+          \ attention.shape == q.shape and torch.isfinite(attention).all().item()\n\
+          (bundle / \"runtime.json\").write_text(json.dumps(dict(python=sys.version,\
+          \ versions=versions,\n    cuda=torch.version.cuda, cxx11_abi=torch._C._GLIBCXX_USE_CXX11_ABI,\
+          \ gpu=hardware), indent=2))\nspec = importlib.util.spec_from_file_location(\"\
+          hw2_train\", bundle / \"train.py\")\nmodule = importlib.util.module_from_spec(spec)\n\
+          spec.loader.exec_module(module)\ndata.mkdir(parents=True, exist_ok=False)\n\
+          module.DATA = data\nmodule.prepare_data()\ndataset = load_from_disk(str(data\
+          \ / \"dataset\"))\ncolumns = [\"input_ids\", \"article_id\", \"paragraph_index\"\
+          ]\nobserved = {}\nfor name, split in dataset.items():\n    assert split.column_names\
+          \ == columns\n    hashes = {key: hashlib.sha256() for key in columns + [\"\
+          combined_rows\"]}\n    rows = tokens = 0\n    for batch in split.iter(batch_size=1024):\n\
+          \        for ids, article, paragraph in zip(batch[\"input_ids\"], batch[\"\
+          article_id\"], batch[\"paragraph_index\"], strict=True):\n            packed\
+          \ = array(\"I\", ids)\n            assert packed.itemsize == 4 and isinstance(article,\
+          \ str) and isinstance(paragraph, int)\n            if sys.byteorder != \"\
+          little\":\n                packed.byteswap()\n            a = struct.pack(\"\
+          <I\", len(ids)) + packed.tobytes()\n            encoded = article.encode(\"\
+          utf-8\")\n            b = struct.pack(\"<I\", len(encoded)) + encoded\n\
+          \            c = struct.pack(\"<q\", paragraph)\n            for key, record\
+          \ in zip(columns + [\"combined_rows\"], [a, b, c, a + b + c]):\n       \
+          \         hashes[key].update(record)\n            rows += 1\n          \
+          \  tokens += len(ids)\n    actual = dict(rows=rows, fingerprint=split._fingerprint,\
+          \ features=split.features.to_dict(),\n                  columns=split.column_names,\
+          \ input_tokens=tokens,\n                  sha256={key: value.hexdigest()\
+          \ for key, value in hashes.items()})\n    observed[name] = actual\n    for\
+          \ key, value in actual.items():\n        assert value == expected[\"splits\"\
+          ][name][key], (name, key, value, expected[\"splits\"][name][key])\nassert\
+          \ set(observed) == set(expected[\"splits\"])\ntokenizer = {p.name: dict(bytes=p.stat().st_size,\
+          \ sha256=hashlib.sha256(p.read_bytes()).hexdigest())\n             for p\
+          \ in sorted((data / \"tokenizer\").iterdir()) if p.is_file()}\nassert tokenizer\
+          \ == expected[\"tokenizer_files\"], \"Tokenizer bytes changed\"\n(bundle\
+          \ / \"prepared_data.json\").write_text(json.dumps(dict(splits=observed,\
+          \ tokenizer_files=tokenizer,\n    verified=True), indent=2))\nprint(\"PASS:\
+          \ exact runtime, A100, all columns/order, counts/fingerprints and tokenizer\
+          \ files\", flush=True)\n'''\n        (bundle / \"prepare_and_verify.py\"\
+          ).write_text(preparation)\n        data = scratch / \"data/hw2\"\n     \
+          \   print(\"PREPARATION: pinned Wikipedia/tokenizer, exact content verification\"\
+          , flush=True)\n        with (bundle / \"logs/preparation.log\").open(\"\
+          x\") as log:\n            subprocess.run([str(python), \"-u\", str(bundle\
+          \ / \"prepare_and_verify.py\"), str(bundle), str(data)],\n             \
+          \              env=env, stdout=log, stderr=subprocess.STDOUT, check=True)\n\
+          \        hardware = json.loads((bundle / \"runtime.json\").read_text())[\"\
+          gpu\"]\n        uuid = \"GPU-\" + hardware[\"uuid\"].removeprefix(\"GPU-\"\
+          )\n        audit.update(gpu=hardware, data_verified=True, runtime_verified=True)\n\
+          \        baseline = None\n        for recipe in recipes:\n            output\
+          \ = bundle / \"runs\" / recipe\n            log_path = bundle / \"logs\"\
+          \ / (recipe + \".log\")\n            assert not output.exists() and not\
+          \ log_path.exists()\n            guard = subprocess.run([\"nvidia-smi\"\
+          , \"-i\", uuid, \"--query-compute-apps=pid\",\n                        \
+          \            \"--format=csv,noheader,nounits\"], text=True, capture_output=True,\
+          \ check=True)\n            assert not guard.stdout.strip(), \"Assigned GPU\
+          \ has another compute process: \" + guard.stdout\n            command =\
+          \ [str(python), \"-u\", str(source), \"--experiment\", recipe, \"--seconds\"\
+          , \"300\",\n                       \"--data-dir\", str(data), \"--output-dir\"\
+          , str(output)]\n            started = time.time()\n            with log_path.open(\"\
+          x\") as log:\n                process = subprocess.Popen(command, env=env,\
+          \ cwd=scratch, stdout=log, stderr=subprocess.STDOUT)\n                print(\"\
+          START\", recipe, \"PID\", process.pid, \"LOG\", log_path, flush=True)\n\
+          \                code = process.wait()\n            output.mkdir(parents=True,\
+          \ exist_ok=True)\n            execution = dict(command=command, source_commit=audit[\"\
+          source_commit\"], source_sha256=source_sha256,\n                       \
+          \      environment=recorded_env, pid=process.pid, start_unix=started, end_unix=time.time(),\n\
+          \                             exit_code=code, gpu=hardware)\n          \
+          \  (output / \"execution.json\").write_text(json.dumps(execution, indent=2))\n\
+          \            (output / \"exit_code.txt\").write_text(str(code) + \"\\n\"\
+          )\n            item = dict(recipe=recipe, exit_code=code, succeeded=False)\n\
+          \            try:\n                assert code == 0, \"Training process\
+          \ failed\"\n                summary = json.loads((output / \"summary.json\"\
+          ).read_text())\n                actual = json.loads((output / \"actual_config.json\"\
+          ).read_text())\n                steps = json.loads((output / \"benchmark_steps.json\"\
+          ).read_text())\n                trainer = json.loads((output / \"trainer_state.json\"\
+          ).read_text())\n                assert summary[\"train_seconds\"] >= 300\
+          \ and actual[\"train_seconds\"] == 300\n                assert summary[\"\
+          optimizer_steps\"] == len(steps) == trainer[\"global_step\"]\n         \
+          \       assert summary[\"validation_target_tokens\"] == 50694\n        \
+          \        assert actual[\"gpu\"] == hardware\n                expected =\
+          \ json.loads(expected_data)\n                assert actual[\"dataset\"]\
+          \ == {name: {key: value[key] for key in (\"rows\", \"fingerprint\")}\n \
+          \                                            for name, value in expected[\"\
+          splits\"].items()}\n                fixed = dict(actual[\"training_arguments\"\
+          ])\n                for key in (\"output_dir\", \"logging_dir\", \"per_device_train_batch_size\"\
+          , \"gradient_accumulation_steps\",\n                            \"packing\"\
+          , \"padding_free\", \"use_liger_kernel\"):\n                    fixed.pop(key)\n\
+          \                signature = dict(arguments=fixed, model=actual[\"model_config\"\
+          ], versions=actual[\"versions\"], gpu=actual[\"gpu\"])\n               \
+          \ if baseline is None:\n                    assert recipe == \"baseline\"\
+          \n                    baseline = signature\n                assert signature\
+          \ == baseline, \"Fixed training conditions changed\"\n                item.update(succeeded=True,\
+          \ summary=summary)\n            except Exception as error:\n           \
+          \     item[\"error\"] = repr(error)\n            audit[\"runs\"].append(item)\n\
+          \            print(\"END\", json.dumps(item), flush=True)\n        audit[\"\
+          all_eight_succeeded\"] = len(audit[\"runs\"]) == 8 and all(run[\"succeeded\"\
+          ] for run in audit[\"runs\"])\n    except Exception:\n        audit[\"error\"\
+          ] = traceback.format_exc()\n        print(audit[\"error\"], flush=True)\n\
+          \    finally:\n        (bundle / \"audit.json\").write_text(json.dumps(audit,\
+          \ indent=2))\n        destination = Path(results.path)\n        destination.parent.mkdir(parents=True,\
+          \ exist_ok=True)\n        with destination.open(\"xb\") as stream:\n   \
+          \         with tarfile.open(fileobj=stream, mode=\"w:gz\") as archive:\n\
+          \                archive.add(bundle, arcname=\"results\")\n    return json.dumps(dict(all_eight_succeeded=audit[\"\
+          all_eight_succeeded\"], completed=len(audit[\"runs\"])))\n\n"
+        image: registry.k.avito.ru/avito/python:3.11.10-deb
+        resources:
+          accelerator:
+            count: '1'
+            resourceCount: '1'
+            resourceType: nvidia.com/gpu
+            type: nvidia.com/gpu
+          cpuLimit: 8.0
+          cpuRequest: 8.0
+          memoryLimit: 65.536
+          memoryRequest: 65.536
+          resourceCpuLimit: 8000m
+          resourceCpuRequest: 8000m
+          resourceMemoryLimit: 65536M
+          resourceMemoryRequest: 65536M
+    exec-validate:
+      container:
+        args:
+        - --executor_input
+        - '{{$}}'
+        - --function_to_execute
+        - validate
+        command:
+        - sh
+        - -c
+        - "\nif ! [ -x \"$(command -v pip)\" ]; then\n    python3 -m ensurepip ||\
+          \ python3 -m ensurepip --user || apt-get install python3-pip\nfi\n\nPIP_DISABLE_PIP_VERSION_CHECK=1\
+          \ python3 -m pip install --quiet --no-warn-script-location --index-url https://pypi.k.avito.ru/pypi/\
+          \ --extra-index-url http://pypi.org/simple --trusted-host https://pypi.k.avito.ru/pypi/\
+          \ --trusted-host http://pypi.org/simple 'kfp==2.14.6' '--no-deps' 'typing-extensions>=3.7.4,<5;\
+          \ python_version<\"3.9\"' && \"$0\" \"$@\"\n"
+        - sh
+        - -ec
+        - 'program_path=$(mktemp -d)
+
+
+          printf "%s" "$0" > "$program_path/ephemeral_component.py"
+
+          _KFP_RUNTIME=true python3 -m kfp.dsl.executor_main                         --component_module_path                         "$program_path/ephemeral_component.py"                         "$@"
+
+          '
+        - "\nimport kfp\nfrom kfp import dsl\nfrom kfp.dsl import *\nfrom typing import\
+          \ *\n\ndef validate(results: Input[Artifact]):\n    import json\n    import\
+          \ math\n    import tarfile\n\n    with tarfile.open(results.path, \"r:gz\"\
+          ) as archive:\n        def read(path):\n            return json.load(archive.extractfile(\"\
+          results/\" + path))\n\n        audit = read(\"audit.json\")\n        assert\
+          \ audit[\"all_eight_succeeded\"], audit\n        assert len(audit[\"runs\"\
+          ]) == 8\n        required = [\"baseline\", \"fa2-padding-free\", \"fa2-packing-liger-batch64\"\
+          , \"batch16\",\n                    \"fa2\", \"liger\", \"fa2-packing\"\
+          , \"fa2-packing-liger\"]\n        assert audit[\"recipes\"] == [run[\"recipe\"\
+          ] for run in audit[\"runs\"]] == required\n        uuids = set()\n     \
+          \   for run in audit[\"runs\"]:\n            prefix = \"runs/\" + run[\"\
+          recipe\"] + \"/\"\n            execution, actual, summary = [read(prefix\
+          \ + name + \".json\")\n                                          for name\
+          \ in (\"execution\", \"actual_config\", \"summary\")]\n            steps,\
+          \ state = read(prefix + \"benchmark_steps.json\"), read(prefix + \"trainer_state.json\"\
+          )\n            assert run[\"succeeded\"] and run[\"exit_code\"] == execution[\"\
+          exit_code\"] == 0\n            assert summary[\"train_seconds\"] >= 300\
+          \ and actual[\"train_seconds\"] == 300\n            assert actual[\"experiment\"\
+          ] == run[\"recipe\"]\n            assert len(steps) == summary[\"optimizer_steps\"\
+          ] == state[\"global_step\"]\n            assert math.isclose(summary[\"\
+          train_seconds\"], steps[-1][\"elapsed_seconds\"], rel_tol=1e-12)\n     \
+          \       assert summary[\"target_tokens\"] == sum(step[\"target_tokens\"\
+          ] for step in steps)\n            measured = steps[10:]\n            assert\
+          \ measured and summary[\"validation_target_tokens\"] == 50694\n        \
+          \    speed = sum(step[\"target_tokens\"] for step in measured) / sum(step[\"\
+          step_seconds\"] for step in measured)\n            assert math.isfinite(speed)\
+          \ and math.isclose(summary[\"tokens_per_second\"], speed, rel_tol=1e-12)\n\
+          \            assert math.isfinite(summary[\"validation_loss\"])\n      \
+          \      assert actual[\"gpu\"] == execution[\"gpu\"] == audit[\"gpu\"]\n\
+          \            assert execution[\"source_sha256\"] == audit[\"source_sha256\"\
+          ]\n            uuids.add(actual[\"gpu\"][\"uuid\"])\n        assert len(uuids)\
+          \ == 1\n    print(\"PASS: eight successful 300s runs, one GPU UUID, raw\
+          \ benchmark metrics verified\")\n\n"
+        image: registry.k.avito.ru/avito/python:3.11.10-deb
+        resources:
+          cpuLimit: 1.0
+          cpuRequest: 1.0
+          memoryLimit: 1.024
+          memoryRequest: 1.024
+          resourceCpuLimit: 1000m
+          resourceCpuRequest: 1000m
+          resourceMemoryLimit: 1024M
+          resourceMemoryRequest: 1024M
+pipelineInfo:
+  name: experiment
+root:
+  dag:
+    tasks:
+      benchmark:
+        cachingOptions: {}
+        componentRef:
+          name: comp-benchmark
+        inputs:
+          parameters:
+            expected_data:
+              componentInputParameter: expected_data
+            runtime_pins:
+              componentInputParameter: runtime_pins
+            source_code:
+              componentInputParameter: source_code
+            source_sha256:
+              componentInputParameter: source_sha256
+        taskInfo:
+          name: benchmark
+      validate:
+        cachingOptions: {}
+        componentRef:
+          name: comp-validate
+        dependentTasks:
+        - benchmark
+        inputs:
+          artifacts:
+            results:
+              taskOutputArtifact:
+                outputArtifactKey: results
+                producerTask: benchmark
+        taskInfo:
+          name: validate
+  inputDefinitions:
+    parameters:
+      custom_priority_queue:
+        defaultValue: ''
+        isOptional: true
+        parameterType: STRING
+      expected_data:
+        defaultValue: '{"format":"hw2-logical-v1","source_commit":"0d715a380539a4b3a1d4924cff392c54b715f639","source_sha256":"93879788b9fbd1bac4990cab7b0d638895c2402f18ebfda910d39182b413d7e1","datasets_version":"3.6.0","column_order":["input_ids","article_id","paragraph_index"],"algorithm":{"digest":"sha256","row_order":"Dataset
+          iteration order; no sorting/shuffling/normalization","input_ids":"For each
+          row: struct.pack(''<I'', len(ids)) + each ID encoded as uint32 little-endian;
+          concatenate records across rows","article_id":"For each row: struct.pack(''<I'',
+          len(article_id.encode(''utf-8''))) + exact UTF-8 bytes; concatenate records
+          across rows","paragraph_index":"For each row: struct.pack(''<q'', paragraph_index),
+          signed int64 little-endian; concatenate records across rows","combined_rows":"For
+          each row: input_ids record + article_id record + paragraph_index record,
+          in column_order; concatenate rows; no extra header","tokenizer_files":"SHA256
+          of exact saved file bytes, independently for each filename"},"splits":{"train":{"rows":244768,"fingerprint":"7ed67a9b798194a8","features":{"input_ids":{"feature":{"dtype":"int32","_type":"Value"},"_type":"Sequence"},"article_id":{"dtype":"string","_type":"Value"},"paragraph_index":{"dtype":"int64","_type":"Value"}},"columns":["input_ids","article_id","paragraph_index"],"input_tokens":22270215,"min_input_length":33,"max_input_length":512,"sha256":{"input_ids":"601286fb9bbe447ea935782611c421fc7f3bb2f6f3b57893a0f01ade64f6dc71","article_id":"fe7dd70c5afc62168ff73094637615e8a39643c1b5289543dbc0e26166191e7a","paragraph_index":"4ecace8ea6361a53a3b48b2ff0b2723808efa9fb87c5d387504ea50e9e372bfa","combined_rows":"f5d4955440020bb5358c26081f94be1928723567e3b53de10722471e2e048134"}},"validation":{"rows":2928,"fingerprint":"90356f835f384930","features":{"input_ids":{"feature":{"dtype":"int32","_type":"Value"},"_type":"Sequence"},"article_id":{"dtype":"string","_type":"Value"},"paragraph_index":{"dtype":"int64","_type":"Value"}},"columns":["input_ids","article_id","paragraph_index"],"input_tokens":269304,"min_input_length":33,"max_input_length":512,"sha256":{"input_ids":"902063a7f22909782f9a75bd50f4ba92876e3397717047226f7fd3369ed13a94","article_id":"77152aa1877314107dfdd031b59523850bbef85e357515a856b60da655ec8e0e","paragraph_index":"d55b7578bd34431c4847f30c7103ba965561913f3b43456bedee367ce022976e","combined_rows":"7ebf0eb6e08d14195ece39d28189b2fd127e91c93738541acbbc847c30301132"}}},"tokenizer_files":{"merges.txt":{"bytes":1270925,"sha256":"bd05ba8658a199897510cd84cd98ec1424c812259db6e03319c33a5bfcac2b90"},"special_tokens_map.json":{"bytes":574,"sha256":"e53a361197eef930e9ffc9382610779bd5e0b3ebe421a03dcc5b37f8a8f508e9"},"tokenizer.json":{"bytes":5187206,"sha256":"bf63967a23ce498b4b8c776dae8ba6045150c6b05fc83f44e3b81b36c1f70bed"},"tokenizer_config.json":{"bytes":1281,"sha256":"15667560e6a366438eaebff4259da2bcd6e8edf867aafd791a2cb3b9d5d11013"},"vocab.json":{"bytes":1612610,"sha256":"a7be5387908a52936262a09514bf0a9327ff17981097b6b2225c67120fd905a5"}},"fingerprint_note":"Dataset
+          fingerprint is recorded as observed, never replaced. Logical SHA256 values
+          validate content independently of serialization/path metadata."}'
+        parameterType: STRING
+      notifications:
+        defaultValue: []
+        isOptional: true
+        parameterType: LIST
+      run_priority:
+        defaultValue: ''
+        isOptional: true
+        parameterType: STRING
+      runtime_pins:
+        defaultValue: '"# Exact 61-distribution training snapshot; Aviflow SDK is
+          compile-time only.\n--extra-index-url https://download.pytorch.org/whl/cu124\naccelerate==1.6.0\naiohappyeyeballs==2.7.1\naiohttp==3.14.5\naiosignal==1.4.0\nattrs==26.1.0\ncertifi==2026.7.22\ncharset-normalizer==3.5.2\ndatasets==3.6.0\ndill==0.3.8\neinops==0.8.2\nfilelock==4.1.1\nflash-attn
+          @ https://github.com/Dao-AILab/flash-attention/releases/download/v2.7.3/flash_attn-2.7.3+cu12torch2.6cxx11abiFALSE-cp311-cp311-linux_x86_64.whl\nfrozenlist==1.8.0\nfsspec==2025.3.0\nhf-xet==1.7.0\nhuggingface_hub==0.36.2\nidna==3.20\nJinja2==3.1.6\nliger_kernel==0.6.2\nMarkupSafe==3.0.4\nmpmath==1.3.0\nmultidict==7.1.0\nmultiprocess==0.70.16\nnetworkx==3.6.1\nnumpy==2.4.6\nnvidia-cublas-cu12==12.4.5.8\nnvidia-cuda-cupti-cu12==12.4.127\nnvidia-cuda-nvrtc-cu12==12.4.127\nnvidia-cuda-runtime-cu12==12.4.127\nnvidia-cudnn-cu12==9.1.0.70\nnvidia-cufft-cu12==11.2.1.3\nnvidia-curand-cu12==10.3.5.147\nnvidia-cusolver-cu12==11.6.1.9\nnvidia-cusparse-cu12==12.3.1.170\nnvidia-cusparselt-cu12==0.6.2\nnvidia-nccl-cu12==2.21.5\nnvidia-nvjitlink-cu12==12.4.127\nnvidia-nvtx-cu12==12.4.127\npackaging==26.3\npandas==3.0.6\npropcache==0.5.4\npsutil==7.2.2\npyarrow==26.0.0\npython-dateutil==2.9.0.post0\nPyYAML==6.0.3\nregex==2026.9.29\nrequests==2.34.2\nsafetensors==0.8.0\nsetuptools==80.9.0\nsix==1.17.0\nsympy==1.13.1\ntokenizers==0.22.2\ntorch==2.6.0+cu124\ntqdm==4.70.1\ntransformers==4.56.2\ntriton==3.2.0\ntrl==0.23.1\ntyping_extensions==4.16.0\nurllib3==2.8.0\nxxhash==4.0.1\nyarl==1.25.1\n\n"'
+        parameterType: STRING
+      source_code:
+        defaultValue: '"import argparse\nimport importlib.metadata\nimport json\nimport
+          math\nimport time\nfrom pathlib import Path\nfrom typing import Any\n\nimport
+          torch\nfrom datasets import Dataset, DatasetDict, load_dataset, load_from_disk\nfrom
+          torch.utils.data import DataLoader\nfrom transformers import (\n    AutoTokenizer,\n    PreTrainedTokenizerBase,\n    Qwen3Config,\n    Qwen3ForCausalLM,\n    Trainer,\n    TrainerCallback,\n    TrainerControl,\n    TrainerState,\n    TrainingArguments,\n    set_seed,\n)\nfrom
+          transformers.utils import ModelOutput\nfrom trl import SFTConfig, SFTTrainer\nfrom
+          trl.trainer.sft_trainer import DataCollatorForLanguageModeling\n\n\nDATA:
+          Path = Path(\"data\")\nTRAIN_SECONDS: float = 300\nATTENTION_IMPLEMENTATION:
+          str = \"sdpa\"\n\nMODEL_CONFIG: dict[str, Any] = dict(\n    hidden_size=2048,\n    num_hidden_layers=12,\n    num_attention_heads=16,\n    num_key_value_heads=8,\n    intermediate_size=8192,\n    head_dim=128,\n    use_cache=False,\n)\n\nTRAINING_CONFIG:
+          dict[str, Any] = dict(\n    output_dir=\"results/baseline\",\n    # \u041d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0438
+          \u0434\u043b\u044f \u044d\u043a\u0441\u043f\u0435\u0440\u0438\u043c\u0435\u043d\u0442\u043e\u0432.\n    per_device_train_batch_size=32,\n    gradient_accumulation_steps=2,\n    gradient_checkpointing=False,\n    torch_compile=False,\n    use_liger_kernel=False,\n    activation_offloading=False,\n    packing=False,\n    padding_free=False,\n    #
+          \u041e\u0431\u0449\u0438\u0435 \u043f\u0430\u0440\u0430\u043c\u0435\u0442\u0440\u044b
+          \u043e\u0431\u0443\u0447\u0435\u043d\u0438\u044f \u0438 \u0437\u0430\u043c\u0435\u0440\u0430.\n    max_steps=1_000_000,\n    learning_rate=3e-4,\n    lr_scheduler_type=\"constant_with_warmup\",\n    warmup_steps=200,\n    weight_decay=0.01,\n    optim=\"adamw_torch_fused\",\n    bf16=True,\n    tf32=True,\n    gradient_checkpointing_kwargs={\"use_reentrant\":
+          False},\n    packing_strategy=\"bfd\",\n    max_length=512,\n    completion_only_loss=False,\n    loss_type=\"nll\",\n    dataloader_num_workers=2,\n    dataloader_pin_memory=True,\n    logging_steps=10,\n    logging_nan_inf_filter=False,\n    report_to=\"none\",\n    save_strategy=\"no\",\n    eval_strategy=\"no\",\n    seed=42,\n    data_seed=42,\n    disable_tqdm=True,\n)\n\n\nRECIPES
+          = {\n    \"baseline\": (\"sdpa\", {}),\n    \"batch64\": (\"sdpa\", {\"per_device_train_batch_size\":
+          64, \"gradient_accumulation_steps\": 1}),\n    \"batch16\": (\"sdpa\", {\"per_device_train_batch_size\":
+          16, \"gradient_accumulation_steps\": 4}),\n    \"fa2\": (\"flash_attention_2\",
+          {}),\n    \"fa2-padding-free\": (\"flash_attention_2\", {\"padding_free\":
+          True}),\n    \"liger\": (\"sdpa\", {\"use_liger_kernel\": True}),\n    \"fa2-packing\":
+          (\"flash_attention_2\", {\"packing\": True}),\n    \"fa2-packing-liger\":
+          (\"flash_attention_2\", {\"packing\": True, \"use_liger_kernel\": True}),\n    \"fa2-packing-liger-batch64\":
+          (\"flash_attention_2\", {\"packing\": True, \"use_liger_kernel\": True,
+          \"per_device_train_batch_size\": 64, \"gradient_accumulation_steps\": 1}),\n}\n\n\ndef
+          experiment_config(experiment: str, output_dir: Path | None = None) -> tuple[str,
+          dict[str, Any]]:\n    attention, overrides = RECIPES[experiment]\n    training_config
+          = dict(TRAINING_CONFIG, **overrides)\n    if output_dir is not None:\n        training_config[\"output_dir\"]
+          = str(output_dir)\n    elif experiment != \"baseline\":\n        training_config[\"output_dir\"]
+          = f\"results/{experiment}\"\n    return attention, training_config\n\n\ndef
+          prepare_data() -> None:\n    tokenizer = AutoTokenizer.from_pretrained(\n        \"ai-forever/rugpt3small_based_on_gpt2\",\n        revision=\"a9307e696cd3c5b7f953ff4cb19d76a4d81821d5\",\n    )\n    tokenizer.pad_token
+          = tokenizer.eos_token\n    source = load_dataset(\n        \"wikimedia/wikipedia\",\n        \"20231101.ru\",\n        split=\"train\",\n        streaming=True,\n        revision=\"b04c8d1ceb2f5cd4588862100d08de323dccfbaa\",\n    )\n    rows:
+          dict[str, list[dict[str, Any]]] = {\"train\": [], \"validation\": []}\n    for
+          index, article in enumerate(source.take(50_500)):\n        split = \"validation\"
+          if index < 500 else \"train\"\n        paragraphs = [\n            p.strip()
+          for p in article[\"text\"].splitlines() if len(p.strip()) >= 80\n        ][:8]\n        if
+          paragraphs:\n            encoded = tokenizer(\n                paragraphs,\n                add_special_tokens=False,\n                truncation=True,\n                max_length=511,\n                return_attention_mask=False,\n            )[\"input_ids\"]\n            for
+          paragraph_index, tokens in enumerate(encoded):\n                if len(tokens)
+          >= 32:\n                    rows[split].append(\n                        dict(\n                            input_ids=tokens
+          + [tokenizer.eos_token_id],\n                            article_id=article[\"id\"],\n                            paragraph_index=paragraph_index,\n                        )\n                    )\n        if
+          (index + 1) % 5000 == 0:\n            print(f\"\u041f\u043e\u0434\u0433\u043e\u0442\u043e\u0432\u043b\u0435\u043d\u043e
+          {index + 1}/50500 \u0441\u0442\u0430\u0442\u0435\u0439\", flush=True)\n    DatasetDict(\n        {name:
+          Dataset.from_list(items) for name, items in rows.items()}\n    ).save_to_disk(str(DATA
+          / \"dataset\"))\n    tokenizer.save_pretrained(DATA / \"tokenizer\")\n\n\nclass
+          CausalCollator(DataCollatorForLanguageModeling):\n    def torch_call(self,
+          examples: list[dict[str, Any]]) -> dict[str, torch.Tensor]:\n        batch
+          = super().torch_call(examples)\n        batch[\"labels\"][:, 0] = -100\n        return
+          batch\n\n\nclass BenchmarkTrainer(SFTTrainer):\n    target_tokens: torch.Tensor\n\n    def
+          compute_loss(\n        self,\n        model: torch.nn.Module,\n        inputs:
+          dict[str, Any],\n        return_outputs: bool = False,\n        num_items_in_batch:
+          torch.Tensor | None = None,\n    ) -> torch.Tensor | tuple[torch.Tensor,
+          ModelOutput]:\n        return Trainer.compute_loss(\n            self,\n            model,\n            inputs,\n            return_outputs=return_outputs,\n            num_items_in_batch=num_items_in_batch,\n        )\n\n    def
+          training_step(\n        self,\n        model: torch.nn.Module,\n        inputs:
+          dict[str, Any],\n        num_items_in_batch: torch.Tensor | None = None,\n    )
+          -> torch.Tensor:\n        self.target_tokens += inputs[\"labels\"].ne(-100).sum()\n        return
+          super().training_step(model, inputs, num_items_in_batch)\n\n    def log(self,
+          logs: dict[str, float], start_time: float | None = None) -> None:\n        for
+          key in (\"loss\", \"grad_norm\", \"train_loss\"):\n            if key in
+          logs and not math.isfinite(logs[key]):\n                raise FloatingPointError(f\"\u0417\u043d\u0430\u0447\u0435\u043d\u0438\u0435
+          {key} \u043d\u0435 \u0432\u0430\u043b\u0438\u0434\u043d\u043e\u0435\")\n        logs.pop(\"train_samples_per_second\",
+          None)\n        logs.pop(\"train_steps_per_second\", None)\n        super().log(logs,
+          start_time)\n\n\nclass Benchmark(TrainerCallback):\n    start: float\n    previous_end:
+          float\n    previous_tokens: int\n\n    def __init__(self, trainer: BenchmarkTrainer,
+          seconds: float) -> None:\n        self.trainer, self.seconds = trainer,
+          seconds\n        self.steps: list[dict[str, float | int | bool]] = []\n\n    def
+          on_train_begin(\n        self,\n        args: TrainingArguments,\n        state:
+          TrainerState,\n        control: TrainerControl,\n        **kwargs: Any,\n    )
+          -> None:\n        torch.cuda.synchronize()\n        torch.cuda.reset_peak_memory_stats()\n        self.start
+          = self.previous_end = time.perf_counter()\n        self.previous_tokens
+          = 0\n\n    def on_step_end(\n        self,\n        args: TrainingArguments,\n        state:
+          TrainerState,\n        control: TrainerControl,\n        **kwargs: Any,\n    )
+          -> None:\n        torch.cuda.synchronize()\n        now = time.perf_counter()\n        tokens
+          = self.trainer.target_tokens.item()\n        record: dict[str, float | int
+          | bool] = dict(\n            step=state.global_step,\n            elapsed_seconds=now
+          - self.start,\n            step_seconds=now - self.previous_end,\n            target_tokens=tokens
+          - self.previous_tokens,\n            warmup=state.global_step <= 10,\n        )\n        self.steps.append(record)\n        if
+          state.global_step % 10 == 0:\n            print(json.dumps(record), flush=True)\n        self.previous_end,
+          self.previous_tokens = now, tokens\n        if now - self.start >= self.seconds:\n            control.should_training_stop
+          = True\n\n    def summary(self) -> dict[str, float | int | None]:\n        measured
+          = self.steps[10:]\n        duration = sum(step[\"step_seconds\"] for step
+          in measured)\n        tokens = sum(step[\"target_tokens\"] for step in measured)\n        elapsed
+          = self.previous_end - self.start\n        return dict(\n            train_seconds=elapsed,\n            optimizer_steps=len(self.steps),\n            target_tokens=self.previous_tokens,\n            tokens_per_second_including_warmup=self.previous_tokens
+          / elapsed,\n            warmup_steps=10,\n            measured_steps=len(measured),\n            measured_seconds=duration,\n            tokens_per_second=tokens
+          / duration if measured else None,\n            seconds_per_optimizer_step=duration
+          / len(measured) if measured else None,\n            peak_allocated_gib=torch.cuda.max_memory_allocated()
+          / 2**30,\n            peak_reserved_gib=torch.cuda.max_memory_reserved()
+          / 2**30,\n        )\n\n\n@torch.no_grad()\ndef evaluate(\n    model: torch.nn.Module,\n    dataset:
+          Dataset,\n    tokenizer: PreTrainedTokenizerBase,\n) -> dict[str, float
+          | int]:\n    loader = DataLoader(\n        dataset.select_columns([\"input_ids\"]),\n        batch_size=8,\n        collate_fn=CausalCollator(tokenizer.pad_token_id,
+          completion_only_loss=False),\n    )\n    model.eval()\n    loss_sum, tokens
+          = 0.0, 0\n    for batch in loader:\n        batch = {key: value.cuda() for
+          key, value in batch.items()}\n        count = batch[\"labels\"].ne(-100).sum().item()\n        loss_sum
+          += model(**batch).loss.item() * count\n        tokens += count\n    loss
+          = loss_sum / tokens\n\n    return dict(validation_loss=loss, validation_target_tokens=tokens)\n\n\ndef
+          main() -> None:\n    global DATA, TRAIN_SECONDS, ATTENTION_IMPLEMENTATION\n    parser
+          = argparse.ArgumentParser(description=\"HW2: unchanged benchmark with optimization
+          recipes\")\n    parser.add_argument(\"--experiment\", choices=RECIPES, default=\"baseline\")\n    parser.add_argument(\"--seconds\",
+          type=int, choices=[75, 300], default=300, help=\"Training budget in seconds
+          (default: 300)\")\n    parser.add_argument(\"--data-dir\", type=Path, default=Path(\"data/hw2\"))\n    parser.add_argument(\"--output-dir\",
+          type=Path, help=\"Must be a new directory; use a separate directory for
+          the 300s final\")\n    cli = parser.parse_args()\n    DATA = cli.data_dir\n    TRAIN_SECONDS
+          = cli.seconds\n    ATTENTION_IMPLEMENTATION, training_config = experiment_config(cli.experiment,
+          cli.output_dir)\n    training_args = SFTConfig(**training_config)\n\n    if
+          not torch.cuda.is_available() or torch.cuda.device_count() != 1:\n        raise
+          RuntimeError(\"Expose exactly one A100 using CUDA_VISIBLE_DEVICES\")\n    gpu
+          = torch.cuda.get_device_properties(0)\n    if \"A100\" not in gpu.name:\n        raise
+          RuntimeError(f\"Expected an A100, found {gpu.name}\")\n\n    output = Path(training_args.output_dir)\n    output.mkdir(parents=True,
+          exist_ok=False)\n    if not (DATA / \"dataset\").exists():\n        prepare_data()\n    tokenizer
+          = AutoTokenizer.from_pretrained(DATA / \"tokenizer\")\n    dataset = load_from_disk(str(DATA
+          / \"dataset\"))\n\n    set_seed(training_args.seed)\n    config = Qwen3Config(\n        vocab_size=tokenizer.vocab_size,\n        bos_token_id=tokenizer.bos_token_id,\n        eos_token_id=tokenizer.eos_token_id,\n        pad_token_id=tokenizer.pad_token_id,\n        **MODEL_CONFIG,\n    )\n    model
+          = Qwen3ForCausalLM._from_config(\n        config,\n        attn_implementation=ATTENTION_IMPLEMENTATION,\n        torch_dtype=torch.bfloat16,\n    )\n\n    trainer
+          = BenchmarkTrainer(\n        model=model,\n        args=training_args,\n        train_dataset=dataset[\"train\"],\n        processing_class=tokenizer,\n        data_collator=(\n            None\n            if
+          training_args.packing or training_args.padding_free\n            else CausalCollator(tokenizer.pad_token_id)\n        ),\n    )\n    trainer.target_tokens
+          = torch.zeros((), dtype=torch.int64, device=\"cuda\")\n    benchmark = Benchmark(trainer,
+          TRAIN_SECONDS)\n    trainer.add_callback(benchmark)\n\n    versions = {}\n    for
+          package in (\"torch\", \"transformers\", \"datasets\", \"accelerate\", \"trl\",
+          \"liger-kernel\", \"flash-attn\"):\n        try:\n            versions[package]
+          = importlib.metadata.version(package)\n        except importlib.metadata.PackageNotFoundError:\n            versions[package]
+          = None\n    actual_config = dict(\n        experiment=cli.experiment,\n        train_seconds=TRAIN_SECONDS,\n        data_dir=str(DATA.resolve()),\n        training_arguments=training_args.to_dict(),\n        model_config=model.config.to_dict(),\n        attention_implementation=model.config._attn_implementation,\n        effective_padding_free=trainer.padding_free,\n        seed=training_args.seed,\n        versions=versions,\n        cuda=torch.version.cuda,\n        gpu=dict(name=gpu.name,
+          uuid=str(gpu.uuid), memory_bytes=gpu.total_memory),\n        dataset={name:
+          dict(rows=len(split), fingerprint=split._fingerprint) for name, split in
+          dataset.items()},\n    )\n    (output / \"actual_config.json\").write_text(json.dumps(actual_config,
+          indent=2) + \"\\n\")\n    try:\n        trainer.train()\n    finally:\n        trainer.save_state()\n        (output
+          / \"benchmark_steps.json\").write_text(json.dumps(benchmark.steps, indent=2)
+          + \"\\n\")\n    summary = benchmark.summary()\n    summary.update(\n        evaluate(trainer.model,
+          dataset[\"validation\"].select(range(512)), tokenizer)\n    )\n    (output
+          / \"summary.json\").write_text(json.dumps(summary, indent=2) + \"\\n\")\n    print(json.dumps(summary,
+          indent=2), flush=True)\n\n\nif __name__ == \"__main__\":\n    main()\n"'
+        parameterType: STRING
+      source_sha256:
+        defaultValue: 93879788b9fbd1bac4990cab7b0d638895c2402f18ebfda910d39182b413d7e1
+        parameterType: STRING
+schemaVersion: 2.1.0
+sdkVersion: kfp-2.14.6
+---
+platforms:
+  kubernetes:
+    deploymentSpec:
+      executors:
+        exec-benchmark:
+          emptyDirMounts:
+          - medium: Memory
+            mountPath: /dev/shm
+            sizeLimit: 16384M
+            volumeName: random-name-2
+          nodeSelector:
+            labels:
+              flavor.node.aviflow.io/type: a100-80gb
