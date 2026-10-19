@@ -2,11 +2,15 @@
   "run_id": "b948e715-1226-495c-8c7d-d67eb4d02f0d",
   "run_name": "dzkhomidov-llm-hw3-full-sft-c4983a4",
   "namespace": "students",
-  "state": "PENDING",
+  "state": "FAILED",
   "url": "https://aviflow.k.avito.ru/pipeline/#/runs/details/b948e715-1226-495c-8c7d-d67eb4d02f0d",
   "source_commit": "c4983a44025cb586353d2b0e949b0ba6965c8ad0",
   "pipeline_sha256": "d0d296c432c9a57b7c2f9e83b751f9c54be9f0b850b4d22d3c0eecdbe785d09c",
   "queue": "default",
   "requested_gpu": "A100 80GB",
-  "data_manifest": "hw3/data_manifest.json"
+  "data_manifest": "hw3/data_manifest.json",
+  "failed_step": "prepare",
+  "error": "exec /var/run/argo/argoexec: argument list too long",
+  "gpu_training_started": false,
+  "finished_at": "2026-10-19T12:03:07Z"
 }

@@ -1,4 +1,12 @@
--r requirements.txt
+# Same training pins; Torch is supplied through a verified native artifact.
+torch==2.6.0+cu124
+transformers==4.56.1
+trl==0.23.1
+datasets==3.6.0
+accelerate==1.6.0
+ipywidgets==8.1.9
+matplotlib==3.10.1
+pandas==2.2.3
 nbclient==0.10.2
 nbformat==5.10.4
 ipykernel==6.30.1

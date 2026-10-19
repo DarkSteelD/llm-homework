@@ -6,7 +6,7 @@ from kfp import kubernetes
 
 @remote(cpus=1, memory_mb=1024, enable_caching=False,
         runtime_env={"base_image": "registry.k.avito.ru/avito/python:3.11.10-deb"})
-def prepare(payload: str, manifest_json: str, inputs: Output[Artifact]):
+def prepare(payload: str, manifest_json: str, inputs: Output[Artifact], torch_wheel: Output[Artifact]):
     import base64
     import gzip
     import hashlib
@@ -35,18 +35,31 @@ def prepare(payload: str, manifest_json: str, inputs: Output[Artifact]):
     destination.parent.mkdir(parents=True, exist_ok=True)
     destination.write_bytes(gzip.compress(json.dumps(files, ensure_ascii=False).encode(), mtime=0))
     print("PASS: immutable source and official train/validation/test bytes", manifest["source_commit"], flush=True)
+    wheel = manifest["torch_wheel"]
+    destination = Path(torch_wheel.path)
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    digest = hashlib.sha256()
+    with urllib.request.urlopen(wheel["url"], timeout=60) as response, destination.open("xb") as stream:
+        while chunk := response.read(1024 * 1024):
+            digest.update(chunk)
+            stream.write(chunk)
+    assert digest.hexdigest() == wheel["sha256"], "Official Torch wheel hash mismatch"
+    print("PASS: official Torch 2.6.0+cu124 wheel persisted", digest.hexdigest(), flush=True)
 
 
 @remote(cpus=8, gpus=1, memory_mb=65536, shared_memory_mb=16384,
         enable_caching=False,
         runtime_env={"base_image": "registry.k.avito.ru/avito/python:3.11.10-deb"})
-def train(inputs: Input[Artifact], manifest_json: str, results: Output[Artifact], weights: Output[Artifact]):
+def train(inputs: Input[Artifact], torch_wheel: Input[Artifact], manifest_json: str,
+          results: Output[Artifact], weights: Output[Artifact]):
     import gzip
     import hashlib
+    import importlib.metadata
     import json
     import os
     from pathlib import Path
     import subprocess
+    import shutil
     import sys
     import tarfile
     import tempfile
@@ -61,7 +74,8 @@ def train(inputs: Input[Artifact], manifest_json: str, results: Output[Artifact]
     env = dict(os.environ, HF_HOME=str(scratch / "hf"), XDG_CACHE_HOME=str(scratch / "cache"),
                TMPDIR=str(scratch / "tmp"), PYTHONUNBUFFERED="1", TOKENIZERS_PARALLELISM="false",
                OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MPLBACKEND="module://matplotlib_inline.backend_inline",
-               PIP_INDEX_URL="https://pypi.org/simple", PIP_NO_INPUT="1")
+               PIP_INDEX_URL="https://pypi.org/simple", PIP_EXTRA_INDEX_URL="",
+               PIP_CONFIG_FILE=os.devnull, PIP_NO_INPUT="1")
     for key in ("HF_HOME", "XDG_CACHE_HOME", "TMPDIR"):
         Path(env[key]).mkdir()
 
@@ -77,6 +91,11 @@ def train(inputs: Input[Artifact], manifest_json: str, results: Output[Artifact]
 
     try:
         assert sys.version_info[:2] == (3, 11), sys.version
+        try:
+            base_torch = importlib.metadata.version("torch")
+        except importlib.metadata.PackageNotFoundError:
+            base_torch = None
+        print("BASE_RUNTIME", json.dumps(dict(python=sys.version, torch=base_torch)), flush=True)
         files = json.loads(gzip.decompress(Path(inputs.path).read_bytes()))
         assert set(files) == set(manifest["files"])
         for name, content in files.items():
@@ -86,11 +105,22 @@ def train(inputs: Input[Artifact], manifest_json: str, results: Output[Artifact]
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(content)
         (work / "manifest.json").write_text(manifest_json)
+        wheel_info = manifest["torch_wheel"]
+        wheel = work / "hw3" / wheel_info["filename"]
+        shutil.copyfile(torch_wheel.path, wheel)
+        digest = hashlib.sha256()
+        with wheel.open("rb") as stream:
+            while chunk := stream.read(1024 * 1024):
+                digest.update(chunk)
+        assert digest.hexdigest() == wheel_info["sha256"]
         python = str(scratch / "venv/bin/python")
         print("SETUP: isolated HW3 environment", flush=True)
         run([sys.executable, "-m", "venv", str(scratch / "venv")], "venv.log")
         run([python, "-m", "pip", "install", "--disable-pip-version-check", "--no-cache-dir",
-             "-r", "aviflow-requirements.txt"], "setup.log")
+             "--retries", "1", "--timeout", "20", str(wheel)], "torch-setup.log")
+        wheel.unlink()
+        run([python, "-m", "pip", "install", "--disable-pip-version-check", "--no-cache-dir",
+             "--retries", "1", "--timeout", "20", "-r", "aviflow-requirements.txt"], "setup.log")
         run([python, "-m", "pip", "check"], "pip-check.log")
         run([python, "-m", "pip", "freeze"], "pip-freeze.txt")
         run([python, "-m", "ipykernel", "install", "--sys-prefix", "--name", "python3"], "kernel.log")
@@ -112,7 +142,7 @@ def train(inputs: Input[Artifact], manifest_json: str, results: Output[Artifact]
             with tarfile.open(destination, "w:gz") as archive:
                 if root.exists():
                     for path in sorted(root.rglob("*")):
-                        if path.is_file() and not (set(path.relative_to(root).parts) & exclude):
+                        if path.is_file() and path.suffix != ".whl" and not (set(path.relative_to(root).parts) & exclude):
                             archive.add(path, arcname=str(path.relative_to(root)), recursive=False)
                 else:
                     archive.add(work / "audit.json", arcname="audit.json")
@@ -156,7 +186,7 @@ def validate(results: Input[Artifact], weights: Input[Artifact]):
 @pipeline(enable_caching=False)
 def experiment(payload: str, manifest_json: str):
     staged = prepare(payload=payload, manifest_json=manifest_json)
-    task = train(inputs=staged.outputs["inputs"], manifest_json=manifest_json)
+    task = train(inputs=staged.outputs["inputs"], torch_wheel=staged.outputs["torch_wheel"], manifest_json=manifest_json)
     kubernetes.add_node_selector(task, "flavor.node.aviflow.io/type", "a100-80gb")
     validate(results=task.outputs["results"], weights=task.outputs["weights"])
 
@@ -180,7 +210,10 @@ if __name__ == "__main__":
         content = (root / "source/hw3-data" / name).read_bytes()
         assert hashlib.sha256(content).hexdigest() == expected["sha256"], name
         files["hw3/data/" + name] = content.decode()
-    manifest = dict(source_commit=commit, official_data=official, files={})
+    manifest = dict(source_commit=commit, official_data=official, files={}, torch_wheel=dict(
+        filename="torch-2.6.0+cu124-cp311-cp311-linux_x86_64.whl",
+        url="https://download-r2.pytorch.org/whl/cu124/torch-2.6.0%2Bcu124-cp311-cp311-linux_x86_64.whl",
+        sha256="d4c3e9a8d31a7c0fcbb9da17c31a1917e1fac26c566a4cfbd8c9568ad7cade79"))
     for name, content in files.items():
         info = dict(bytes=len(content.encode()), sha256=hashlib.sha256(content.encode()).hexdigest())
         if name.endswith(".jsonl"):

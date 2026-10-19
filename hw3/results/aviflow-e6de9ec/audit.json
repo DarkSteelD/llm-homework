@@ -1,0 +1,7 @@
+{
+  "succeeded": false,
+  "source_commit": "e6de9ec0296c17f7284a06f091cec6093577c8b2",
+  "started_unix": 1792411578.3044631,
+  "error": "Traceback (most recent call last):\n  File \"/tmp/tmp.khHIUrhTBV/ephemeral_component.py\", line 56, in train\n    run([python, \"-m\", \"pip\", \"install\", \"--disable-pip-version-check\", \"--no-cache-dir\",\n  File \"/tmp/tmp.khHIUrhTBV/ephemeral_component.py\", line 40, in run\n    assert process.wait() == 0, f\"Failed: {command}; see {log_name}\"\n           ^^^^^^^^^^^^^^^^^^^\nAssertionError: Failed: ['/tmp/hw3-aviflow-vyd0d52c/venv/bin/python', '-m', 'pip', 'install', '--disable-pip-version-check', '--no-cache-dir', '-r', 'aviflow-requirements.txt']; see setup.log\n",
+  "ended_unix": 1792411952.339067
+}
