@@ -5,16 +5,19 @@
   "downloaded_date": "2026-10-19",
   "files": {
     "test_cases.jsonl": {
+      "drive_id": "1p2aU8-_v1vqG1w2vYGxGDS3x626Y3Buv",
       "bytes": 17851,
       "sha256": "778e161d6d79b1064eacbe4a25c0e51b39c19128892fcb6dbea2573932c78b0c",
       "rows": 60
     },
     "train.jsonl": {
+      "drive_id": "155hkhzw4QWJoA0VlgNWRItOs5Mzy06_u",
       "bytes": 2366850,
       "sha256": "3ce307895527fe614c8738c32bb67d03a9559ae8e76bed8d854999f15d253d33",
       "rows": 831
     },
     "validation.jsonl": {
+      "drive_id": "1m5eIj6zkRt5T1E6uwszG0NYzZrUKIvW7",
       "bytes": 251813,
       "sha256": "57ffc6406375f6bbf20b21dac0d8d82a1ca30160ddb4d81ffe24a69e876ef1d8",
       "rows": 91

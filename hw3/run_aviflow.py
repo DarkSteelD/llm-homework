@@ -12,10 +12,18 @@ def prepare(payload: str, manifest_json: str, inputs: Output[Artifact]):
     import hashlib
     import json
     from pathlib import Path
+    import urllib.request
 
     blob = base64.b64decode(payload, validate=True)
     manifest = json.loads(manifest_json)
     files = json.loads(gzip.decompress(blob))
+    assert set(files) == {name for name in manifest["files"] if not name.endswith(".jsonl")}
+    for name, info in manifest["official_data"]["files"].items():
+        url = "https://drive.usercontent.google.com/download?id=" + info["drive_id"] + "&export=download&confirm=t"
+        with urllib.request.urlopen(url, timeout=60) as response:
+            content = response.read()
+        assert len(content) == info["bytes"] and hashlib.sha256(content).hexdigest() == info["sha256"], name
+        files["hw3/data/" + name] = content.decode()
     assert set(files) == set(manifest["files"])
     for name, content in files.items():
         assert name.startswith("hw3/") and ".." not in Path(name).parts
@@ -25,7 +33,7 @@ def prepare(payload: str, manifest_json: str, inputs: Output[Artifact]):
             assert len(rows) == manifest["files"][name]["rows"]
     destination = Path(inputs.path)
     destination.parent.mkdir(parents=True, exist_ok=True)
-    destination.write_bytes(blob)
+    destination.write_bytes(gzip.compress(json.dumps(files, ensure_ascii=False).encode(), mtime=0))
     print("PASS: immutable source and official train/validation/test bytes", manifest["source_commit"], flush=True)
 
 
@@ -178,9 +186,11 @@ if __name__ == "__main__":
         if name.endswith(".jsonl"):
             info["rows"] = len(content.splitlines())
         manifest["files"][name] = info
-    output = root / "hw3/results/aviflow"
+    output = root / "hw3/results" / ("aviflow-" + commit[:7])
     output.mkdir(parents=True, exist_ok=False)
-    payload = base64.b64encode(gzip.compress(json.dumps(files, ensure_ascii=False).encode(), mtime=0)).decode()
+    source = {name: content for name, content in files.items() if not name.endswith(".jsonl")}
+    payload = base64.b64encode(gzip.compress(json.dumps(source, ensure_ascii=False).encode(), mtime=0)).decode()
+    assert len(payload) < 40000, "Keep input data in artifacts, outside container arguments"
     manifest_json = json.dumps(manifest, separators=(",", ":"), ensure_ascii=False)
     package = output / "pipeline.yaml"
     experiment.compile(path=str(package), parameters=dict(payload=payload, manifest_json=manifest_json))

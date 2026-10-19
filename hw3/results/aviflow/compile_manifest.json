@@ -1,0 +1,76 @@
+{
+  "source_commit": "c4983a44025cb586353d2b0e949b0ba6965c8ad0",
+  "official_data": {
+    "folder_url": "https://drive.google.com/drive/folders/10N_J3sVQ58neNOsLH3O2YQTmFTlDdbTe",
+    "announcement_url": "https://mt.avito.ru/_redirect/pl/4ywbjjkyrbn6upawfqstdoj3ro",
+    "homework_url": "https://docs.google.com/document/d/1A3bwvZSsbFaCHYBvtfB4dIPuM4TXUW4cbQTRB3AKqy4/edit",
+    "downloaded_date": "2026-10-19",
+    "files": {
+      "test_cases.jsonl": {
+        "bytes": 17851,
+        "sha256": "778e161d6d79b1064eacbe4a25c0e51b39c19128892fcb6dbea2573932c78b0c",
+        "rows": 60
+      },
+      "train.jsonl": {
+        "bytes": 2366850,
+        "sha256": "3ce307895527fe614c8738c32bb67d03a9559ae8e76bed8d854999f15d253d33",
+        "rows": 831
+      },
+      "validation.jsonl": {
+        "bytes": 251813,
+        "sha256": "57ffc6406375f6bbf20b21dac0d8d82a1ca30160ddb4d81ffe24a69e876ef1d8",
+        "rows": 91
+      }
+    }
+  },
+  "files": {
+    "hw3/sft_function_calling_hw.ipynb": {
+      "bytes": 36844,
+      "sha256": "a5c48fd29fffa234b6bd77f0a268b304b94334c0777ae65c65ed97190b3d039e"
+    },
+    "hw3/smart_home.py": {
+      "bytes": 4640,
+      "sha256": "48639c7238b3214a7e16e60daeb90018b3bac183b9e71ee83dec9871d60fbcc4"
+    },
+    "hw3/chat_ui.py": {
+      "bytes": 3947,
+      "sha256": "af8e8df1cc48cbfd9ed3300a2cd6910e0fa027171503c08bb2a05edb8679c2e6"
+    },
+    "hw3/check.py": {
+      "bytes": 11932,
+      "sha256": "006d9d742ffd3784830985f1a91b39908025c30dba8d29d5a7eb794df166dfc0"
+    },
+    "hw3/execute.py": {
+      "bytes": 2363,
+      "sha256": "f951ff76a2a52ec143f7ff8e60b1c7f5064861cd4633e82d27fcdbb5dc795acb"
+    },
+    "hw3/requirements.txt": {
+      "bytes": 237,
+      "sha256": "f7bc234e7f41a647201d679f181c67aca0f3b0439a3c893b944a4c3be0606ef5"
+    },
+    "hw3/aviflow-requirements.txt": {
+      "bytes": 72,
+      "sha256": "a127712b8bc3ee5ca3e8253ba4b444608de40eb276741cf39c2f9c6113cde6d0"
+    },
+    "hw3/data/test_cases.jsonl": {
+      "bytes": 17851,
+      "sha256": "778e161d6d79b1064eacbe4a25c0e51b39c19128892fcb6dbea2573932c78b0c",
+      "rows": 60
+    },
+    "hw3/data/train.jsonl": {
+      "bytes": 2366850,
+      "sha256": "3ce307895527fe614c8738c32bb67d03a9559ae8e76bed8d854999f15d253d33",
+      "rows": 831
+    },
+    "hw3/data/validation.jsonl": {
+      "bytes": 251813,
+      "sha256": "57ffc6406375f6bbf20b21dac0d8d82a1ca30160ddb4d81ffe24a69e876ef1d8",
+      "rows": 91
+    }
+  },
+  "pipeline_sha256": "d0d296c432c9a57b7c2f9e83b751f9c54be9f0b850b4d22d3c0eecdbe785d09c",
+  "namespace": "students",
+  "queue": "default",
+  "gpu": "a100-80gb",
+  "payload_bytes": 192556
+}
