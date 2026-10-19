@@ -1,0 +1,4 @@
+PASS: all notebook cells executed; base/SFT metrics [{'model': 'base', 'lang': 'en', 'tool_set_accuracy': '0.75', 'exact_match': '0.55'}, {'model': 'base', 'lang': 'ru', 'tool_set_accuracy': '0.75', 'exact_match': '0.2'}, {'model': 'sft', 'lang': 'en', 'tool_set_accuracy': '0.95', 'exact_match': '0.925'}, {'model': 'sft', 'lang': 'ru', 'tool_set_accuracy': '0.85', 'exact_match': '0.8'}]
+PASS: full-model weights and trainer state persisted 156
+I1019 12:35:25.798004      14 launcher_v2.go:190] publish success.
+time="2026-10-19T12:35:26.823Z" level=info msg="sub-process exited" argo=true error="<nil>"

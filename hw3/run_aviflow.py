@@ -191,7 +191,7 @@ def experiment(payload: str, manifest_json: str):
         artifact_uri="s3://linguistics-new/experiment/f71e2d27-6da8-493a-8072-c6367dec55d2/prepare/2ed25d8f-4c95-416b-8759-32616fbfef15/inputs",
         artifact_class=Artifact, reimport=False)
     staged = prepare(existing_inputs=existing.output, payload=payload, manifest_json=manifest_json)
-    # This exact CPU node successfully fetched the official inputs in the preceding attempt.
+    # shortcut: one-off staging node; remove this pin after external access or native upload is available.
     kubernetes.add_node_affinity(staged, match_fields=[dict(key="metadata.name", operator="In",
         values=["avi-ad-strange-arc-cpu-mlpl-ad-pod1-26ckc-frcv7"])])
     task = train(inputs=staged.outputs["inputs"], torch_wheel=staged.outputs["torch_wheel"], manifest_json=manifest_json)
@@ -213,6 +213,14 @@ if __name__ == "__main__":
                     "execute.py", "requirements.txt", "aviflow-requirements.txt"]
     files = {"hw3/" + name: subprocess.check_output(["git", "show", commit + ":hw3/" + name], cwd=root).decode()
              for name in source_names}
+    # Completed notebook outputs belong in results, outside the container arguments.
+    notebook_name = "hw3/sft_function_calling_hw.ipynb"
+    notebook = json.loads(files[notebook_name])
+    for cell in notebook["cells"]:
+        if cell["cell_type"] == "code":
+            cell.update(outputs=[], execution_count=None)
+    notebook["metadata"].pop("widgets", None)
+    files[notebook_name] = json.dumps(notebook, ensure_ascii=False, indent=1) + "\n"
     official = json.loads((root / "hw3/data_manifest.json").read_text())
     for name, expected in official["files"].items():
         content = (root / "source/hw3-data" / name).read_bytes()

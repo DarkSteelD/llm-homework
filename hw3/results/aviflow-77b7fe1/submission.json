@@ -1,0 +1,30 @@
+{
+  "run_id": "f8561448-8ec2-4313-b6e9-0322e688fe1d",
+  "run_name": "dzkhomidov-llm-hw3-full-sft-77b7fe1",
+  "namespace": "students",
+  "state": "SUCCEEDED",
+  "url": "https://aviflow.k.avito.ru/pipeline/#/runs/details/f8561448-8ec2-4313-b6e9-0322e688fe1d",
+  "source_commit": "77b7fe14030ac0f8db9cf3e277d61ad45c45af82",
+  "pipeline_sha256": "3a06dd3d6046cc5a7a6de3a8a61fd4c44931edc169c43467940bb5affae187af",
+  "queue": "default",
+  "requested_gpu": "A100 80GB",
+  "data_manifest": "hw3/data_manifest.json",
+  "previous_failed_run_ids": [
+    "b948e715-1226-495c-8c7d-d67eb4d02f0d",
+    "f71e2d27-6da8-493a-8072-c6367dec55d2",
+    "419d2da8-d5b1-46f0-8f72-608dabfed953"
+  ],
+  "created_at": "2026-10-19T12:19:38Z",
+  "finished_at": "2026-10-19T12:35:37Z",
+  "gpu_training_started": true,
+  "full_sft": true,
+  "optimizer_steps": 156,
+  "epochs": 3,
+  "train_seconds": 143.1515,
+  "final_validation_loss": 0.3071238398551941,
+  "training_pod": "experiment-ppb26-system-container-impl-113815640",
+  "results_artifact_uri": "s3://linguistics-new/experiment/f8561448-8ec2-4313-b6e9-0322e688fe1d/train/353e60f2-90a7-451a-8f8a-4504dc28bbb8/results",
+  "results_artifact_bytes": 112564,
+  "results_artifact_sha256": "57d4f7dc2ae5e18d7f6675d8a88659be85a426a7f08ef4096b82e932c0c48435",
+  "weights_artifact_uri": "s3://linguistics-new/experiment/f8561448-8ec2-4313-b6e9-0322e688fe1d/train/353e60f2-90a7-451a-8f8a-4504dc28bbb8/weights"
+}

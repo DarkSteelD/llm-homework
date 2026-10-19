@@ -1,0 +1,3 @@
+OK: agent calls/history, relative changes, invalid replies, error recovery and step limit
+OK: unchanged simulator/evaluator/scenarios, completed notebook and full SFT setup
+OK: six real-tokenizer cases preserve native rendering/token IDs and assistant-only body/EOS masks

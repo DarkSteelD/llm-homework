@@ -1,0 +1,694 @@
+RUNTIME {"python": "3.11.10 (main, Oct 16 2024, 09:05:05) [GCC 10.2.1 20210110]", "cuda": "12.4", "gpu": {"name": "NVIDIA A100 80GB PCIe", "uuid": "4a0c9de3-4893-5f06-12ca-eed928abcd36", "memory_bytes": 85093777408}, "versions": {"torch": "2.6.0+cu124", "transformers": "4.56.1", "trl": "0.23.1", "datasets": "3.6.0", "accelerate": "1.6.0", "nbclient": "0.10.2", "ipykernel": "6.30.1"}}
+CELL 2 START elapsed=0.8s
+config.json:   0%|          | 0.00/659 [00:00<?, ?B/s]
+model.safetensors:   0%|          | 0.00/988M [00:00<?, ?B/s]
+generation_config.json:   0%|          | 0.00/242 [00:00<?, ?B/s]
+CELL 2 END status=ok elapsed=16.9s
+CELL 4 START elapsed=16.9s
+{
+  "type": "function",
+  "function": {
+    "name": "turn_light",
+    "description": "Switch a room light on or off. Ask for the room if unknown.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "room": {
+          "type": "string",
+          "enum": [
+            "kitchen",
+            "bedroom",
+            "living_room"
+          ]
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "on",
+            "off"
+          ]
+        }
+      },
+      "required": [
+        "room",
+        "state"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
+================================================================================
+<|im_start|>system
+You are a smart home assistant. Use only the provided tools. Do not invent missing arguments or claim actions without tool results. Ask for clarification when needed.
+
+# Tools
+
+You may call one or more functions to assist with the user query.
+
+You are provided with function signatures within <tools></tools> XML tags:
+<tools>
+{"type": "function", "function": {"name": "turn_light", "description": "Switch a room light on or off. Ask for the room if unknown.", "parameters": {"type": "object", "properties": {"room": {"type": "string", "enum": ["kitchen", "bedroom", "living_room"]}, "state": {"type": "string", "enum": ["on", "off"]}}, "required": ["room", "state"], "additionalProperties": false}}}
+{"type": "function", "function": {"name": "set_temperature", "description": "Set an absolute room temperature in Celsius. For relative changes, obtain the current temperature first.", "parameters": {"type": "object", "properties": {"room": {"type": "string", "enum": ["kitchen", "bedroom", "living_room"]}, "value": {"type": "integer", "minimum": 16, "maximum": 30}}, "required": ["room", "value"], "additionalProperties": false}}}
+{"type": "function", "function": {"name": "get_room_state", "description": "Read the current light and temperature of a room.", "parameters": {"type": "object", "properties": {"room": {"type": "string", "enum": ["kitchen", "bedroom", "living_room"]}}, "required": ["room"], "additionalProperties": false}}}
+{"type": "function", "function": {"name": "add_to_shopping_list", "description": "Add an item to the shopping list.", "parameters": {"type": "object", "properties": {"item": {"type": "string", "minLength": 1}, "quantity": {"type": "integer", "minimum": 1, "default": 1}}, "required": ["item"], "additionalProperties": false}}}
+{"type": "function", "function": {"name": "set_timer", "description": "Create a labeled timer in minutes.", "parameters": {"type": "object", "properties": {"minutes": {"type": "integer", "minimum": 1}, "label": {"type": "string", "minLength": 1}}, "required": ["minutes", "label"], "additionalProperties": false}}}
+</tools>
+
+For each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:
+<tool_call>
+{"name": <function-name>, "arguments": <args-json-object>}
+</tool_call><|im_end|>
+<|im_start|>user
+Turn on the kitchen light.<|im_end|>
+<|im_start|>assistant
+
+CELL 4 END status=ok elapsed=17.0s
+CELL 6 START elapsed=17.0s
+CELL 6 END status=ok elapsed=17.0s
+CELL 8 START elapsed=17.0s
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+                                                              prompt  \
+0                                         Turn on the kitchen light.   
+1                                     Set the bedroom to 23 degrees.   
+2                              What is the state of the living room?   
+3                       Add two cartons of milk to my shopping list.   
+4                               Set a 10-minute timer labeled pasta.   
+5  Turn off the bedroom light and set its temperature to 20 degrees.   
+6                                               Turn off all lights.   
+7                                                             Hello!   
+8                                                   Open the garage.   
+9                                                 Turn on the light.   
+
+                                                                                                                                                                                                      base  
+0                                                                                                       <tool_call>\n{"name": "turn_light", "arguments": {"room": "kitchen", "state": "on"}}\n</tool_call>  
+1                                                                                                    <tool_call>\n{"name": "set_temperature", "arguments": {"room": "bedroom", "value": 23}}\n</tool_call>  
+2                                                                                                              <tool_call>\n{"name": "get_room_state", "arguments": {"room": "living_room"}}\n</tool_call>  
+3                                                                                                <tool_call>\n{"name": "add_to_shopping_list", "arguments": {"item": "milk", "quantity": 2}}\n</tool_call>  
+4                                                                                                         <tool_call>\n{"name": "set_timer", "arguments": {"minutes": 10, "label": "pasta"}}\n</tool_call>  
+5  <tool_call>\n{"name": "turn_light", "arguments": {"room": "bedroom", "state": "off"}}\n</tool_call>\n<tool_call>\n{"name": "set_temperature", "arguments": {"room": "bedroom", "value": 20}}\n</tool...  
+6                                                                                                          <tool_call>\n{"name": "turn_light", "arguments": {"room": "all", "state": "off"}}\n</tool_call>  
+7                                                                                                                                                                                How can I help you today?  
+8                                                                                                        <tool_call>\n{"name": "turn_light", "arguments": {"room": "garage", "state": "on"}}\n</tool_call>  
+9                                                                                                   <tool_call>\n{"name": "turn_light", "arguments": {"room": "living_room", "state": "on"}}\n</tool_call>  
+CELL 8 END status=ok elapsed=23.0s
+CELL 10 START elapsed=23.0s
+train: 831, validation: 91
+
+[system] You are a smart home assistant. Use only the provided tools. Do not invent missing arguments or claim actions without tool results. Ask for clarification when needed.
+[user] Сделай в гостиной 40 градусов, гости мерзнут
+[assistant] Выше 30 градусов поставить нельзя, диапазон 16-30. Поставить в гостиной 30?
+[user] Хорошо, тогда максимум
+[assistant] 
+    -> set_temperature({"room": "living_room", "value": 30})
+[tool] {"room": "living_room", "light": "off", "temperature": 30}
+[assistant] Готово, в гостиной теперь 30 градусов.
+CELL 10 END status=ok elapsed=23.1s
+CELL 12 START elapsed=23.1s
+                train  validation
+multi_turn        219          22
+no_call           144          16
+parallel_calls    145          15
+single_call       323          38
+CELL 12 END status=ok elapsed=23.1s
+CELL 14 START elapsed=23.1s
+<|im_start|>system
+You are a smart home assistant. Use only the provided tools. Do not invent missing arguments or claim actions without tool results. Ask for clarification when needed.
+
+# Tools
+
+You may call one or more functions to assist with the user query.
+
+You are provided with function signatures within <tools></tools> XML tags:
+<tools>
+{"type": "function", "function": {"name": "turn_light", "description": "Switch a room light on or off. Ask for the room if unknown.", "parameters": {"type": "object", "properties": {"room": {"type": "string", "enum": ["kitchen", "bedroom", "living_room"]}, "state": {"type": "string", "enum": ["on", "off"]}}, "required": ["room", "state"], "additionalProperties": false}}}
+{"type": "function", "function": {"name": "set_temperature", "description": "Set an absolute room temperature in Celsius. For relative changes, obtain the current temperature first.", "parameters": {"type": "object", "properties": {"room": {"type": "string", "enum": ["kitchen", "bedroom", "living_room"]}, "value": {"type": "integer", "minimum": 16, "maximum": 30}}, "required": ["room", "value"], "additionalProperties": false}}}
+{"type": "function", "function": {"name": "get_room_state", "description": "Read the current light and temperature of a room.", "parameters": {"type": "object", "properties": {"room": {"type": "string", "enum": ["kitchen", "bedroom", "living_room"]}}, "required": ["room"], "additionalProperties": false}}}
+{"type": "function", "function": {"name": "add_to_shopping_list", "description": "Add an item to the shopping list.", "parameters": {"type": "object", "properties": {"item": {"type": "string", "minLength": 1}, "quantity": {"type": "integer", "minimum": 1, "default": 1}}, "required": ["item"], "additionalProperties": false}}}
+{"type": "function", "function": {"name": "set_timer", "description": "Create a labeled timer in minutes.", "parameters": {"type": "object", "properties": {"minutes": {"type": "integer", "minimum": 1}, "label": {"type": "string", "minLength": 1}}, "required": ["minutes", "label"], "additionalProperties": false}}}
+</tools>
+
+For each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:
+<tool_call>
+{"name": <function-name>, "arguments": <args-json-object>}
+</tool_call><|im_end|>
+<|im_start|>user
+Сделай в гостиной 40 градусов, гости мерзнут<|im_end|>
+<|im_start|>assistant
+Выше 30 градусов поставить нельзя, диапазон 16-30. Поставить в гостиной 30?<|im_end|>
+<|im_start|>user
+Хорошо, тогда максимум<|im_end|>
+<|im_start|>assistant
+<tool_call>
+{"name": "set_temperature", "arguments": {"room": "living_room", "value": 30}}
+</tool_call><|im_end|>
+<|im_start|>user
+<tool_response>
+{"room": "living_room", "light": "off", "temperature": 30}
+</tool_response><|im_end|>
+<|im_start|>assistant
+Готово, в гостиной теперь 30 градусов.<|im_end|>
+
+CELL 14 END status=ok elapsed=23.1s
+CELL 17 START elapsed=23.1s
+{%- if tools %}
+    {{- '<|im_start|>system\n' }}
+    {%- if messages[0]['role'] == 'system' %}
+        {{- messages[0]['content'] }}
+    {%- else %}
+        {{- 'You are Qwen, created by Alibaba Cloud. You are a helpful assistant.' }}
+    {%- endif %}
+    {{- "\n\n# Tools\n\nYou may call one or more functions to assist with the user query.\n\nYou are provided with function signatures within <tools></tools> XML tags:\n<tools>" }}
+    {%- for tool in tools %}
+        {{- "\n" }}
+        {{- tool | tojson }}
+    {%- endfor %}
+    {{- "\n</tools>\n\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\n<tool_call>\n{\"name\": <function-name>, \"arguments\": <args-json-object>}\n</tool_call><|im_end|>\n" }}
+{%- else %}
+    {%- if messages[0]['role'] == 'system' %}
+        {{- '<|im_start|>system\n' + messages[0]['content'] + '<|im_end|>\n' }}
+    {%- else %}
+        {{- '<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n' }}
+    {%- endif %}
+{%- endif %}
+{%- for message in messages %}
+    {%- if (message.role == "user") or (message.role == "system" and not loop.first) or (message.role == "assistant" and not message.tool_calls) %}
+        {{- '<|im_start|>' + message.role + '\n' + message.content + '<|im_end|>' + '\n' }}
+    {%- elif message.role == "assistant" %}
+        {{- '<|im_start|>' + message.role }}
+        {%- if message.content %}
+            {{- '\n' + message.content }}
+        {%- endif %}
+        {%- for tool_call in message.tool_calls %}
+            {%- if tool_call.function is defined %}
+                {%- set tool_call = tool_call.function %}
+            {%- endif %}
+            {{- '\n<tool_call>\n{"name": "' }}
+            {{- tool_call.name }}
+            {{- '", "arguments": ' }}
+            {{- tool_call.arguments | tojson }}
+            {{- '}\n</tool_call>' }}
+        {%- endfor %}
+        {{- '<|im_end|>\n' }}
+    {%- elif message.role == "tool" %}
+        {%- if (loop.index0 == 0) or (messages[loop.index0 - 1].role != "tool") %}
+            {{- '<|im_start|>user' }}
+        {%- endif %}
+        {{- '\n<tool_response>\n' }}
+        {{- message.content }}
+        {{- '\n</tool_response>' }}
+        {%- if loop.last or (messages[loop.index0 + 1].role != "tool") %}
+            {{- '<|im_end|>\n' }}
+        {%- endif %}
+    {%- endif %}
+{%- endfor %}
+{%- if add_generation_prompt %}
+    {{- '<|im_start|>assistant\n' }}
+{%- endif %}
+
+CELL 17 END status=ok elapsed=23.1s
+CELL 19 START elapsed=23.1s
+CELL 19 END status=ok elapsed=23.1s
+CELL 20 START elapsed=23.1s
+учим 89 из 764 токенов:
+
+Выше 30 градусов поставить нельзя, диапазон 16-30. Поставить в гостиной 30?<|im_end|>
+
+<tool_call>
+{"name": "set_temperature", "arguments": {"room": "living_room", "value": 30}}
+</tool_call><|im_end|>
+Готово, в гостиной теперь 30 градусов.<|im_end|>
+
+CELL 20 END status=ok elapsed=23.2s
+CELL 22 START elapsed=23.2s
+CELL 22 END status=ok elapsed=23.4s
+CELL 24 START elapsed=23.4s
+Tokenizing train dataset:   0%|          | 0/831 [00:00<?, ? examples/s]
+Truncating train dataset:   0%|          | 0/831 [00:00<?, ? examples/s]
+Tokenizing eval dataset:   0%|          | 0/91 [00:00<?, ? examples/s]
+Truncating eval dataset:   0%|          | 0/91 [00:00<?, ? examples/s]
+The tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'bos_token_id': None, 'pad_token_id': 151643}.
+<IPython.core.display.HTML object>
+{"step": 1, "loss": 0.7159, "grad_norm": 25.25, "learning_rate": 0.0, "entropy": 0.7314162403345108, "num_tokens": 11457.0, "mean_token_accuracy": 0.8679592311382294, "epoch": 0.019230769230769232}
+<IPython.core.display.HTML object>
+{"step": 2, "loss": 0.7016, "grad_norm": 22.25, "learning_rate": 1.25e-06, "entropy": 0.7289804220199585, "num_tokens": 23280.0, "mean_token_accuracy": 0.861218586564064, "epoch": 0.038461538461538464}
+<IPython.core.display.HTML object>
+{"step": 3, "loss": 0.6583, "grad_norm": 21.5, "learning_rate": 2.5e-06, "entropy": 0.7373749166727066, "num_tokens": 35351.0, "mean_token_accuracy": 0.8576513677835464, "epoch": 0.057692307692307696}
+<IPython.core.display.HTML object>
+{"step": 4, "loss": 0.6694, "grad_norm": 41.25, "learning_rate": 3.7500000000000005e-06, "entropy": 0.7394488006830215, "num_tokens": 47190.0, "mean_token_accuracy": 0.8633185774087906, "epoch": 0.07692307692307693}
+<IPython.core.display.HTML object>
+{"step": 5, "loss": 0.7674, "grad_norm": 25.625, "learning_rate": 5e-06, "entropy": 0.7529717087745667, "num_tokens": 59023.0, "mean_token_accuracy": 0.854236826300621, "epoch": 0.09615384615384616}
+<IPython.core.display.HTML object>
+{"step": 6, "loss": 0.6414, "grad_norm": 15.5, "learning_rate": 6.25e-06, "entropy": 0.7643014490604401, "num_tokens": 72269.0, "mean_token_accuracy": 0.8557498753070831, "epoch": 0.11538461538461539}
+<IPython.core.display.HTML object>
+{"step": 7, "loss": 0.6116, "grad_norm": 13.125, "learning_rate": 7.500000000000001e-06, "entropy": 0.7747159451246262, "num_tokens": 84815.0, "mean_token_accuracy": 0.8769410997629166, "epoch": 0.1346153846153846}
+<IPython.core.display.HTML object>
+{"step": 8, "loss": 0.5934, "grad_norm": 14.1875, "learning_rate": 8.750000000000001e-06, "entropy": 0.8228393048048019, "num_tokens": 98150.0, "mean_token_accuracy": 0.858161136507988, "epoch": 0.15384615384615385}
+<IPython.core.display.HTML object>
+{"step": 9, "loss": 0.5288, "grad_norm": 15.3125, "learning_rate": 1e-05, "entropy": 0.8697640746831894, "num_tokens": 110291.0, "mean_token_accuracy": 0.8611307293176651, "epoch": 0.17307692307692307}
+<IPython.core.display.HTML object>
+{"step": 10, "loss": 0.4482, "grad_norm": 10.25, "learning_rate": 1.125e-05, "entropy": 0.8744657933712006, "num_tokens": 122887.0, "mean_token_accuracy": 0.8956924080848694, "epoch": 0.19230769230769232}
+<IPython.core.display.HTML object>
+{"step": 11, "loss": 0.6389, "grad_norm": 12.3125, "learning_rate": 1.25e-05, "entropy": 0.9643465727567673, "num_tokens": 134776.0, "mean_token_accuracy": 0.8584740310907364, "epoch": 0.21153846153846154}
+<IPython.core.display.HTML object>
+{"step": 12, "loss": 0.4749, "grad_norm": 8.875, "learning_rate": 1.375e-05, "entropy": 0.9831053912639618, "num_tokens": 147708.0, "mean_token_accuracy": 0.8774678558111191, "epoch": 0.23076923076923078}
+<IPython.core.display.HTML object>
+{"step": 13, "loss": 0.5199, "grad_norm": 11.1875, "learning_rate": 1.5000000000000002e-05, "entropy": 1.0163104832172394, "num_tokens": 160725.0, "mean_token_accuracy": 0.8723805099725723, "epoch": 0.25}
+<IPython.core.display.HTML object>
+{"step": 14, "loss": 0.3657, "grad_norm": 8.4375, "learning_rate": 1.6250000000000002e-05, "entropy": 1.028051644563675, "num_tokens": 173732.0, "mean_token_accuracy": 0.9135491997003555, "epoch": 0.2692307692307692}
+<IPython.core.display.HTML object>
+{"step": 15, "loss": 0.4246, "grad_norm": 8.375, "learning_rate": 1.7500000000000002e-05, "entropy": 1.031053677201271, "num_tokens": 186677.0, "mean_token_accuracy": 0.890467956662178, "epoch": 0.28846153846153844}
+<IPython.core.display.HTML object>
+{"step": 16, "loss": 0.4161, "grad_norm": 8.125, "learning_rate": 1.8750000000000002e-05, "entropy": 1.0283052176237106, "num_tokens": 199136.0, "mean_token_accuracy": 0.8980508893728256, "epoch": 0.3076923076923077}
+<IPython.core.display.HTML object>
+{"step": 17, "loss": 0.5249, "grad_norm": 7.96875, "learning_rate": 2e-05, "entropy": 1.0349559485912323, "num_tokens": 210853.0, "mean_token_accuracy": 0.8585948646068573, "epoch": 0.3269230769230769}
+<IPython.core.display.HTML object>
+{"step": 18, "loss": 0.3683, "grad_norm": 7.3125, "learning_rate": 1.985714285714286e-05, "entropy": 0.9984345436096191, "num_tokens": 222475.0, "mean_token_accuracy": 0.8966949731111526, "epoch": 0.34615384615384615}
+<IPython.core.display.HTML object>
+{"step": 19, "loss": 0.4421, "grad_norm": 7.9375, "learning_rate": 1.9714285714285718e-05, "entropy": 1.0035759657621384, "num_tokens": 233883.0, "mean_token_accuracy": 0.886238768696785, "epoch": 0.36538461538461536}
+<IPython.core.display.HTML object>
+{"step": 20, "loss": 0.4619, "grad_norm": 7.625, "learning_rate": 1.9571428571428572e-05, "entropy": 0.9824033826589584, "num_tokens": 245662.0, "mean_token_accuracy": 0.8837524950504303, "epoch": 0.38461538461538464}
+<IPython.core.display.HTML object>
+{"step": 21, "loss": 0.2915, "grad_norm": 6.28125, "learning_rate": 1.942857142857143e-05, "entropy": 0.9335025250911713, "num_tokens": 258019.0, "mean_token_accuracy": 0.9224973320960999, "epoch": 0.40384615384615385}
+<IPython.core.display.HTML object>
+{"step": 22, "loss": 0.398, "grad_norm": 9.5625, "learning_rate": 1.928571428571429e-05, "entropy": 0.9630391597747803, "num_tokens": 269205.0, "mean_token_accuracy": 0.8901764750480652, "epoch": 0.4230769230769231}
+<IPython.core.display.HTML object>
+{"step": 23, "loss": 0.3977, "grad_norm": 8.125, "learning_rate": 1.9142857142857146e-05, "entropy": 0.9294693470001221, "num_tokens": 280602.0, "mean_token_accuracy": 0.9008177071809769, "epoch": 0.4423076923076923}
+<IPython.core.display.HTML object>
+{"step": 24, "loss": 0.3564, "grad_norm": 7.5, "learning_rate": 1.9e-05, "entropy": 0.9072564095258713, "num_tokens": 292980.0, "mean_token_accuracy": 0.8992929905653, "epoch": 0.46153846153846156}
+<IPython.core.display.HTML object>
+{"step": 25, "loss": 0.3423, "grad_norm": 8.9375, "learning_rate": 1.885714285714286e-05, "entropy": 0.8975852876901627, "num_tokens": 304510.0, "mean_token_accuracy": 0.9097183644771576, "epoch": 0.4807692307692308}
+<IPython.core.display.HTML object>
+{"step": 26, "loss": 0.3795, "grad_norm": 5.875, "learning_rate": 1.8714285714285717e-05, "entropy": 0.8652307391166687, "num_tokens": 317628.0, "mean_token_accuracy": 0.9011703580617905, "epoch": 0.5}
+<IPython.core.display.HTML object>
+{"step": 27, "loss": 0.3534, "grad_norm": 7.3125, "learning_rate": 1.8571428571428575e-05, "entropy": 0.8938265591859818, "num_tokens": 329562.0, "mean_token_accuracy": 0.898276761174202, "epoch": 0.5192307692307693}
+<IPython.core.display.HTML object>
+{"step": 28, "loss": 0.2783, "grad_norm": 5.46875, "learning_rate": 1.842857142857143e-05, "entropy": 0.8694569617509842, "num_tokens": 342140.0, "mean_token_accuracy": 0.918734073638916, "epoch": 0.5384615384615384}
+<IPython.core.display.HTML object>
+{"step": 29, "loss": 0.2962, "grad_norm": 6.53125, "learning_rate": 1.8285714285714288e-05, "entropy": 0.8954460471868515, "num_tokens": 353827.0, "mean_token_accuracy": 0.9130876064300537, "epoch": 0.5576923076923077}
+<IPython.core.display.HTML object>
+{"step": 30, "loss": 0.292, "grad_norm": 6.25, "learning_rate": 1.8142857142857146e-05, "entropy": 0.876248836517334, "num_tokens": 365581.0, "mean_token_accuracy": 0.9185800552368164, "epoch": 0.5769230769230769}
+<IPython.core.display.HTML object>
+{"step": 31, "loss": 0.2701, "grad_norm": 5.8125, "learning_rate": 1.8e-05, "entropy": 0.8604217022657394, "num_tokens": 377887.0, "mean_token_accuracy": 0.9294938296079636, "epoch": 0.5961538461538461}
+<IPython.core.display.HTML object>
+{"step": 32, "loss": 0.315, "grad_norm": 5.84375, "learning_rate": 1.785714285714286e-05, "entropy": 0.8646412044763565, "num_tokens": 390338.0, "mean_token_accuracy": 0.8977239280939102, "epoch": 0.6153846153846154}
+<IPython.core.display.HTML object>
+{"step": 33, "loss": 0.3462, "grad_norm": 6.125, "learning_rate": 1.7714285714285717e-05, "entropy": 0.8712095767259598, "num_tokens": 402351.0, "mean_token_accuracy": 0.8984052538871765, "epoch": 0.6346153846153846}
+<IPython.core.display.HTML object>
+{"step": 34, "loss": 0.4189, "grad_norm": 6.5, "learning_rate": 1.757142857142857e-05, "entropy": 0.8628610372543335, "num_tokens": 414869.0, "mean_token_accuracy": 0.8981727659702301, "epoch": 0.6538461538461539}
+<IPython.core.display.HTML object>
+{"step": 35, "loss": 0.2312, "grad_norm": 6.9375, "learning_rate": 1.742857142857143e-05, "entropy": 0.8739238530397415, "num_tokens": 426682.0, "mean_token_accuracy": 0.9307074248790741, "epoch": 0.6730769230769231}
+<IPython.core.display.HTML object>
+{"step": 36, "loss": 0.2871, "grad_norm": 6.34375, "learning_rate": 1.7285714285714287e-05, "entropy": 0.8831895589828491, "num_tokens": 438665.0, "mean_token_accuracy": 0.8997501879930496, "epoch": 0.6923076923076923}
+<IPython.core.display.HTML object>
+{"step": 37, "loss": 0.3114, "grad_norm": 6.28125, "learning_rate": 1.7142857142857142e-05, "entropy": 0.8818491548299789, "num_tokens": 450680.0, "mean_token_accuracy": 0.9171880632638931, "epoch": 0.7115384615384616}
+<IPython.core.display.HTML object>
+{"step": 38, "loss": 0.279, "grad_norm": 5.84375, "learning_rate": 1.7e-05, "entropy": 0.8980026096105576, "num_tokens": 462202.0, "mean_token_accuracy": 0.9185401052236557, "epoch": 0.7307692307692307}
+<IPython.core.display.HTML object>
+{"step": 39, "loss": 0.2558, "grad_norm": 6.3125, "learning_rate": 1.6857142857142858e-05, "entropy": 0.8891977369785309, "num_tokens": 473972.0, "mean_token_accuracy": 0.9343298375606537, "epoch": 0.75}
+<IPython.core.display.HTML object>
+{"step": 40, "loss": 0.2423, "grad_norm": 5.78125, "learning_rate": 1.6714285714285716e-05, "entropy": 0.8779440224170685, "num_tokens": 485904.0, "mean_token_accuracy": 0.931712880730629, "epoch": 0.7692307692307693}
+<IPython.core.display.HTML object>
+{"step": 41, "loss": 0.2388, "grad_norm": 5.8125, "learning_rate": 1.6571428571428574e-05, "entropy": 0.8765020370483398, "num_tokens": 497937.0, "mean_token_accuracy": 0.9376787394285202, "epoch": 0.7884615384615384}
+<IPython.core.display.HTML object>
+{"step": 42, "loss": 0.3204, "grad_norm": 6.65625, "learning_rate": 1.642857142857143e-05, "entropy": 0.8986702114343643, "num_tokens": 509860.0, "mean_token_accuracy": 0.9165722727775574, "epoch": 0.8076923076923077}
+<IPython.core.display.HTML object>
+{"step": 43, "loss": 0.2841, "grad_norm": 6.375, "learning_rate": 1.6285714285714287e-05, "entropy": 0.8914406001567841, "num_tokens": 521730.0, "mean_token_accuracy": 0.9216130673885345, "epoch": 0.8269230769230769}
+<IPython.core.display.HTML object>
+{"step": 44, "loss": 0.3243, "grad_norm": 5.5625, "learning_rate": 1.6142857142857145e-05, "entropy": 0.8636871874332428, "num_tokens": 534341.0, "mean_token_accuracy": 0.9065715223550797, "epoch": 0.8461538461538461}
+<IPython.core.display.HTML object>
+{"step": 45, "loss": 0.332, "grad_norm": 6.53125, "learning_rate": 1.6000000000000003e-05, "entropy": 0.8822576999664307, "num_tokens": 546068.0, "mean_token_accuracy": 0.9059515446424484, "epoch": 0.8653846153846154}
+<IPython.core.display.HTML object>
+{"step": 46, "loss": 0.218, "grad_norm": 4.4375, "learning_rate": 1.5857142857142857e-05, "entropy": 0.8565091043710709, "num_tokens": 558793.0, "mean_token_accuracy": 0.9377619922161102, "epoch": 0.8846153846153846}
+<IPython.core.display.HTML object>
+{"step": 47, "loss": 0.2435, "grad_norm": 5.1875, "learning_rate": 1.5714285714285715e-05, "entropy": 0.8636699616909027, "num_tokens": 570934.0, "mean_token_accuracy": 0.9341390877962112, "epoch": 0.9038461538461539}
+<IPython.core.display.HTML object>
+{"step": 48, "loss": 0.1707, "grad_norm": 4.0, "learning_rate": 1.5571428571428573e-05, "entropy": 0.8291372805833817, "num_tokens": 584037.0, "mean_token_accuracy": 0.9346283674240112, "epoch": 0.9230769230769231}
+<IPython.core.display.HTML object>
+{"step": 49, "loss": 0.298, "grad_norm": 5.84375, "learning_rate": 1.542857142857143e-05, "entropy": 0.866783931851387, "num_tokens": 595643.0, "mean_token_accuracy": 0.9114187359809875, "epoch": 0.9423076923076923}
+<IPython.core.display.HTML object>
+{"step": 50, "loss": 0.2612, "grad_norm": 5.0625, "learning_rate": 1.5285714285714286e-05, "entropy": 0.8418506979942322, "num_tokens": 608077.0, "mean_token_accuracy": 0.9106699973344803, "epoch": 0.9615384615384616}
+<IPython.core.display.HTML object>
+{"step": 51, "loss": 0.2713, "grad_norm": 5.875, "learning_rate": 1.5142857142857144e-05, "entropy": 0.8413299024105072, "num_tokens": 620291.0, "mean_token_accuracy": 0.9224317669868469, "epoch": 0.9807692307692307}
+<IPython.core.display.HTML object>
+{"step": 52, "loss": 0.2401, "grad_norm": 5.9375, "learning_rate": 1.5000000000000002e-05, "entropy": 0.8312285095453262, "num_tokens": 631625.0, "mean_token_accuracy": 0.9275245517492294, "epoch": 1.0}
+<IPython.core.display.HTML object>
+<IPython.core.display.HTML object>
+<IPython.core.display.HTML object>
+<IPython.core.display.HTML object>
+<IPython.core.display.HTML object>
+<IPython.core.display.HTML object>
+<IPython.core.display.HTML object>
+<IPython.core.display.HTML object>
+<IPython.core.display.HTML object>
+<IPython.core.display.HTML object>
+<IPython.core.display.HTML object>
+<IPython.core.display.HTML object>
+<IPython.core.display.HTML object>
+<IPython.core.display.HTML object>
+<IPython.core.display.HTML object>
+{"step": 52, "eval_loss": 0.3377179801464081, "eval_runtime": 1.8273, "eval_samples_per_second": 49.799, "eval_steps_per_second": 12.587, "eval_entropy": 0.8497529237166696, "eval_num_tokens": 631625.0, "eval_mean_token_accuracy": 0.9096898229225822, "epoch": 1.0}
+<IPython.core.display.HTML object>
+<IPython.core.display.HTML object>
+{"step": 53, "loss": 0.2349, "grad_norm": 6.03125, "learning_rate": 1.4857142857142858e-05, "entropy": 0.8487564325332642, "num_tokens": 643474.0, "mean_token_accuracy": 0.9315300136804581, "epoch": 1.0192307692307692}
+<IPython.core.display.HTML object>
+{"step": 54, "loss": 0.1871, "grad_norm": 4.34375, "learning_rate": 1.4714285714285716e-05, "entropy": 0.8269114047288895, "num_tokens": 655591.0, "mean_token_accuracy": 0.9540039300918579, "epoch": 1.0384615384615385}
+<IPython.core.display.HTML object>
+{"step": 55, "loss": 0.1185, "grad_norm": 3.78125, "learning_rate": 1.4571428571428573e-05, "entropy": 0.7965040355920792, "num_tokens": 668349.0, "mean_token_accuracy": 0.9641226381063461, "epoch": 1.0576923076923077}
+<IPython.core.display.HTML object>
+{"step": 56, "loss": 0.1642, "grad_norm": 3.5, "learning_rate": 1.4428571428571429e-05, "entropy": 0.7780420035123825, "num_tokens": 681472.0, "mean_token_accuracy": 0.9541755467653275, "epoch": 1.0769230769230769}
+<IPython.core.display.HTML object>
+{"step": 57, "loss": 0.2255, "grad_norm": 5.5625, "learning_rate": 1.4285714285714287e-05, "entropy": 0.8407135903835297, "num_tokens": 692999.0, "mean_token_accuracy": 0.9325857907533646, "epoch": 1.0961538461538463}
+<IPython.core.display.HTML object>
+{"step": 58, "loss": 0.1722, "grad_norm": 3.90625, "learning_rate": 1.4142857142857145e-05, "entropy": 0.8096728026866913, "num_tokens": 705040.0, "mean_token_accuracy": 0.9557658135890961, "epoch": 1.1153846153846154}
+<IPython.core.display.HTML object>
+{"step": 59, "loss": 0.1641, "grad_norm": 5.0, "learning_rate": 1.4e-05, "entropy": 0.8109068423509598, "num_tokens": 717047.0, "mean_token_accuracy": 0.9455702006816864, "epoch": 1.1346153846153846}
+<IPython.core.display.HTML object>
+{"step": 60, "loss": 0.205, "grad_norm": 4.09375, "learning_rate": 1.3857142857142858e-05, "entropy": 0.7780671119689941, "num_tokens": 730096.0, "mean_token_accuracy": 0.938358798623085, "epoch": 1.1538461538461537}
+<IPython.core.display.HTML object>
+{"step": 61, "loss": 0.1834, "grad_norm": 4.3125, "learning_rate": 1.3714285714285716e-05, "entropy": 0.7933339476585388, "num_tokens": 742430.0, "mean_token_accuracy": 0.9470158219337463, "epoch": 1.1730769230769231}
+<IPython.core.display.HTML object>
+{"step": 62, "loss": 0.1582, "grad_norm": 3.734375, "learning_rate": 1.3571428571428574e-05, "entropy": 0.795897588133812, "num_tokens": 754597.0, "mean_token_accuracy": 0.9625797122716904, "epoch": 1.1923076923076923}
+<IPython.core.display.HTML object>
+{"step": 63, "loss": 0.2308, "grad_norm": 5.75, "learning_rate": 1.3428571428571429e-05, "entropy": 0.8196258246898651, "num_tokens": 766145.0, "mean_token_accuracy": 0.9306873381137848, "epoch": 1.2115384615384615}
+<IPython.core.display.HTML object>
+{"step": 64, "loss": 0.1865, "grad_norm": 4.53125, "learning_rate": 1.3285714285714287e-05, "entropy": 0.7940565347671509, "num_tokens": 778242.0, "mean_token_accuracy": 0.943245992064476, "epoch": 1.2307692307692308}
+<IPython.core.display.HTML object>
+{"step": 65, "loss": 0.1502, "grad_norm": 3.953125, "learning_rate": 1.3142857142857145e-05, "entropy": 0.7716320902109146, "num_tokens": 790911.0, "mean_token_accuracy": 0.9584133177995682, "epoch": 1.25}
+<IPython.core.display.HTML object>
+{"step": 66, "loss": 0.2863, "grad_norm": 6.3125, "learning_rate": 1.3000000000000001e-05, "entropy": 0.8282500505447388, "num_tokens": 802353.0, "mean_token_accuracy": 0.9214459657669067, "epoch": 1.2692307692307692}
+<IPython.core.display.HTML object>
+{"step": 67, "loss": 0.157, "grad_norm": 4.1875, "learning_rate": 1.2857142857142859e-05, "entropy": 0.7727298736572266, "num_tokens": 815313.0, "mean_token_accuracy": 0.9512367844581604, "epoch": 1.2884615384615383}
+<IPython.core.display.HTML object>
+{"step": 68, "loss": 0.1678, "grad_norm": 4.625, "learning_rate": 1.2714285714285715e-05, "entropy": 0.785577192902565, "num_tokens": 827461.0, "mean_token_accuracy": 0.9475890845060349, "epoch": 1.3076923076923077}
+<IPython.core.display.HTML object>
+{"step": 69, "loss": 0.2685, "grad_norm": 6.5, "learning_rate": 1.2571428571428572e-05, "entropy": 0.8343445360660553, "num_tokens": 838553.0, "mean_token_accuracy": 0.9120729118585587, "epoch": 1.3269230769230769}
+<IPython.core.display.HTML object>
+{"step": 70, "loss": 0.1353, "grad_norm": 4.03125, "learning_rate": 1.242857142857143e-05, "entropy": 0.7631918638944626, "num_tokens": 851186.0, "mean_token_accuracy": 0.9581387788057327, "epoch": 1.3461538461538463}
+<IPython.core.display.HTML object>
+{"step": 71, "loss": 0.2811, "grad_norm": 6.21875, "learning_rate": 1.2285714285714288e-05, "entropy": 0.7966644614934921, "num_tokens": 862753.0, "mean_token_accuracy": 0.9145932793617249, "epoch": 1.3653846153846154}
+<IPython.core.display.HTML object>
+{"step": 72, "loss": 0.1912, "grad_norm": 5.21875, "learning_rate": 1.2142857142857142e-05, "entropy": 0.7989197820425034, "num_tokens": 874432.0, "mean_token_accuracy": 0.9412569552659988, "epoch": 1.3846153846153846}
+<IPython.core.display.HTML object>
+{"step": 73, "loss": 0.157, "grad_norm": 4.3125, "learning_rate": 1.2e-05, "entropy": 0.7676137685775757, "num_tokens": 886838.0, "mean_token_accuracy": 0.9375458061695099, "epoch": 1.4038461538461537}
+<IPython.core.display.HTML object>
+{"step": 74, "loss": 0.259, "grad_norm": 4.6875, "learning_rate": 1.1857142857142858e-05, "entropy": 0.7622272223234177, "num_tokens": 899781.0, "mean_token_accuracy": 0.9314491748809814, "epoch": 1.4230769230769231}
+<IPython.core.display.HTML object>
+{"step": 75, "loss": 0.184, "grad_norm": 5.625, "learning_rate": 1.1714285714285716e-05, "entropy": 0.7702908515930176, "num_tokens": 911801.0, "mean_token_accuracy": 0.9404424130916595, "epoch": 1.4423076923076923}
+<IPython.core.display.HTML object>
+{"step": 76, "loss": 0.1841, "grad_norm": 6.5625, "learning_rate": 1.1571428571428573e-05, "entropy": 0.7924672961235046, "num_tokens": 923365.0, "mean_token_accuracy": 0.9465988725423813, "epoch": 1.4615384615384617}
+<IPython.core.display.HTML object>
+{"step": 77, "loss": 0.2087, "grad_norm": 4.6875, "learning_rate": 1.1428571428571429e-05, "entropy": 0.7660053670406342, "num_tokens": 935909.0, "mean_token_accuracy": 0.9376097619533539, "epoch": 1.4807692307692308}
+<IPython.core.display.HTML object>
+{"step": 78, "loss": 0.1594, "grad_norm": 4.46875, "learning_rate": 1.1285714285714287e-05, "entropy": 0.7687481641769409, "num_tokens": 947884.0, "mean_token_accuracy": 0.9501391649246216, "epoch": 1.5}
+<IPython.core.display.HTML object>
+{"step": 79, "loss": 0.188, "grad_norm": 9.125, "learning_rate": 1.1142857142857143e-05, "entropy": 0.7530494630336761, "num_tokens": 960579.0, "mean_token_accuracy": 0.9432078450918198, "epoch": 1.5192307692307692}
+<IPython.core.display.HTML object>
+{"step": 80, "loss": 0.222, "grad_norm": 5.71875, "learning_rate": 1.1000000000000001e-05, "entropy": 0.7818173617124557, "num_tokens": 972267.0, "mean_token_accuracy": 0.9305176436901093, "epoch": 1.5384615384615383}
+<IPython.core.display.HTML object>
+{"step": 81, "loss": 0.1637, "grad_norm": 4.625, "learning_rate": 1.0857142857142858e-05, "entropy": 0.7668831944465637, "num_tokens": 984303.0, "mean_token_accuracy": 0.9520643651485443, "epoch": 1.5576923076923077}
+<IPython.core.display.HTML object>
+{"step": 82, "loss": 0.1634, "grad_norm": 4.40625, "learning_rate": 1.0714285714285714e-05, "entropy": 0.7601354122161865, "num_tokens": 996487.0, "mean_token_accuracy": 0.949545368552208, "epoch": 1.5769230769230769}
+<IPython.core.display.HTML object>
+{"step": 83, "loss": 0.1769, "grad_norm": 4.40625, "learning_rate": 1.0571428571428572e-05, "entropy": 0.7684098780155182, "num_tokens": 1008428.0, "mean_token_accuracy": 0.9329779595136642, "epoch": 1.5961538461538463}
+<IPython.core.display.HTML object>
+{"step": 84, "loss": 0.1351, "grad_norm": 4.25, "learning_rate": 1.042857142857143e-05, "entropy": 0.7370993047952652, "num_tokens": 1021018.0, "mean_token_accuracy": 0.958741158246994, "epoch": 1.6153846153846154}
+<IPython.core.display.HTML object>
+{"step": 85, "loss": 0.1804, "grad_norm": 6.34375, "learning_rate": 1.0285714285714285e-05, "entropy": 0.786833256483078, "num_tokens": 1032322.0, "mean_token_accuracy": 0.9360545724630356, "epoch": 1.6346153846153846}
+<IPython.core.display.HTML object>
+{"step": 86, "loss": 0.1333, "grad_norm": 4.5625, "learning_rate": 1.0142857142857143e-05, "entropy": 0.7403586804866791, "num_tokens": 1044781.0, "mean_token_accuracy": 0.9671235829591751, "epoch": 1.6538461538461537}
+<IPython.core.display.HTML object>
+{"step": 87, "loss": 0.1936, "grad_norm": 4.125, "learning_rate": 1e-05, "entropy": 0.7431602478027344, "num_tokens": 1057428.0, "mean_token_accuracy": 0.9310438185930252, "epoch": 1.6730769230769231}
+<IPython.core.display.HTML object>
+{"step": 88, "loss": 0.1799, "grad_norm": 5.28125, "learning_rate": 9.857142857142859e-06, "entropy": 0.7567109167575836, "num_tokens": 1069616.0, "mean_token_accuracy": 0.9463447630405426, "epoch": 1.6923076923076923}
+<IPython.core.display.HTML object>
+{"step": 89, "loss": 0.2784, "grad_norm": 6.5, "learning_rate": 9.714285714285715e-06, "entropy": 0.7698789238929749, "num_tokens": 1081308.0, "mean_token_accuracy": 0.9212136715650558, "epoch": 1.7115384615384617}
+<IPython.core.display.HTML object>
+{"step": 90, "loss": 0.1587, "grad_norm": 4.0, "learning_rate": 9.571428571428573e-06, "entropy": 0.7538917362689972, "num_tokens": 1093713.0, "mean_token_accuracy": 0.9539144784212112, "epoch": 1.7307692307692308}
+<IPython.core.display.HTML object>
+{"step": 91, "loss": 0.2383, "grad_norm": 5.5625, "learning_rate": 9.42857142857143e-06, "entropy": 0.7718972861766815, "num_tokens": 1105742.0, "mean_token_accuracy": 0.9206801205873489, "epoch": 1.75}
+<IPython.core.display.HTML object>
+{"step": 92, "loss": 0.1391, "grad_norm": 4.03125, "learning_rate": 9.285714285714288e-06, "entropy": 0.7487066835165024, "num_tokens": 1118378.0, "mean_token_accuracy": 0.9450760930776596, "epoch": 1.7692307692307692}
+<IPython.core.display.HTML object>
+{"step": 93, "loss": 0.1493, "grad_norm": 3.5625, "learning_rate": 9.142857142857144e-06, "entropy": 0.7338107079267502, "num_tokens": 1131350.0, "mean_token_accuracy": 0.951798677444458, "epoch": 1.7884615384615383}
+<IPython.core.display.HTML object>
+{"step": 94, "loss": 0.2391, "grad_norm": 6.8125, "learning_rate": 9e-06, "entropy": 0.7851654142141342, "num_tokens": 1142780.0, "mean_token_accuracy": 0.9144313931465149, "epoch": 1.8076923076923077}
+<IPython.core.display.HTML object>
+{"step": 95, "loss": 0.219, "grad_norm": 5.625, "learning_rate": 8.857142857142858e-06, "entropy": 0.7901291102170944, "num_tokens": 1154185.0, "mean_token_accuracy": 0.9362325221300125, "epoch": 1.8269230769230769}
+<IPython.core.display.HTML object>
+{"step": 96, "loss": 0.1737, "grad_norm": 4.78125, "learning_rate": 8.714285714285715e-06, "entropy": 0.7614597678184509, "num_tokens": 1166084.0, "mean_token_accuracy": 0.944293662905693, "epoch": 1.8461538461538463}
+<IPython.core.display.HTML object>
+{"step": 97, "loss": 0.1719, "grad_norm": 4.28125, "learning_rate": 8.571428571428571e-06, "entropy": 0.7478364706039429, "num_tokens": 1178540.0, "mean_token_accuracy": 0.9487051218748093, "epoch": 1.8653846153846154}
+<IPython.core.display.HTML object>
+{"step": 98, "loss": 0.1622, "grad_norm": 4.28125, "learning_rate": 8.428571428571429e-06, "entropy": 0.7429811507463455, "num_tokens": 1190972.0, "mean_token_accuracy": 0.9576622098684311, "epoch": 1.8846153846153846}
+<IPython.core.display.HTML object>
+{"step": 99, "loss": 0.1531, "grad_norm": 3.90625, "learning_rate": 8.285714285714287e-06, "entropy": 0.7468247711658478, "num_tokens": 1203322.0, "mean_token_accuracy": 0.9526482373476028, "epoch": 1.9038461538461537}
+<IPython.core.display.HTML object>
+{"step": 100, "loss": 0.1719, "grad_norm": 5.53125, "learning_rate": 8.142857142857143e-06, "entropy": 0.7725280225276947, "num_tokens": 1214896.0, "mean_token_accuracy": 0.9493766874074936, "epoch": 1.9230769230769231}
+<IPython.core.display.HTML object>
+{"step": 101, "loss": 0.1764, "grad_norm": 4.65625, "learning_rate": 8.000000000000001e-06, "entropy": 0.7709232568740845, "num_tokens": 1226784.0, "mean_token_accuracy": 0.9461191147565842, "epoch": 1.9423076923076923}
+<IPython.core.display.HTML object>
+{"step": 102, "loss": 0.1907, "grad_norm": 4.28125, "learning_rate": 7.857142857142858e-06, "entropy": 0.7435170263051987, "num_tokens": 1239590.0, "mean_token_accuracy": 0.9447798877954483, "epoch": 1.9615384615384617}
+<IPython.core.display.HTML object>
+{"step": 103, "loss": 0.2579, "grad_norm": 6.78125, "learning_rate": 7.714285714285716e-06, "entropy": 0.7932079136371613, "num_tokens": 1250779.0, "mean_token_accuracy": 0.9289820641279221, "epoch": 1.9807692307692308}
+<IPython.core.display.HTML object>
+{"step": 104, "loss": 0.1288, "grad_norm": 3.734375, "learning_rate": 7.571428571428572e-06, "entropy": 0.7210464328527451, "num_tokens": 1263250.0, "mean_token_accuracy": 0.9591961801052094, "epoch": 2.0}
+<IPython.core.display.HTML object>
+<IPython.core.display.HTML object>
+<IPython.core.display.HTML object>
+<IPython.core.display.HTML object>
+<IPython.core.display.HTML object>
+<IPython.core.display.HTML object>
+<IPython.core.display.HTML object>
+<IPython.core.display.HTML object>
+<IPython.core.display.HTML object>
+<IPython.core.display.HTML object>
+<IPython.core.display.HTML object>
+<IPython.core.display.HTML object>
+<IPython.core.display.HTML object>
+<IPython.core.display.HTML object>
+<IPython.core.display.HTML object>
+{"step": 104, "eval_loss": 0.30773892998695374, "eval_runtime": 1.8059, "eval_samples_per_second": 50.39, "eval_steps_per_second": 12.736, "eval_entropy": 0.7714037169580874, "eval_num_tokens": 1263250.0, "eval_mean_token_accuracy": 0.9188150996747224, "epoch": 2.0}
+<IPython.core.display.HTML object>
+<IPython.core.display.HTML object>
+{"step": 105, "loss": 0.1625, "grad_norm": 3.953125, "learning_rate": 7.428571428571429e-06, "entropy": 0.7456042766571045, "num_tokens": 1275562.0, "mean_token_accuracy": 0.9415661841630936, "epoch": 2.019230769230769}
+<IPython.core.display.HTML object>
+{"step": 106, "loss": 0.2168, "grad_norm": 6.1875, "learning_rate": 7.285714285714286e-06, "entropy": 0.7863442003726959, "num_tokens": 1286788.0, "mean_token_accuracy": 0.9294474273920059, "epoch": 2.0384615384615383}
+<IPython.core.display.HTML object>
+{"step": 107, "loss": 0.1725, "grad_norm": 4.34375, "learning_rate": 7.1428571428571436e-06, "entropy": 0.7755613029003143, "num_tokens": 1298463.0, "mean_token_accuracy": 0.9415121078491211, "epoch": 2.0576923076923075}
+<IPython.core.display.HTML object>
+{"step": 108, "loss": 0.1559, "grad_norm": 4.28125, "learning_rate": 7e-06, "entropy": 0.7651634961366653, "num_tokens": 1310294.0, "mean_token_accuracy": 0.9472498297691345, "epoch": 2.076923076923077}
+<IPython.core.display.HTML object>
+{"step": 109, "loss": 0.1905, "grad_norm": 4.5625, "learning_rate": 6.857142857142858e-06, "entropy": 0.7599570453166962, "num_tokens": 1322398.0, "mean_token_accuracy": 0.9364456534385681, "epoch": 2.0961538461538463}
+<IPython.core.display.HTML object>
+{"step": 110, "loss": 0.1503, "grad_norm": 4.0625, "learning_rate": 6.714285714285714e-06, "entropy": 0.7566327750682831, "num_tokens": 1334632.0, "mean_token_accuracy": 0.9613383710384369, "epoch": 2.1153846153846154}
+<IPython.core.display.HTML object>
+{"step": 111, "loss": 0.1557, "grad_norm": 4.71875, "learning_rate": 6.571428571428572e-06, "entropy": 0.7617351114749908, "num_tokens": 1346301.0, "mean_token_accuracy": 0.9477323293685913, "epoch": 2.1346153846153846}
+<IPython.core.display.HTML object>
+{"step": 112, "loss": 0.1649, "grad_norm": 3.671875, "learning_rate": 6.4285714285714295e-06, "entropy": 0.7311092466115952, "num_tokens": 1359429.0, "mean_token_accuracy": 0.94955874979496, "epoch": 2.1538461538461537}
+<IPython.core.display.HTML object>
+{"step": 113, "loss": 0.1306, "grad_norm": 4.875, "learning_rate": 6.285714285714286e-06, "entropy": 0.7525933086872101, "num_tokens": 1371132.0, "mean_token_accuracy": 0.9551027119159698, "epoch": 2.173076923076923}
+<IPython.core.display.HTML object>
+{"step": 114, "loss": 0.1737, "grad_norm": 4.625, "learning_rate": 6.142857142857144e-06, "entropy": 0.7444224059581757, "num_tokens": 1383559.0, "mean_token_accuracy": 0.9345417767763138, "epoch": 2.1923076923076925}
+<IPython.core.display.HTML object>
+{"step": 115, "loss": 0.1221, "grad_norm": 3.21875, "learning_rate": 6e-06, "entropy": 0.7064068913459778, "num_tokens": 1396752.0, "mean_token_accuracy": 0.9675098061561584, "epoch": 2.2115384615384617}
+<IPython.core.display.HTML object>
+{"step": 116, "loss": 0.1496, "grad_norm": 3.828125, "learning_rate": 5.857142857142858e-06, "entropy": 0.7350960373878479, "num_tokens": 1409278.0, "mean_token_accuracy": 0.9505264014005661, "epoch": 2.230769230769231}
+<IPython.core.display.HTML object>
+{"step": 117, "loss": 0.1675, "grad_norm": 4.25, "learning_rate": 5.7142857142857145e-06, "entropy": 0.752301350235939, "num_tokens": 1421371.0, "mean_token_accuracy": 0.9409026950597763, "epoch": 2.25}
+<IPython.core.display.HTML object>
+{"step": 118, "loss": 0.1873, "grad_norm": 5.4375, "learning_rate": 5.571428571428572e-06, "entropy": 0.7688854783773422, "num_tokens": 1432756.0, "mean_token_accuracy": 0.9296777695417404, "epoch": 2.269230769230769}
+<IPython.core.display.HTML object>
+{"step": 119, "loss": 0.163, "grad_norm": 4.375, "learning_rate": 5.428571428571429e-06, "entropy": 0.7274917960166931, "num_tokens": 1445024.0, "mean_token_accuracy": 0.9524551182985306, "epoch": 2.2884615384615383}
+<IPython.core.display.HTML object>
+{"step": 120, "loss": 0.1614, "grad_norm": 4.875, "learning_rate": 5.285714285714286e-06, "entropy": 0.7616934925317764, "num_tokens": 1456566.0, "mean_token_accuracy": 0.950474739074707, "epoch": 2.3076923076923075}
+<IPython.core.display.HTML object>
+{"step": 121, "loss": 0.2095, "grad_norm": 4.4375, "learning_rate": 5.142857142857142e-06, "entropy": 0.7529464960098267, "num_tokens": 1468783.0, "mean_token_accuracy": 0.9267293214797974, "epoch": 2.326923076923077}
+<IPython.core.display.HTML object>
+{"step": 122, "loss": 0.1087, "grad_norm": 3.21875, "learning_rate": 5e-06, "entropy": 0.699637234210968, "num_tokens": 1481891.0, "mean_token_accuracy": 0.9592393934726715, "epoch": 2.3461538461538463}
+<IPython.core.display.HTML object>
+{"step": 123, "loss": 0.19, "grad_norm": 5.40625, "learning_rate": 4.857142857142858e-06, "entropy": 0.7448950707912445, "num_tokens": 1494029.0, "mean_token_accuracy": 0.9451982378959656, "epoch": 2.3653846153846154}
+<IPython.core.display.HTML object>
+{"step": 124, "loss": 0.1487, "grad_norm": 3.890625, "learning_rate": 4.714285714285715e-06, "entropy": 0.7262329310178757, "num_tokens": 1506638.0, "mean_token_accuracy": 0.9594864100217819, "epoch": 2.3846153846153846}
+<IPython.core.display.HTML object>
+{"step": 125, "loss": 0.1325, "grad_norm": 4.46875, "learning_rate": 4.571428571428572e-06, "entropy": 0.7449012100696564, "num_tokens": 1518267.0, "mean_token_accuracy": 0.9682140201330185, "epoch": 2.4038461538461537}
+<IPython.core.display.HTML object>
+{"step": 126, "loss": 0.1435, "grad_norm": 4.34375, "learning_rate": 4.428571428571429e-06, "entropy": 0.7379435151815414, "num_tokens": 1530265.0, "mean_token_accuracy": 0.9585963934659958, "epoch": 2.423076923076923}
+<IPython.core.display.HTML object>
+{"step": 127, "loss": 0.1762, "grad_norm": 4.46875, "learning_rate": 4.2857142857142855e-06, "entropy": 0.7366261929273605, "num_tokens": 1542267.0, "mean_token_accuracy": 0.9420828372240067, "epoch": 2.4423076923076925}
+<IPython.core.display.HTML object>
+{"step": 128, "loss": 0.1373, "grad_norm": 5.09375, "learning_rate": 4.1428571428571435e-06, "entropy": 0.7420640885829926, "num_tokens": 1553913.0, "mean_token_accuracy": 0.9551773369312286, "epoch": 2.4615384615384617}
+<IPython.core.display.HTML object>
+{"step": 129, "loss": 0.1708, "grad_norm": 4.46875, "learning_rate": 4.000000000000001e-06, "entropy": 0.7328051924705505, "num_tokens": 1565868.0, "mean_token_accuracy": 0.9499817937612534, "epoch": 2.480769230769231}
+<IPython.core.display.HTML object>
+{"step": 130, "loss": 0.1267, "grad_norm": 5.375, "learning_rate": 3.857142857142858e-06, "entropy": 0.7430030703544617, "num_tokens": 1577689.0, "mean_token_accuracy": 0.959772989153862, "epoch": 2.5}
+<IPython.core.display.HTML object>
+{"step": 131, "loss": 0.1909, "grad_norm": 5.21875, "learning_rate": 3.7142857142857146e-06, "entropy": 0.7435107231140137, "num_tokens": 1589460.0, "mean_token_accuracy": 0.9206787496805191, "epoch": 2.519230769230769}
+<IPython.core.display.HTML object>
+{"step": 132, "loss": 0.1021, "grad_norm": 2.8125, "learning_rate": 3.5714285714285718e-06, "entropy": 0.6974920034408569, "num_tokens": 1602817.0, "mean_token_accuracy": 0.9698831588029861, "epoch": 2.5384615384615383}
+<IPython.core.display.HTML object>
+{"step": 133, "loss": 0.1324, "grad_norm": 3.890625, "learning_rate": 3.428571428571429e-06, "entropy": 0.7222815304994583, "num_tokens": 1614891.0, "mean_token_accuracy": 0.9677747786045074, "epoch": 2.5576923076923075}
+<IPython.core.display.HTML object>
+{"step": 134, "loss": 0.1495, "grad_norm": 4.3125, "learning_rate": 3.285714285714286e-06, "entropy": 0.7375234961509705, "num_tokens": 1626483.0, "mean_token_accuracy": 0.9613189548254013, "epoch": 2.5769230769230766}
+<IPython.core.display.HTML object>
+{"step": 135, "loss": 0.1421, "grad_norm": 4.65625, "learning_rate": 3.142857142857143e-06, "entropy": 0.7234447449445724, "num_tokens": 1638388.0, "mean_token_accuracy": 0.949598640203476, "epoch": 2.5961538461538463}
+<IPython.core.display.HTML object>
+{"step": 136, "loss": 0.1328, "grad_norm": 4.1875, "learning_rate": 3e-06, "entropy": 0.7219142764806747, "num_tokens": 1650494.0, "mean_token_accuracy": 0.9646525532007217, "epoch": 2.6153846153846154}
+<IPython.core.display.HTML object>
+{"step": 137, "loss": 0.1242, "grad_norm": 3.890625, "learning_rate": 2.8571428571428573e-06, "entropy": 0.7161966264247894, "num_tokens": 1662793.0, "mean_token_accuracy": 0.9678387194871902, "epoch": 2.6346153846153846}
+<IPython.core.display.HTML object>
+{"step": 138, "loss": 0.1842, "grad_norm": 5.71875, "learning_rate": 2.7142857142857144e-06, "entropy": 0.7547372877597809, "num_tokens": 1674018.0, "mean_token_accuracy": 0.9487438797950745, "epoch": 2.6538461538461537}
+<IPython.core.display.HTML object>
+{"step": 139, "loss": 0.1271, "grad_norm": 4.3125, "learning_rate": 2.571428571428571e-06, "entropy": 0.7043062895536423, "num_tokens": 1686634.0, "mean_token_accuracy": 0.9573483914136887, "epoch": 2.6730769230769234}
+<IPython.core.display.HTML object>
+{"step": 140, "loss": 0.1117, "grad_norm": 3.515625, "learning_rate": 2.428571428571429e-06, "entropy": 0.7073255479335785, "num_tokens": 1699197.0, "mean_token_accuracy": 0.9627923369407654, "epoch": 2.6923076923076925}
+<IPython.core.display.HTML object>
+{"step": 141, "loss": 0.144, "grad_norm": 4.40625, "learning_rate": 2.285714285714286e-06, "entropy": 0.7273936867713928, "num_tokens": 1711470.0, "mean_token_accuracy": 0.9533477574586868, "epoch": 2.7115384615384617}
+<IPython.core.display.HTML object>
+{"step": 142, "loss": 0.1545, "grad_norm": 4.15625, "learning_rate": 2.1428571428571427e-06, "entropy": 0.7080974578857422, "num_tokens": 1723862.0, "mean_token_accuracy": 0.9605694562196732, "epoch": 2.730769230769231}
+<IPython.core.display.HTML object>
+{"step": 143, "loss": 0.1277, "grad_norm": 4.21875, "learning_rate": 2.0000000000000003e-06, "entropy": 0.7234551012516022, "num_tokens": 1735690.0, "mean_token_accuracy": 0.9555901885032654, "epoch": 2.75}
+<IPython.core.display.HTML object>
+{"step": 144, "loss": 0.118, "grad_norm": 3.359375, "learning_rate": 1.8571428571428573e-06, "entropy": 0.6934631615877151, "num_tokens": 1748419.0, "mean_token_accuracy": 0.9594031274318695, "epoch": 2.769230769230769}
+<IPython.core.display.HTML object>
+{"step": 145, "loss": 0.1135, "grad_norm": 3.296875, "learning_rate": 1.7142857142857145e-06, "entropy": 0.6984990537166595, "num_tokens": 1761468.0, "mean_token_accuracy": 0.9676105678081512, "epoch": 2.7884615384615383}
+<IPython.core.display.HTML object>
+{"step": 146, "loss": 0.1786, "grad_norm": 4.125, "learning_rate": 1.5714285714285714e-06, "entropy": 0.7205204963684082, "num_tokens": 1773831.0, "mean_token_accuracy": 0.9528599828481674, "epoch": 2.8076923076923075}
+<IPython.core.display.HTML object>
+{"step": 147, "loss": 0.16, "grad_norm": 4.0, "learning_rate": 1.4285714285714286e-06, "entropy": 0.7050118744373322, "num_tokens": 1786959.0, "mean_token_accuracy": 0.9534685760736465, "epoch": 2.8269230769230766}
+<IPython.core.display.HTML object>
+{"step": 148, "loss": 0.1616, "grad_norm": 4.46875, "learning_rate": 1.2857142857142856e-06, "entropy": 0.7268613427877426, "num_tokens": 1798871.0, "mean_token_accuracy": 0.9515952169895172, "epoch": 2.8461538461538463}
+<IPython.core.display.HTML object>
+{"step": 149, "loss": 0.1442, "grad_norm": 4.21875, "learning_rate": 1.142857142857143e-06, "entropy": 0.7319749891757965, "num_tokens": 1810785.0, "mean_token_accuracy": 0.958169624209404, "epoch": 2.8653846153846154}
+<IPython.core.display.HTML object>
+{"step": 150, "loss": 0.0996, "grad_norm": 3.34375, "learning_rate": 1.0000000000000002e-06, "entropy": 0.7102873176336288, "num_tokens": 1823378.0, "mean_token_accuracy": 0.9640970975160599, "epoch": 2.8846153846153846}
+<IPython.core.display.HTML object>
+{"step": 151, "loss": 0.0881, "grad_norm": 3.421875, "learning_rate": 8.571428571428572e-07, "entropy": 0.7076434195041656, "num_tokens": 1835756.0, "mean_token_accuracy": 0.972061425447464, "epoch": 2.9038461538461537}
+<IPython.core.display.HTML object>
+{"step": 152, "loss": 0.1638, "grad_norm": 4.53125, "learning_rate": 7.142857142857143e-07, "entropy": 0.729580357670784, "num_tokens": 1847531.0, "mean_token_accuracy": 0.9476497620344162, "epoch": 2.9230769230769234}
+<IPython.core.display.HTML object>
+{"step": 153, "loss": 0.0923, "grad_norm": 3.96875, "learning_rate": 5.714285714285715e-07, "entropy": 0.7279109060764313, "num_tokens": 1859215.0, "mean_token_accuracy": 0.9706269800662994, "epoch": 2.9423076923076925}
+<IPython.core.display.HTML object>
+{"step": 154, "loss": 0.1198, "grad_norm": 4.40625, "learning_rate": 4.285714285714286e-07, "entropy": 0.7210542261600494, "num_tokens": 1871065.0, "mean_token_accuracy": 0.9586023390293121, "epoch": 2.9615384615384617}
+<IPython.core.display.HTML object>
+{"step": 155, "loss": 0.1081, "grad_norm": 3.9375, "learning_rate": 2.8571428571428575e-07, "entropy": 0.7365070134401321, "num_tokens": 1882722.0, "mean_token_accuracy": 0.9647245556116104, "epoch": 2.980769230769231}
+<IPython.core.display.HTML object>
+{"step": 156, "loss": 0.1049, "grad_norm": 3.296875, "learning_rate": 1.4285714285714287e-07, "entropy": 0.6999736577272415, "num_tokens": 1894875.0, "mean_token_accuracy": 0.9704477488994598, "epoch": 3.0}
+<IPython.core.display.HTML object>
+<IPython.core.display.HTML object>
+<IPython.core.display.HTML object>
+<IPython.core.display.HTML object>
+<IPython.core.display.HTML object>
+<IPython.core.display.HTML object>
+<IPython.core.display.HTML object>
+<IPython.core.display.HTML object>
+<IPython.core.display.HTML object>
+<IPython.core.display.HTML object>
+<IPython.core.display.HTML object>
+<IPython.core.display.HTML object>
+<IPython.core.display.HTML object>
+<IPython.core.display.HTML object>
+<IPython.core.display.HTML object>
+{"step": 156, "eval_loss": 0.3071238398551941, "eval_runtime": 1.6577, "eval_samples_per_second": 54.897, "eval_steps_per_second": 13.875, "eval_entropy": 0.7339212091072745, "eval_num_tokens": 1894875.0, "eval_mean_token_accuracy": 0.9196045787438102, "epoch": 3.0}
+<IPython.core.display.HTML object>
+{"step": 156, "train_runtime": 143.1515, "train_samples_per_second": 17.415, "train_steps_per_second": 1.09, "total_flos": 4812252918789888.0, "train_loss": 0.24311709427871767, "epoch": 3.0}
+<IPython.core.display.HTML object>
+CELL 24 END status=ok elapsed=171.2s
+CELL 25 START elapsed=171.2s
+<Figure size 900x400 with 1 Axes>
+CELL 25 END status=ok elapsed=171.4s
+CELL 27 START elapsed=171.4s
+CELL 27 END status=ok elapsed=171.4s
+CELL 28 START elapsed=171.4s
+'(ReadTimeoutError("HTTPSConnectionPool(host='huggingface.co', port=443): Read timed out. (read timeout=10)"), '(Request ID: b1742d23-89fc-4883-8fc3-ca4cc65a11d3)')' thrown while requesting HEAD https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/resolve/main/custom_generate/generate.py
+Retrying in 1s [Retry 1/5].
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /Qwen/Qwen2.5-0.5B-Instruct/resolve/main/custom_generate/generate.py (Caused by ConnectTimeoutError(<HTTPSConnection(host='huggingface.co', port=443) at 0x72c22c564610>, 'Connection to huggingface.co timed out. (connect timeout=10)'))"), '(Request ID: b75b81e8-75ad-4375-b2f7-ebfca6fcbf08)')' thrown while requesting HEAD https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/resolve/main/custom_generate/generate.py
+Retrying in 2s [Retry 2/5].
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /Qwen/Qwen2.5-0.5B-Instruct/resolve/main/custom_generate/generate.py (Caused by ConnectTimeoutError(<HTTPSConnection(host='huggingface.co', port=443) at 0x72c2815ed410>, 'Connection to huggingface.co timed out. (connect timeout=10)'))"), '(Request ID: 736da59f-e217-457f-9817-486a472cd1db)')' thrown while requesting HEAD https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/resolve/main/custom_generate/generate.py
+Retrying in 4s [Retry 3/5].
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /Qwen/Qwen2.5-0.5B-Instruct/resolve/main/custom_generate/generate.py (Caused by ConnectTimeoutError(<HTTPSConnection(host='huggingface.co', port=443) at 0x72c22c6b3150>, 'Connection to huggingface.co timed out. (connect timeout=10)'))"), '(Request ID: 7632bf18-f8f5-4a10-9163-7b6203b47a92)')' thrown while requesting HEAD https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/resolve/main/custom_generate/generate.py
+Retrying in 8s [Retry 4/5].
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /Qwen/Qwen2.5-0.5B-Instruct/resolve/main/custom_generate/generate.py (Caused by ConnectTimeoutError(<HTTPSConnection(host='huggingface.co', port=443) at 0x72c22c664910>, 'Connection to huggingface.co timed out. (connect timeout=10)'))"), '(Request ID: 5524c231-c791-4fba-8eb9-7d63cb6469fe)')' thrown while requesting HEAD https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/resolve/main/custom_generate/generate.py
+Retrying in 8s [Retry 5/5].
+  model lang  tool_set_accuracy  exact_match
+0  base   en               0.75        0.550
+1  base   ru               0.75        0.200
+2   sft   en               0.95        0.925
+3   sft   ru               0.85        0.800
+CELL 28 END status=ok elapsed=453.1s
+CELL 30 START elapsed=453.1s
+                                                              prompt  \
+0                                         Turn on the kitchen light.   
+1                                     Set the bedroom to 23 degrees.   
+2                              What is the state of the living room?   
+3                       Add two cartons of milk to my shopping list.   
+4                               Set a 10-minute timer labeled pasta.   
+5  Turn off the bedroom light and set its temperature to 20 degrees.   
+6                                               Turn off all lights.   
+7                                                             Hello!   
+8                                                   Open the garage.   
+9                                                 Turn on the light.   
+
+                                                                                                                                                                                                      base  \
+0                                                                                                       <tool_call>\n{"name": "turn_light", "arguments": {"room": "kitchen", "state": "on"}}\n</tool_call>   
+1                                                                                                    <tool_call>\n{"name": "set_temperature", "arguments": {"room": "bedroom", "value": 23}}\n</tool_call>   
+2                                                                                                              <tool_call>\n{"name": "get_room_state", "arguments": {"room": "living_room"}}\n</tool_call>   
+3                                                                                                <tool_call>\n{"name": "add_to_shopping_list", "arguments": {"item": "milk", "quantity": 2}}\n</tool_call>   
+4                                                                                                         <tool_call>\n{"name": "set_timer", "arguments": {"minutes": 10, "label": "pasta"}}\n</tool_call>   
+5  <tool_call>\n{"name": "turn_light", "arguments": {"room": "bedroom", "state": "off"}}\n</tool_call>\n<tool_call>\n{"name": "set_temperature", "arguments": {"room": "bedroom", "value": 20}}\n</tool...   
+6                                                                                                          <tool_call>\n{"name": "turn_light", "arguments": {"room": "all", "state": "off"}}\n</tool_call>   
+7                                                                                                                                                                                How can I help you today?   
+8                                                                                                        <tool_call>\n{"name": "turn_light", "arguments": {"room": "garage", "state": "on"}}\n</tool_call>   
+9                                                                                                   <tool_call>\n{"name": "turn_light", "arguments": {"room": "living_room", "state": "on"}}\n</tool_call>   
+
+                                                                                                                                                                                                 after_sft  
+0                                                                                                       <tool_call>\n{"name": "turn_light", "arguments": {"room": "kitchen", "state": "on"}}\n</tool_call>  
+1                                                                                                    <tool_call>\n{"name": "set_temperature", "arguments": {"room": "bedroom", "value": 23}}\n</tool_call>  
+2                                                                                                              <tool_call>\n{"name": "get_room_state", "arguments": {"room": "living_room"}}\n</tool_call>  
+3                                                                                                               <tool_call>\n{"name": "add_to_shopping_list", "arguments": {"item": "milk"}}\n</tool_call>  
+4                                                                                                         <tool_call>\n{"name": "set_timer", "arguments": {"minutes": 10, "label": "pasta"}}\n</tool_call>  
+5  <tool_call>\n{"name": "turn_light", "arguments": {"room": "bedroom", "state": "off"}}\n</tool_call>\n<tool_call>\n{"name": "set_temperature", "arguments": {"room": "bedroom", "value": 20}}\n</tool...  
+6  <tool_call>\n{"name": "turn_light", "arguments": {"room": "kitchen", "state": "off"}}\n</tool_call>\n<tool_call>\n{"name": "turn_light", "arguments": {"room": "bedroom", "state": "off"}}\n</tool_c...  
+7                                                                                                                                                                               Hello! How can I help you?  
+8                                 I can't control the garage. I can turn lights on or off in the kitchen, bedroom or living room, set temperatures there, add items to your shopping list or start timers.  
+9                                                                                                                                                             Which room: kitchen, bedroom or living room?  
+CELL 30 END status=ok elapsed=459.4s
+CELL 32 START elapsed=459.4s
+CELL 32 END status=ok elapsed=459.4s
+CELL 33 START elapsed=459.4s
+================================================================================
+[user] Turn on the kitchen light.
+[assistant] 
+    -> turn_light({"room": "kitchen", "state": "on"})
+[tool] {"room": "kitchen", "light": "on", "temperature": 21}
+[assistant] The kitchen light is on.
+дом: {"rooms": {"kitchen": {"light": "on", "temperature": 21}, "bedroom": {"light": "off", "temperature": 21}, "living_room": {"light": "off", "temperature": 20}}, "shopping_list": [], "timers": []}
+================================================================================
+[user] Turn on the kitchen light and set it to 23 degrees.
+[assistant] 
+    -> turn_light({"room": "kitchen", "state": "on"})
+    -> set_temperature({"room": "kitchen", "value": 23})
+[tool] {"room": "kitchen", "light": "on", "temperature": 21}
+[tool] {"room": "kitchen", "light": "on", "temperature": 23}
+[assistant] The kitchen light is on and it's set to 23 degrees.
+дом: {"rooms": {"kitchen": {"light": "on", "temperature": 23}, "bedroom": {"light": "off", "temperature": 21}, "living_room": {"light": "off", "temperature": 20}}, "shopping_list": [], "timers": []}
+================================================================================
+[user] Make it two degrees warmer in the bedroom.
+[assistant] Which room should I warm up?
+[user] Two more degrees.
+[assistant] 
+    -> set_temperature({"room": "bedroom", "value": 24})
+[tool] {"room": "bedroom", "light": "off", "temperature": 24}
+[assistant] The bedroom is now at 24 degrees.
+дом: {"rooms": {"kitchen": {"light": "off", "temperature": 21}, "bedroom": {"light": "off", "temperature": 24}, "living_room": {"light": "off", "temperature": 20}}, "shopping_list": [], "timers": []}
+================================================================================
+[user] Thanks!
+[assistant] You're welcome!
+дом: {"rooms": {"kitchen": {"light": "off", "temperature": 21}, "bedroom": {"light": "off", "temperature": 21}, "living_room": {"light": "off", "temperature": 20}}, "shopping_list": [], "timers": []}
+================================================================================
+[user] Open the garage.
+[assistant] I can't control the garage. I can turn lights on or off in the kitchen, bedroom or living room, set temperatures there, add items to your shopping list or start timers.
+дом: {"rooms": {"kitchen": {"light": "off", "temperature": 21}, "bedroom": {"light": "off", "temperature": 21}, "living_room": {"light": "off", "temperature": 20}}, "shopping_list": [], "timers": []}
+CELL 33 END status=ok elapsed=464.3s
+CELL 35 START elapsed=464.3s
+HBox(children=(VBox(children=(HTML(value='<style>\n.fc-chat {font-family:-apple-system,Inter,sans-serif;line-h…
+CELL 35 END status=ok elapsed=464.3s

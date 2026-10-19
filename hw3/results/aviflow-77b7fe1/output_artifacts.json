@@ -1,0 +1,68 @@
+{
+  "run_id": "f8561448-8ec2-4313-b6e9-0322e688fe1d",
+  "artifacts": [
+    {
+      "execution": "prepare",
+      "name": "inputs",
+      "type": "system.Artifact",
+      "uri": "s3://linguistics-new/experiment/f8561448-8ec2-4313-b6e9-0322e688fe1d/prepare/9a0a6309-2fac-4376-ada0-ccfa7b5c15ee/inputs",
+      "data": null
+    },
+    {
+      "execution": "prepare",
+      "name": "torch_wheel",
+      "type": "system.Artifact",
+      "uri": "s3://linguistics-new/experiment/f8561448-8ec2-4313-b6e9-0322e688fe1d/prepare/9a0a6309-2fac-4376-ada0-ccfa7b5c15ee/torch_wheel",
+      "data": null
+    },
+    {
+      "execution": "prepare",
+      "name": "",
+      "type": "system.Artifact",
+      "uri": "s3://linguistics-new/experiment/f71e2d27-6da8-493a-8072-c6367dec55d2/prepare/2ed25d8f-4c95-416b-8759-32616fbfef15/inputs",
+      "data": null
+    },
+    {
+      "execution": "train",
+      "name": "torch_wheel",
+      "type": "system.Artifact",
+      "uri": "s3://linguistics-new/experiment/f8561448-8ec2-4313-b6e9-0322e688fe1d/prepare/9a0a6309-2fac-4376-ada0-ccfa7b5c15ee/torch_wheel",
+      "data": null
+    },
+    {
+      "execution": "train",
+      "name": "inputs",
+      "type": "system.Artifact",
+      "uri": "s3://linguistics-new/experiment/f8561448-8ec2-4313-b6e9-0322e688fe1d/prepare/9a0a6309-2fac-4376-ada0-ccfa7b5c15ee/inputs",
+      "data": null
+    },
+    {
+      "execution": "train",
+      "name": "results",
+      "type": "system.Artifact",
+      "uri": "s3://linguistics-new/experiment/f8561448-8ec2-4313-b6e9-0322e688fe1d/train/353e60f2-90a7-451a-8f8a-4504dc28bbb8/results",
+      "data": null
+    },
+    {
+      "execution": "train",
+      "name": "weights",
+      "type": "system.Artifact",
+      "uri": "s3://linguistics-new/experiment/f8561448-8ec2-4313-b6e9-0322e688fe1d/train/353e60f2-90a7-451a-8f8a-4504dc28bbb8/weights",
+      "data": null
+    },
+    {
+      "execution": "validate",
+      "name": "results",
+      "type": "system.Artifact",
+      "uri": "s3://linguistics-new/experiment/f8561448-8ec2-4313-b6e9-0322e688fe1d/train/353e60f2-90a7-451a-8f8a-4504dc28bbb8/results",
+      "data": null
+    },
+    {
+      "execution": "validate",
+      "name": "weights",
+      "type": "system.Artifact",
+      "uri": "s3://linguistics-new/experiment/f8561448-8ec2-4313-b6e9-0322e688fe1d/train/353e60f2-90a7-451a-8f8a-4504dc28bbb8/weights",
+      "data": null
+    }
+  ]
+}

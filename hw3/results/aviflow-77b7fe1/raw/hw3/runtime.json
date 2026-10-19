@@ -1,0 +1,18 @@
+{
+  "python": "3.11.10 (main, Oct 16 2024, 09:05:05) [GCC 10.2.1 20210110]",
+  "cuda": "12.4",
+  "gpu": {
+    "name": "NVIDIA A100 80GB PCIe",
+    "uuid": "4a0c9de3-4893-5f06-12ca-eed928abcd36",
+    "memory_bytes": 85093777408
+  },
+  "versions": {
+    "torch": "2.6.0+cu124",
+    "transformers": "4.56.1",
+    "trl": "0.23.1",
+    "datasets": "3.6.0",
+    "accelerate": "1.6.0",
+    "nbclient": "0.10.2",
+    "ipykernel": "6.30.1"
+  }
+}

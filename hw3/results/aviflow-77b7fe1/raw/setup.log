@@ -1,0 +1,329 @@
+Requirement already satisfied: torch==2.6.0+cu124 in /tmp/hw3-aviflow-gw0a491d/venv/lib/python3.11/site-packages (from -r aviflow-requirements.txt (line 2)) (2.6.0+cu124)
+Collecting transformers==4.56.1 (from -r aviflow-requirements.txt (line 3))
+  Downloading transformers-4.56.1-py3-none-any.whl.metadata (42 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 42.2/42.2 kB 981.4 kB/s eta 0:00:00
+Collecting trl==0.23.1 (from -r aviflow-requirements.txt (line 4))
+  Downloading trl-0.23.1-py3-none-any.whl.metadata (11 kB)
+Collecting datasets==3.6.0 (from -r aviflow-requirements.txt (line 5))
+  Downloading datasets-3.6.0-py3-none-any.whl.metadata (19 kB)
+Collecting accelerate==1.6.0 (from -r aviflow-requirements.txt (line 6))
+  Downloading accelerate-1.6.0-py3-none-any.whl.metadata (19 kB)
+Collecting ipywidgets==8.1.9 (from -r aviflow-requirements.txt (line 7))
+  Downloading ipywidgets-8.1.9-py3-none-any.whl.metadata (2.4 kB)
+Collecting matplotlib==3.10.1 (from -r aviflow-requirements.txt (line 8))
+  Downloading matplotlib-3.10.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (11 kB)
+Collecting pandas==2.2.3 (from -r aviflow-requirements.txt (line 9))
+  Downloading pandas-2.2.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (89 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 89.9/89.9 kB 2.4 MB/s eta 0:00:00
+Collecting nbclient==0.10.2 (from -r aviflow-requirements.txt (line 10))
+  Downloading nbclient-0.10.2-py3-none-any.whl.metadata (8.3 kB)
+Collecting nbformat==5.10.4 (from -r aviflow-requirements.txt (line 11))
+  Downloading nbformat-5.10.4-py3-none-any.whl.metadata (3.6 kB)
+Collecting ipykernel==6.30.1 (from -r aviflow-requirements.txt (line 12))
+  Downloading ipykernel-6.30.1-py3-none-any.whl.metadata (6.2 kB)
+Requirement already satisfied: filelock in /tmp/hw3-aviflow-gw0a491d/venv/lib/python3.11/site-packages (from torch==2.6.0+cu124->-r aviflow-requirements.txt (line 2)) (4.2.4)
+Requirement already satisfied: typing-extensions>=4.10.0 in /tmp/hw3-aviflow-gw0a491d/venv/lib/python3.11/site-packages (from torch==2.6.0+cu124->-r aviflow-requirements.txt (line 2)) (4.16.0)
+Requirement already satisfied: networkx in /tmp/hw3-aviflow-gw0a491d/venv/lib/python3.11/site-packages (from torch==2.6.0+cu124->-r aviflow-requirements.txt (line 2)) (3.6.1)
+Requirement already satisfied: jinja2 in /tmp/hw3-aviflow-gw0a491d/venv/lib/python3.11/site-packages (from torch==2.6.0+cu124->-r aviflow-requirements.txt (line 2)) (3.1.6)
+Requirement already satisfied: fsspec in /tmp/hw3-aviflow-gw0a491d/venv/lib/python3.11/site-packages (from torch==2.6.0+cu124->-r aviflow-requirements.txt (line 2)) (2026.9.0)
+Requirement already satisfied: nvidia-cuda-nvrtc-cu12==12.4.127 in /tmp/hw3-aviflow-gw0a491d/venv/lib/python3.11/site-packages (from torch==2.6.0+cu124->-r aviflow-requirements.txt (line 2)) (12.4.127)
+Requirement already satisfied: nvidia-cuda-runtime-cu12==12.4.127 in /tmp/hw3-aviflow-gw0a491d/venv/lib/python3.11/site-packages (from torch==2.6.0+cu124->-r aviflow-requirements.txt (line 2)) (12.4.127)
+Requirement already satisfied: nvidia-cuda-cupti-cu12==12.4.127 in /tmp/hw3-aviflow-gw0a491d/venv/lib/python3.11/site-packages (from torch==2.6.0+cu124->-r aviflow-requirements.txt (line 2)) (12.4.127)
+Requirement already satisfied: nvidia-cudnn-cu12==9.1.0.70 in /tmp/hw3-aviflow-gw0a491d/venv/lib/python3.11/site-packages (from torch==2.6.0+cu124->-r aviflow-requirements.txt (line 2)) (9.1.0.70)
+Requirement already satisfied: nvidia-cublas-cu12==12.4.5.8 in /tmp/hw3-aviflow-gw0a491d/venv/lib/python3.11/site-packages (from torch==2.6.0+cu124->-r aviflow-requirements.txt (line 2)) (12.4.5.8)
+Requirement already satisfied: nvidia-cufft-cu12==11.2.1.3 in /tmp/hw3-aviflow-gw0a491d/venv/lib/python3.11/site-packages (from torch==2.6.0+cu124->-r aviflow-requirements.txt (line 2)) (11.2.1.3)
+Requirement already satisfied: nvidia-curand-cu12==10.3.5.147 in /tmp/hw3-aviflow-gw0a491d/venv/lib/python3.11/site-packages (from torch==2.6.0+cu124->-r aviflow-requirements.txt (line 2)) (10.3.5.147)
+Requirement already satisfied: nvidia-cusolver-cu12==11.6.1.9 in /tmp/hw3-aviflow-gw0a491d/venv/lib/python3.11/site-packages (from torch==2.6.0+cu124->-r aviflow-requirements.txt (line 2)) (11.6.1.9)
+Requirement already satisfied: nvidia-cusparse-cu12==12.3.1.170 in /tmp/hw3-aviflow-gw0a491d/venv/lib/python3.11/site-packages (from torch==2.6.0+cu124->-r aviflow-requirements.txt (line 2)) (12.3.1.170)
+Requirement already satisfied: nvidia-cusparselt-cu12==0.6.2 in /tmp/hw3-aviflow-gw0a491d/venv/lib/python3.11/site-packages (from torch==2.6.0+cu124->-r aviflow-requirements.txt (line 2)) (0.6.2)
+Requirement already satisfied: nvidia-nccl-cu12==2.21.5 in /tmp/hw3-aviflow-gw0a491d/venv/lib/python3.11/site-packages (from torch==2.6.0+cu124->-r aviflow-requirements.txt (line 2)) (2.21.5)
+Requirement already satisfied: nvidia-nvtx-cu12==12.4.127 in /tmp/hw3-aviflow-gw0a491d/venv/lib/python3.11/site-packages (from torch==2.6.0+cu124->-r aviflow-requirements.txt (line 2)) (12.4.127)
+Requirement already satisfied: nvidia-nvjitlink-cu12==12.4.127 in /tmp/hw3-aviflow-gw0a491d/venv/lib/python3.11/site-packages (from torch==2.6.0+cu124->-r aviflow-requirements.txt (line 2)) (12.4.127)
+Requirement already satisfied: triton==3.2.0 in /tmp/hw3-aviflow-gw0a491d/venv/lib/python3.11/site-packages (from torch==2.6.0+cu124->-r aviflow-requirements.txt (line 2)) (3.2.0)
+Requirement already satisfied: sympy==1.13.1 in /tmp/hw3-aviflow-gw0a491d/venv/lib/python3.11/site-packages (from torch==2.6.0+cu124->-r aviflow-requirements.txt (line 2)) (1.13.1)
+Collecting huggingface-hub<1.0,>=0.34.0 (from transformers==4.56.1->-r aviflow-requirements.txt (line 3))
+  Downloading huggingface_hub-0.36.2-py3-none-any.whl.metadata (15 kB)
+Collecting numpy>=1.17 (from transformers==4.56.1->-r aviflow-requirements.txt (line 3))
+  Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+Collecting packaging>=20.0 (from transformers==4.56.1->-r aviflow-requirements.txt (line 3))
+  Downloading packaging-26.3-py3-none-any.whl.metadata (3.5 kB)
+Collecting pyyaml>=5.1 (from transformers==4.56.1->-r aviflow-requirements.txt (line 3))
+  Downloading pyyaml-6.0.3-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.4 kB)
+Collecting regex!=2019.12.17 (from transformers==4.56.1->-r aviflow-requirements.txt (line 3))
+  Downloading regex-2026.9.29-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (40 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 40.6/40.6 kB 15.7 MB/s eta 0:00:00
+Collecting requests (from transformers==4.56.1->-r aviflow-requirements.txt (line 3))
+  Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+Collecting tokenizers<=0.23.0,>=0.22.0 (from transformers==4.56.1->-r aviflow-requirements.txt (line 3))
+  Downloading tokenizers-0.22.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (7.3 kB)
+Collecting safetensors>=0.4.3 (from transformers==4.56.1->-r aviflow-requirements.txt (line 3))
+  Downloading safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.2 kB)
+Collecting tqdm>=4.27 (from transformers==4.56.1->-r aviflow-requirements.txt (line 3))
+  Downloading tqdm-4.70.1-py3-none-any.whl.metadata (57 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 57.4/57.4 kB 14.4 MB/s eta 0:00:00
+Collecting pyarrow>=15.0.0 (from datasets==3.6.0->-r aviflow-requirements.txt (line 5))
+  Downloading pyarrow-26.0.0-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (3.0 kB)
+Collecting dill<0.3.9,>=0.3.0 (from datasets==3.6.0->-r aviflow-requirements.txt (line 5))
+  Downloading dill-0.3.8-py3-none-any.whl.metadata (10 kB)
+Collecting xxhash (from datasets==3.6.0->-r aviflow-requirements.txt (line 5))
+  Downloading xxhash-4.0.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (17 kB)
+Collecting multiprocess<0.70.17 (from datasets==3.6.0->-r aviflow-requirements.txt (line 5))
+  Downloading multiprocess-0.70.16-py311-none-any.whl.metadata (7.2 kB)
+Collecting fsspec (from torch==2.6.0+cu124->-r aviflow-requirements.txt (line 2))
+  Downloading fsspec-2025.3.0-py3-none-any.whl.metadata (11 kB)
+Collecting psutil (from accelerate==1.6.0->-r aviflow-requirements.txt (line 6))
+  Downloading psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl.metadata (22 kB)
+Collecting comm>=0.1.3 (from ipywidgets==8.1.9->-r aviflow-requirements.txt (line 7))
+  Downloading comm-0.2.3-py3-none-any.whl.metadata (3.7 kB)
+Collecting ipython>=6.1.0 (from ipywidgets==8.1.9->-r aviflow-requirements.txt (line 7))
+  Downloading ipython-9.17.1-py3-none-any.whl.metadata (4.6 kB)
+Collecting traitlets>=4.3.1 (from ipywidgets==8.1.9->-r aviflow-requirements.txt (line 7))
+  Downloading traitlets-5.16.1-py3-none-any.whl.metadata (10 kB)
+Collecting widgetsnbextension~=4.0.16 (from ipywidgets==8.1.9->-r aviflow-requirements.txt (line 7))
+  Downloading widgetsnbextension-4.0.16-py3-none-any.whl.metadata (1.6 kB)
+Collecting jupyterlab_widgets~=3.0.17 (from ipywidgets==8.1.9->-r aviflow-requirements.txt (line 7))
+  Downloading jupyterlab_widgets-3.0.17-py3-none-any.whl.metadata (20 kB)
+Collecting contourpy>=1.0.1 (from matplotlib==3.10.1->-r aviflow-requirements.txt (line 8))
+  Downloading contourpy-1.3.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (5.5 kB)
+Collecting cycler>=0.10 (from matplotlib==3.10.1->-r aviflow-requirements.txt (line 8))
+  Downloading cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+Collecting fonttools>=4.22.0 (from matplotlib==3.10.1->-r aviflow-requirements.txt (line 8))
+  Downloading fonttools-4.67.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (137 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 137.2/137.2 kB 11.5 MB/s eta 0:00:00
+Collecting kiwisolver>=1.3.1 (from matplotlib==3.10.1->-r aviflow-requirements.txt (line 8))
+  Downloading kiwisolver-1.5.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.2 kB)
+Collecting pillow>=8 (from matplotlib==3.10.1->-r aviflow-requirements.txt (line 8))
+  Downloading pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+Collecting pyparsing>=2.3.1 (from matplotlib==3.10.1->-r aviflow-requirements.txt (line 8))
+  Downloading pyparsing-3.3.3-py3-none-any.whl.metadata (5.9 kB)
+Collecting python-dateutil>=2.7 (from matplotlib==3.10.1->-r aviflow-requirements.txt (line 8))
+  Downloading python_dateutil-2.9.0.post0-py2.py3-none-any.whl.metadata (8.4 kB)
+Collecting pytz>=2020.1 (from pandas==2.2.3->-r aviflow-requirements.txt (line 9))
+  Downloading pytz-2026.5-py2.py3-none-any.whl.metadata (22 kB)
+Collecting tzdata>=2022.7 (from pandas==2.2.3->-r aviflow-requirements.txt (line 9))
+  Downloading tzdata-2026.5-py2.py3-none-any.whl.metadata (1.4 kB)
+Collecting jupyter-client>=6.1.12 (from nbclient==0.10.2->-r aviflow-requirements.txt (line 10))
+  Downloading jupyter_client-8.10.0-py3-none-any.whl.metadata (8.5 kB)
+Collecting jupyter-core!=5.0.*,>=4.12 (from nbclient==0.10.2->-r aviflow-requirements.txt (line 10))
+  Downloading jupyter_core-5.9.1-py3-none-any.whl.metadata (1.5 kB)
+Collecting fastjsonschema>=2.15 (from nbformat==5.10.4->-r aviflow-requirements.txt (line 11))
+  Downloading fastjsonschema-2.22.2-py3-none-any.whl.metadata (2.1 kB)
+Collecting jsonschema>=2.6 (from nbformat==5.10.4->-r aviflow-requirements.txt (line 11))
+  Downloading jsonschema-4.26.0-py3-none-any.whl.metadata (7.6 kB)
+Collecting debugpy>=1.6.5 (from ipykernel==6.30.1->-r aviflow-requirements.txt (line 12))
+  Downloading debugpy-1.8.22-py2.py3-none-any.whl.metadata (1.4 kB)
+Collecting matplotlib-inline>=0.1 (from ipykernel==6.30.1->-r aviflow-requirements.txt (line 12))
+  Downloading matplotlib_inline-0.2.2-py3-none-any.whl.metadata (2.4 kB)
+Collecting nest-asyncio>=1.4 (from ipykernel==6.30.1->-r aviflow-requirements.txt (line 12))
+  Downloading nest_asyncio-1.6.0-py3-none-any.whl.metadata (2.8 kB)
+Collecting pyzmq>=25 (from ipykernel==6.30.1->-r aviflow-requirements.txt (line 12))
+  Downloading pyzmq-27.2.0-cp311-cp311-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl.metadata (3.8 kB)
+Collecting tornado>=6.2 (from ipykernel==6.30.1->-r aviflow-requirements.txt (line 12))
+  Downloading tornado-6.5.10-cp39-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (2.8 kB)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in /tmp/hw3-aviflow-gw0a491d/venv/lib/python3.11/site-packages (from sympy==1.13.1->torch==2.6.0+cu124->-r aviflow-requirements.txt (line 2)) (1.3.0)
+Collecting aiohttp!=4.0.0a0,!=4.0.0a1 (from fsspec[http]<=2025.3.0,>=2023.1.0->datasets==3.6.0->-r aviflow-requirements.txt (line 5))
+  Downloading aiohttp-3.14.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (8.3 kB)
+Collecting hf-xet<2.0.0,>=1.1.3 (from huggingface-hub<1.0,>=0.34.0->transformers==4.56.1->-r aviflow-requirements.txt (line 3))
+  Downloading hf_xet-1.7.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (4.9 kB)
+Collecting ipython-pygments-lexers>=1.0.0 (from ipython>=6.1.0->ipywidgets==8.1.9->-r aviflow-requirements.txt (line 7))
+  Downloading ipython_pygments_lexers-1.1.1-py3-none-any.whl.metadata (1.1 kB)
+Collecting jedi>=0.18.2 (from ipython>=6.1.0->ipywidgets==8.1.9->-r aviflow-requirements.txt (line 7))
+  Downloading jedi-0.20.1-py2.py3-none-any.whl.metadata (23 kB)
+Collecting pexpect>4.6 (from ipython>=6.1.0->ipywidgets==8.1.9->-r aviflow-requirements.txt (line 7))
+  Downloading pexpect-4.9.0-py2.py3-none-any.whl.metadata (2.5 kB)
+Collecting prompt_toolkit<3.1.0,>=3.0.41 (from ipython>=6.1.0->ipywidgets==8.1.9->-r aviflow-requirements.txt (line 7))
+  Downloading prompt_toolkit-3.0.53-py3-none-any.whl.metadata (6.4 kB)
+Collecting pygments>=2.14.0 (from ipython>=6.1.0->ipywidgets==8.1.9->-r aviflow-requirements.txt (line 7))
+  Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+Collecting stack_data>=0.6.0 (from ipython>=6.1.0->ipywidgets==8.1.9->-r aviflow-requirements.txt (line 7))
+  Downloading stack_data-0.6.3-py3-none-any.whl.metadata (18 kB)
+Collecting attrs>=22.2.0 (from jsonschema>=2.6->nbformat==5.10.4->-r aviflow-requirements.txt (line 11))
+  Downloading attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+Collecting jsonschema-specifications>=2023.03.6 (from jsonschema>=2.6->nbformat==5.10.4->-r aviflow-requirements.txt (line 11))
+  Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl.metadata (2.9 kB)
+Collecting referencing>=0.28.4 (from jsonschema>=2.6->nbformat==5.10.4->-r aviflow-requirements.txt (line 11))
+  Downloading referencing-0.37.0-py3-none-any.whl.metadata (2.8 kB)
+Collecting rpds-py>=0.25.0 (from jsonschema>=2.6->nbformat==5.10.4->-r aviflow-requirements.txt (line 11))
+  Downloading rpds_py-2026.9.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.1 kB)
+Collecting platformdirs>=2.5 (from jupyter-core!=5.0.*,>=4.12->nbclient==0.10.2->-r aviflow-requirements.txt (line 10))
+  Downloading platformdirs-4.13.5-py3-none-any.whl.metadata (5.5 kB)
+Collecting six>=1.5 (from python-dateutil>=2.7->matplotlib==3.10.1->-r aviflow-requirements.txt (line 8))
+  Downloading six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+Collecting charset_normalizer<4,>=2 (from requests->transformers==4.56.1->-r aviflow-requirements.txt (line 3))
+  Downloading charset_normalizer-3.5.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (46 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 46.4/46.4 kB 92.2 MB/s eta 0:00:00
+Collecting idna<4,>=2.5 (from requests->transformers==4.56.1->-r aviflow-requirements.txt (line 3))
+  Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+Collecting urllib3<3,>=1.26 (from requests->transformers==4.56.1->-r aviflow-requirements.txt (line 3))
+  Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+Collecting certifi>=2023.5.7 (from requests->transformers==4.56.1->-r aviflow-requirements.txt (line 3))
+  Downloading certifi-2026.10.18-py3-none-any.whl.metadata (2.5 kB)
+Requirement already satisfied: MarkupSafe>=2.0 in /tmp/hw3-aviflow-gw0a491d/venv/lib/python3.11/site-packages (from jinja2->torch==2.6.0+cu124->-r aviflow-requirements.txt (line 2)) (3.0.4)
+Collecting aiohappyeyeballs>=2.5.0 (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.3.0,>=2023.1.0->datasets==3.6.0->-r aviflow-requirements.txt (line 5))
+  Downloading aiohappyeyeballs-2.7.1-py3-none-any.whl.metadata (5.9 kB)
+Collecting aiosignal>=1.4.0 (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.3.0,>=2023.1.0->datasets==3.6.0->-r aviflow-requirements.txt (line 5))
+  Downloading aiosignal-1.4.0-py3-none-any.whl.metadata (3.7 kB)
+Collecting frozenlist>=1.1.1 (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.3.0,>=2023.1.0->datasets==3.6.0->-r aviflow-requirements.txt (line 5))
+  Downloading frozenlist-1.8.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (20 kB)
+Collecting multidict<8.0,>=4.5 (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.3.0,>=2023.1.0->datasets==3.6.0->-r aviflow-requirements.txt (line 5))
+  Downloading multidict-7.1.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (6.2 kB)
+Collecting propcache>=0.2.0 (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.3.0,>=2023.1.0->datasets==3.6.0->-r aviflow-requirements.txt (line 5))
+  Downloading propcache-0.5.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (25 kB)
+Collecting yarl<2.0,>=1.25.1 (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.3.0,>=2023.1.0->datasets==3.6.0->-r aviflow-requirements.txt (line 5))
+  Downloading yarl-1.25.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (111 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 111.6/111.6 kB 23.8 MB/s eta 0:00:00
+Collecting parso<0.9.0,>=0.8.7 (from jedi>=0.18.2->ipython>=6.1.0->ipywidgets==8.1.9->-r aviflow-requirements.txt (line 7))
+  Downloading parso-0.8.7-py2.py3-none-any.whl.metadata (8.2 kB)
+Collecting ptyprocess>=0.5 (from pexpect>4.6->ipython>=6.1.0->ipywidgets==8.1.9->-r aviflow-requirements.txt (line 7))
+  Downloading ptyprocess-0.7.0-py2.py3-none-any.whl.metadata (1.3 kB)
+Collecting wcwidth>=0.1.4 (from prompt_toolkit<3.1.0,>=3.0.41->ipython>=6.1.0->ipywidgets==8.1.9->-r aviflow-requirements.txt (line 7))
+  Downloading wcwidth-0.9.2-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (23 kB)
+Collecting executing>=1.2.0 (from stack_data>=0.6.0->ipython>=6.1.0->ipywidgets==8.1.9->-r aviflow-requirements.txt (line 7))
+  Downloading executing-2.3.0-py3-none-any.whl.metadata (9.1 kB)
+Collecting asttokens>=2.1.0 (from stack_data>=0.6.0->ipython>=6.1.0->ipywidgets==8.1.9->-r aviflow-requirements.txt (line 7))
+  Downloading asttokens-3.0.2-py3-none-any.whl.metadata (5.7 kB)
+Collecting pure-eval (from stack_data>=0.6.0->ipython>=6.1.0->ipywidgets==8.1.9->-r aviflow-requirements.txt (line 7))
+  Downloading pure_eval-0.2.4-py3-none-any.whl.metadata (6.4 kB)
+Downloading transformers-4.56.1-py3-none-any.whl (11.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 11.6/11.6 MB 77.5 MB/s eta 0:00:00
+Downloading trl-0.23.1-py3-none-any.whl (564 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 564.6/564.6 kB 191.5 MB/s eta 0:00:00
+Downloading datasets-3.6.0-py3-none-any.whl (491 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 491.5/491.5 kB 193.8 MB/s eta 0:00:00
+Downloading accelerate-1.6.0-py3-none-any.whl (354 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 354.7/354.7 kB 164.8 MB/s eta 0:00:00
+Downloading ipywidgets-8.1.9-py3-none-any.whl (140 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 140.1/140.1 kB 192.9 MB/s eta 0:00:00
+Downloading matplotlib-3.10.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (8.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.6/8.6 MB 118.9 MB/s eta 0:00:00
+Downloading pandas-2.2.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (13.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 13.1/13.1 MB 131.6 MB/s eta 0:00:00
+Downloading nbclient-0.10.2-py3-none-any.whl (25 kB)
+Downloading nbformat-5.10.4-py3-none-any.whl (78 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 78.5/78.5 kB 183.1 MB/s eta 0:00:00
+Downloading ipykernel-6.30.1-py3-none-any.whl (117 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 117.5/117.5 kB 177.1 MB/s eta 0:00:00
+Downloading comm-0.2.3-py3-none-any.whl (7.3 kB)
+Downloading contourpy-1.3.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (355 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 355.2/355.2 kB 149.9 MB/s eta 0:00:00
+Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+Downloading debugpy-1.8.22-py2.py3-none-any.whl (5.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.4/5.4 MB 148.6 MB/s eta 0:00:00
+Downloading dill-0.3.8-py3-none-any.whl (116 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 116.3/116.3 kB 201.7 MB/s eta 0:00:00
+Downloading fastjsonschema-2.22.2-py3-none-any.whl (27 kB)
+Downloading fonttools-4.67.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (5.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.5/5.5 MB 132.2 MB/s eta 0:00:00
+Downloading fsspec-2025.3.0-py3-none-any.whl (193 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 193.6/193.6 kB 209.3 MB/s eta 0:00:00
+Downloading huggingface_hub-0.36.2-py3-none-any.whl (566 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 566.4/566.4 kB 205.4 MB/s eta 0:00:00
+Downloading ipython-9.17.1-py3-none-any.whl (639 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 639.0/639.0 kB 137.2 MB/s eta 0:00:00
+Downloading jsonschema-4.26.0-py3-none-any.whl (90 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 90.6/90.6 kB 188.4 MB/s eta 0:00:00
+Downloading jupyter_client-8.10.0-py3-none-any.whl (110 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 110.2/110.2 kB 178.8 MB/s eta 0:00:00
+Downloading jupyter_core-5.9.1-py3-none-any.whl (29 kB)
+Downloading jupyterlab_widgets-3.0.17-py3-none-any.whl (217 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 217.3/217.3 kB 198.4 MB/s eta 0:00:00
+Downloading kiwisolver-1.5.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 181.5 MB/s eta 0:00:00
+Downloading matplotlib_inline-0.2.2-py3-none-any.whl (9.5 kB)
+Downloading multiprocess-0.70.16-py311-none-any.whl (143 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 143.5/143.5 kB 202.0 MB/s eta 0:00:00
+Downloading nest_asyncio-1.6.0-py3-none-any.whl (5.2 kB)
+Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.9/16.9 MB 169.9 MB/s eta 0:00:00
+Downloading packaging-26.3-py3-none-any.whl (129 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 130.0/130.0 kB 202.2 MB/s eta 0:00:00
+Downloading pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 179.8 MB/s eta 0:00:00
+Downloading psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl (155 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 155.6/155.6 kB 195.7 MB/s eta 0:00:00
+Downloading pyarrow-26.0.0-cp311-cp311-manylinux_2_28_x86_64.whl (53.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 53.9/53.9 MB 203.7 MB/s eta 0:00:00
+Downloading pyparsing-3.3.3-py3-none-any.whl (126 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.4/126.4 kB 193.6 MB/s eta 0:00:00
+Downloading python_dateutil-2.9.0.post0-py2.py3-none-any.whl (229 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 229.9/229.9 kB 212.6 MB/s eta 0:00:00
+Downloading pytz-2026.5-py2.py3-none-any.whl (506 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 506.3/506.3 kB 169.1 MB/s eta 0:00:00
+Downloading pyyaml-6.0.3-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (806 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 806.6/806.6 kB 113.3 MB/s eta 0:00:00
+Downloading pyzmq-27.2.0-cp311-cp311-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl (888 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 888.5/888.5 kB 203.6 MB/s eta 0:00:00
+Downloading regex-2026.9.29-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (804 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 805.0/805.0 kB 52.9 MB/s eta 0:00:00
+Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 73.1/73.1 kB 112.1 MB/s eta 0:00:00
+Downloading safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (516 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 516.0/516.0 kB 201.4 MB/s eta 0:00:00
+Downloading tokenizers-0.22.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.3/3.3 MB 188.5 MB/s eta 0:00:00
+Downloading tornado-6.5.10-cp39-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (467 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 467.1/467.1 kB 117.0 MB/s eta 0:00:00
+Downloading tqdm-4.70.1-py3-none-any.whl (80 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 80.2/80.2 kB 192.3 MB/s eta 0:00:00
+Downloading traitlets-5.16.1-py3-none-any.whl (86 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 86.2/86.2 kB 154.9 MB/s eta 0:00:00
+Downloading tzdata-2026.5-py2.py3-none-any.whl (347 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 348.0/348.0 kB 195.1 MB/s eta 0:00:00
+Downloading widgetsnbextension-4.0.16-py3-none-any.whl (2.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.2/2.2 MB 200.3 MB/s eta 0:00:00
+Downloading xxhash-4.0.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (260 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 261.0/261.0 kB 204.1 MB/s eta 0:00:00
+Downloading aiohttp-3.14.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (1.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.9/1.9 MB 167.7 MB/s eta 0:00:00
+Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 67.5/67.5 kB 182.4 MB/s eta 0:00:00
+Downloading certifi-2026.10.18-py3-none-any.whl (134 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.1/134.1 kB 195.4 MB/s eta 0:00:00
+Downloading charset_normalizer-3.5.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (269 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 270.0/270.0 kB 206.5 MB/s eta 0:00:00
+Downloading hf_xet-1.7.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.2/4.2 MB 194.6 MB/s eta 0:00:00
+Downloading idna-3.20-py3-none-any.whl (69 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 69.6/69.6 kB 160.1 MB/s eta 0:00:00
+Downloading ipython_pygments_lexers-1.1.1-py3-none-any.whl (8.1 kB)
+Downloading jedi-0.20.1-py2.py3-none-any.whl (4.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.9/4.9 MB 167.1 MB/s eta 0:00:00
+Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl (18 kB)
+Downloading pexpect-4.9.0-py2.py3-none-any.whl (63 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 63.8/63.8 kB 185.8 MB/s eta 0:00:00
+Downloading platformdirs-4.13.5-py3-none-any.whl (32 kB)
+Downloading prompt_toolkit-3.0.53-py3-none-any.whl (392 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 392.3/392.3 kB 193.2 MB/s eta 0:00:00
+Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 194.4 MB/s eta 0:00:00
+Downloading referencing-0.37.0-py3-none-any.whl (26 kB)
+Downloading rpds_py-2026.9.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (375 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 375.4/375.4 kB 106.7 MB/s eta 0:00:00
+Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+Downloading stack_data-0.6.3-py3-none-any.whl (24 kB)
+Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 135.7/135.7 kB 125.7 MB/s eta 0:00:00
+Downloading aiohappyeyeballs-2.7.1-py3-none-any.whl (15 kB)
+Downloading aiosignal-1.4.0-py3-none-any.whl (7.5 kB)
+Downloading asttokens-3.0.2-py3-none-any.whl (28 kB)
+Downloading executing-2.3.0-py3-none-any.whl (29 kB)
+Downloading frozenlist-1.8.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (231 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 231.1/231.1 kB 109.0 MB/s eta 0:00:00
+Downloading multidict-7.1.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (480 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 480.4/480.4 kB 166.6 MB/s eta 0:00:00
+Downloading parso-0.8.7-py2.py3-none-any.whl (107 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 107.0/107.0 kB 182.4 MB/s eta 0:00:00
+Downloading propcache-0.5.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (235 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 235.4/235.4 kB 175.5 MB/s eta 0:00:00
+Downloading ptyprocess-0.7.0-py2.py3-none-any.whl (13 kB)
+Downloading wcwidth-0.9.2-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (769 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 769.8/769.8 kB 161.4 MB/s eta 0:00:00
+Downloading yarl-1.25.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (117 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 117.7/117.7 kB 153.8 MB/s eta 0:00:00
+Downloading pure_eval-0.2.4-py3-none-any.whl (11 kB)
+Installing collected packages: pytz, pure-eval, ptyprocess, xxhash, widgetsnbextension, wcwidth, urllib3, tzdata, traitlets, tqdm, tornado, six, safetensors, rpds-py, regex, pyzmq, pyyaml, pyparsing, pygments, pyarrow, psutil, propcache, platformdirs, pillow, pexpect, parso, packaging, numpy, nest-asyncio, multidict, kiwisolver, jupyterlab_widgets, idna, hf-xet, fsspec, frozenlist, fonttools, fastjsonschema, executing, dill, debugpy, cycler, comm, charset_normalizer, certifi, attrs, asttokens, aiohappyeyeballs, yarl, stack_data, requests, referencing, python-dateutil, prompt_toolkit, multiprocess, matplotlib-inline, jupyter-core, jedi, ipython-pygments-lexers, contourpy, aiosignal, pandas, matplotlib, jupyter-client, jsonschema-specifications, ipython, huggingface-hub, aiohttp, tokenizers, jsonschema, ipywidgets, ipykernel, accelerate, transformers, nbformat, datasets, trl, nbclient
+  Attempting uninstall: fsspec
+    Found existing installation: fsspec 2026.9.0
+    Uninstalling fsspec-2026.9.0:
+      Successfully uninstalled fsspec-2026.9.0
+Successfully installed accelerate-1.6.0 aiohappyeyeballs-2.7.1 aiohttp-3.14.5 aiosignal-1.4.0 asttokens-3.0.2 attrs-26.1.0 certifi-2026.10.18 charset_normalizer-3.5.2 comm-0.2.3 contourpy-1.3.3 cycler-0.12.1 datasets-3.6.0 debugpy-1.8.22 dill-0.3.8 executing-2.3.0 fastjsonschema-2.22.2 fonttools-4.67.0 frozenlist-1.8.0 fsspec-2025.3.0 hf-xet-1.7.0 huggingface-hub-0.36.2 idna-3.20 ipykernel-6.30.1 ipython-9.17.1 ipython-pygments-lexers-1.1.1 ipywidgets-8.1.9 jedi-0.20.1 jsonschema-4.26.0 jsonschema-specifications-2025.9.1 jupyter-client-8.10.0 jupyter-core-5.9.1 jupyterlab_widgets-3.0.17 kiwisolver-1.5.1 matplotlib-3.10.1 matplotlib-inline-0.2.2 multidict-7.1.0 multiprocess-0.70.16 nbclient-0.10.2 nbformat-5.10.4 nest-asyncio-1.6.0 numpy-2.4.6 packaging-26.3 pandas-2.2.3 parso-0.8.7 pexpect-4.9.0 pillow-13.0.0 platformdirs-4.13.5 prompt_toolkit-3.0.53 propcache-0.5.4 psutil-7.2.2 ptyprocess-0.7.0 pure-eval-0.2.4 pyarrow-26.0.0 pygments-2.21.0 pyparsing-3.3.3 python-dateutil-2.9.0.post0 pytz-2026.5 pyyaml-6.0.3 pyzmq-27.2.0 referencing-0.37.0 regex-2026.9.29 requests-2.34.2 rpds-py-2026.9.1 safetensors-0.8.0 six-1.17.0 stack_data-0.6.3 tokenizers-0.22.2 tornado-6.5.10 tqdm-4.70.1 traitlets-5.16.1 transformers-4.56.1 trl-0.23.1 tzdata-2026.5 urllib3-2.8.0 wcwidth-0.9.2 widgetsnbextension-4.0.16 xxhash-4.0.2 yarl-1.25.1

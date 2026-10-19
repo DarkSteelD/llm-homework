@@ -1,0 +1,179 @@
+{
+  "pod_name": "experiment-ppb26-113815640",
+  "resolved_pod_name": "experiment-ppb26-system-container-impl-113815640",
+  "namespace": "students",
+  "phase": "Running",
+  "container_statuses": [
+    {
+      "name": "main",
+      "state": "running",
+      "reason": null,
+      "message": null,
+      "ready": true,
+      "restart_count": 0
+    },
+    {
+      "name": "wait",
+      "state": "running",
+      "reason": null,
+      "message": null,
+      "ready": true,
+      "restart_count": 0
+    }
+  ],
+  "events": [
+    {
+      "type": "Normal",
+      "reason": "CreatedWorkload",
+      "message": "Created Workload: students/pod-experiment-ppb26-system-container-impl-113815640-dbfd9",
+      "count": 1,
+      "first_seen": "2026-10-19T12:22:03Z",
+      "last_seen": "2026-10-19T12:22:03Z"
+    },
+    {
+      "type": "Normal",
+      "reason": "Started",
+      "message": "Admitted by clusterQueue default-students",
+      "count": 1,
+      "first_seen": "2026-10-19T12:22:03Z",
+      "last_seen": "2026-10-19T12:22:03Z"
+    },
+    {
+      "type": "Normal",
+      "reason": "Scheduled",
+      "message": "Successfully assigned students/experiment-ppb26-system-container-impl-113815640 to avi-ef-strange-arc-gpu-a100-rec-ef-pod3-rmc2g-5dc7j",
+      "count": null,
+      "first_seen": null,
+      "last_seen": null
+    },
+    {
+      "type": "Normal",
+      "reason": "Pulling",
+      "message": "Pulling image \"registry.k.avito.ru/ml-platform/argoexec:v3.6.7-2\"",
+      "count": 1,
+      "first_seen": "2026-10-19T12:22:05Z",
+      "last_seen": "2026-10-19T12:22:05Z"
+    },
+    {
+      "type": "Normal",
+      "reason": "Pulled",
+      "message": "Successfully pulled image \"registry.k.avito.ru/ml-platform/argoexec:v3.6.7-2\" in 59ms (59ms including waiting). Image size: 117995064 bytes.",
+      "count": 1,
+      "first_seen": "2026-10-19T12:22:05Z",
+      "last_seen": "2026-10-19T12:22:05Z"
+    },
+    {
+      "type": "Normal",
+      "reason": "Created",
+      "message": "Created container: init",
+      "count": 1,
+      "first_seen": "2026-10-19T12:22:05Z",
+      "last_seen": "2026-10-19T12:22:05Z"
+    },
+    {
+      "type": "Normal",
+      "reason": "Started",
+      "message": "Started container init",
+      "count": 1,
+      "first_seen": "2026-10-19T12:22:05Z",
+      "last_seen": "2026-10-19T12:22:05Z"
+    },
+    {
+      "type": "Normal",
+      "reason": "Pulling",
+      "message": "Pulling image \"registry.k.avito.ru/ml-platform/kfp-launcher:2.14.6-94\"",
+      "count": 1,
+      "first_seen": "2026-10-19T12:22:06Z",
+      "last_seen": "2026-10-19T12:22:06Z"
+    },
+    {
+      "type": "Normal",
+      "reason": "Pulled",
+      "message": "Successfully pulled image \"registry.k.avito.ru/ml-platform/kfp-launcher:2.14.6-94\" in 43ms (43ms including waiting). Image size: 92715009 bytes.",
+      "count": 1,
+      "first_seen": "2026-10-19T12:22:06Z",
+      "last_seen": "2026-10-19T12:22:06Z"
+    },
+    {
+      "type": "Normal",
+      "reason": "Created",
+      "message": "Created container: kfp-launcher",
+      "count": 1,
+      "first_seen": "2026-10-19T12:22:06Z",
+      "last_seen": "2026-10-19T12:22:06Z"
+    },
+    {
+      "type": "Normal",
+      "reason": "Started",
+      "message": "Started container kfp-launcher",
+      "count": 1,
+      "first_seen": "2026-10-19T12:22:06Z",
+      "last_seen": "2026-10-19T12:22:06Z"
+    },
+    {
+      "type": "Normal",
+      "reason": "Pulling",
+      "message": "Pulling image \"registry.k.avito.ru/ml-platform/argoexec:v3.6.7-2\"",
+      "count": 1,
+      "first_seen": "2026-10-19T12:22:07Z",
+      "last_seen": "2026-10-19T12:22:07Z"
+    },
+    {
+      "type": "Normal",
+      "reason": "Pulled",
+      "message": "Successfully pulled image \"registry.k.avito.ru/ml-platform/argoexec:v3.6.7-2\" in 72ms (72ms including waiting). Image size: 117995064 bytes.",
+      "count": 1,
+      "first_seen": "2026-10-19T12:22:07Z",
+      "last_seen": "2026-10-19T12:22:07Z"
+    },
+    {
+      "type": "Normal",
+      "reason": "Created",
+      "message": "Created container: wait",
+      "count": 1,
+      "first_seen": "2026-10-19T12:22:07Z",
+      "last_seen": "2026-10-19T12:22:07Z"
+    },
+    {
+      "type": "Normal",
+      "reason": "Started",
+      "message": "Started container wait",
+      "count": 1,
+      "first_seen": "2026-10-19T12:22:07Z",
+      "last_seen": "2026-10-19T12:22:07Z"
+    },
+    {
+      "type": "Normal",
+      "reason": "Pulling",
+      "message": "Pulling image \"registry.k.avito.ru/avito/python:3.11.10-deb\"",
+      "count": 1,
+      "first_seen": "2026-10-19T12:22:07Z",
+      "last_seen": "2026-10-19T12:22:07Z"
+    },
+    {
+      "type": "Normal",
+      "reason": "Pulled",
+      "message": "Successfully pulled image \"registry.k.avito.ru/avito/python:3.11.10-deb\" in 6.671s (6.671s including waiting). Image size: 299555558 bytes.",
+      "count": 1,
+      "first_seen": "2026-10-19T12:22:14Z",
+      "last_seen": "2026-10-19T12:22:14Z"
+    },
+    {
+      "type": "Normal",
+      "reason": "Created",
+      "message": "Created container: main",
+      "count": 1,
+      "first_seen": "2026-10-19T12:22:14Z",
+      "last_seen": "2026-10-19T12:22:14Z"
+    },
+    {
+      "type": "Normal",
+      "reason": "Started",
+      "message": "Started container main",
+      "count": 1,
+      "first_seen": "2026-10-19T12:22:14Z",
+      "last_seen": "2026-10-19T12:22:14Z"
+    }
+  ],
+  "pod_not_found": false
+}
