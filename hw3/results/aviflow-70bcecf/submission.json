@@ -1,0 +1,20 @@
+{
+  "run_id": "419d2da8-d5b1-46f0-8f72-608dabfed953",
+  "run_name": "dzkhomidov-llm-hw3-full-sft-70bcecf",
+  "namespace": "students",
+  "state": "FAILED",
+  "url": "https://aviflow.k.avito.ru/pipeline/#/runs/details/419d2da8-d5b1-46f0-8f72-608dabfed953",
+  "source_commit": "70bcecf6fc29fbc4e1f425c78d606d44281a1d53",
+  "pipeline_sha256": "904029967b5b138d0b6969ebdb774e6ca2edc7c17430dc48cd9d4daf7c30d42d",
+  "queue": "default",
+  "requested_gpu": "A100 80GB",
+  "data_manifest": "hw3/data_manifest.json",
+  "previous_failed_run_ids": [
+    "b948e715-1226-495c-8c7d-d67eb4d02f0d",
+    "f71e2d27-6da8-493a-8072-c6367dec55d2"
+  ],
+  "finished_at": "2026-10-19T12:17:25Z",
+  "gpu_training_started": false,
+  "failed_step": "prepare",
+  "error": "Google Drive connection timed out on EF CPU node before wheel download or GPU allocation"
+}

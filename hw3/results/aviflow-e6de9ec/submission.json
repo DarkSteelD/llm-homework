@@ -2,7 +2,7 @@
   "run_id": "f71e2d27-6da8-493a-8072-c6367dec55d2",
   "run_name": "dzkhomidov-llm-hw3-full-sft-e6de9ec",
   "namespace": "students",
-  "state": "PENDING",
+  "state": "FAILED",
   "url": "https://aviflow.k.avito.ru/pipeline/#/runs/details/f71e2d27-6da8-493a-8072-c6367dec55d2",
   "source_commit": "e6de9ec0296c17f7284a06f091cec6093577c8b2",
   "pipeline_sha256": "ad7395e4b727906aea5269cd3956b199f5122139d3aea7b42215864566a7c7da",
@@ -16,5 +16,6 @@
   "observed_error": "ConnectTimeout download.pytorch.org/whl/cu124/torch; no matching torch==2.6.0+cu124 after all retries",
   "input_artifact_uri": "s3://linguistics-new/experiment/f71e2d27-6da8-493a-8072-c6367dec55d2/prepare/2ed25d8f-4c95-416b-8759-32616fbfef15/inputs",
   "input_artifact_sha256": "ba42fa088700efc5a1720aec8ef138a266ab1d8f9fbff57bd812c4c021707d5d",
-  "results_artifact_uri": "s3://linguistics-new/experiment/f71e2d27-6da8-493a-8072-c6367dec55d2/train/a5b7c8d5-441e-4834-aa81-37114e1adadb/results"
+  "results_artifact_uri": "s3://linguistics-new/experiment/f71e2d27-6da8-493a-8072-c6367dec55d2/train/a5b7c8d5-441e-4834-aa81-37114e1adadb/results",
+  "finished_at": "2026-10-19T12:13:24Z"
 }

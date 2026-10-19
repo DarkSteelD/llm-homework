@@ -1,12 +1,13 @@
 """Compile only; submission is a separate, explicit Aviflow operation."""
 
 from aviflow import Artifact, Input, Output, pipeline, remote
-from kfp import kubernetes
+from kfp import dsl, kubernetes
 
 
 @remote(cpus=1, memory_mb=1024, enable_caching=False,
         runtime_env={"base_image": "registry.k.avito.ru/avito/python:3.11.10-deb"})
-def prepare(payload: str, manifest_json: str, inputs: Output[Artifact], torch_wheel: Output[Artifact]):
+def prepare(existing_inputs: Input[Artifact], payload: str, manifest_json: str,
+            inputs: Output[Artifact], torch_wheel: Output[Artifact]):
     import base64
     import gzip
     import hashlib
@@ -17,11 +18,12 @@ def prepare(payload: str, manifest_json: str, inputs: Output[Artifact], torch_wh
     blob = base64.b64decode(payload, validate=True)
     manifest = json.loads(manifest_json)
     files = json.loads(gzip.decompress(blob))
+    previous_blob = Path(existing_inputs.path).read_bytes()
+    assert hashlib.sha256(previous_blob).hexdigest() == manifest["input_artifact_sha256"]
+    existing = json.loads(gzip.decompress(previous_blob))
     assert set(files) == {name for name in manifest["files"] if not name.endswith(".jsonl")}
     for name, info in manifest["official_data"]["files"].items():
-        url = "https://drive.usercontent.google.com/download?id=" + info["drive_id"] + "&export=download&confirm=t"
-        with urllib.request.urlopen(url, timeout=60) as response:
-            content = response.read()
+        content = existing["hw3/data/" + name].encode()
         assert len(content) == info["bytes"] and hashlib.sha256(content).hexdigest() == info["sha256"], name
         files["hw3/data/" + name] = content.decode()
     assert set(files) == set(manifest["files"])
@@ -185,7 +187,13 @@ def validate(results: Input[Artifact], weights: Input[Artifact]):
 
 @pipeline(enable_caching=False)
 def experiment(payload: str, manifest_json: str):
-    staged = prepare(payload=payload, manifest_json=manifest_json)
+    existing = dsl.importer(
+        artifact_uri="s3://linguistics-new/experiment/f71e2d27-6da8-493a-8072-c6367dec55d2/prepare/2ed25d8f-4c95-416b-8759-32616fbfef15/inputs",
+        artifact_class=Artifact, reimport=False)
+    staged = prepare(existing_inputs=existing.output, payload=payload, manifest_json=manifest_json)
+    # This exact CPU node successfully fetched the official inputs in the preceding attempt.
+    kubernetes.add_node_affinity(staged, match_fields=[dict(key="metadata.name", operator="In",
+        values=["avi-ad-strange-arc-cpu-mlpl-ad-pod1-26ckc-frcv7"])])
     task = train(inputs=staged.outputs["inputs"], torch_wheel=staged.outputs["torch_wheel"], manifest_json=manifest_json)
     kubernetes.add_node_selector(task, "flavor.node.aviflow.io/type", "a100-80gb")
     validate(results=task.outputs["results"], weights=task.outputs["weights"])
@@ -214,6 +222,8 @@ if __name__ == "__main__":
         filename="torch-2.6.0+cu124-cp311-cp311-linux_x86_64.whl",
         url="https://download-r2.pytorch.org/whl/cu124/torch-2.6.0%2Bcu124-cp311-cp311-linux_x86_64.whl",
         sha256="d4c3e9a8d31a7c0fcbb9da17c31a1917e1fac26c566a4cfbd8c9568ad7cade79"))
+    manifest["input_artifact_uri"] = "s3://linguistics-new/experiment/f71e2d27-6da8-493a-8072-c6367dec55d2/prepare/2ed25d8f-4c95-416b-8759-32616fbfef15/inputs"
+    manifest["input_artifact_sha256"] = "ba42fa088700efc5a1720aec8ef138a266ab1d8f9fbff57bd812c4c021707d5d"
     for name, content in files.items():
         info = dict(bytes=len(content.encode()), sha256=hashlib.sha256(content.encode()).hexdigest())
         if name.endswith(".jsonl"):
