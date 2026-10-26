@@ -1,0 +1,11 @@
+{
+  "run_id": "af2377b4-ae59-4553-b563-9a43c428eb6d",
+  "namespace": "students",
+  "pod": "homework-rhhlv-system-container-impl-1937030780",
+  "state": "SUCCEEDED",
+  "model_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "raw_dataset_rows": {"train": 16000, "validation": 2000, "test": 2000},
+  "cache_artifact_bytes": 3102545920,
+  "cache_artifact_uri": "s3://linguistics-new/homework/af2377b4-ae59-4553-b563-9a43c428eb6d/prepare/deac6019-6d91-4857-b3d1-8e94506fca7f/cache",
+  "published_at_utc": "2026-10-26T19:31:04Z"
+}

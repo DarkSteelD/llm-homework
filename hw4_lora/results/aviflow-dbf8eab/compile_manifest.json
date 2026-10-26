@@ -1,0 +1,39 @@
+{
+  "source_commit": "dbf8eab3c056cd4b9d824bb7a8bd2cdfeb25f04a",
+  "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "model_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "dataset_id": "dair-ai/emotion",
+  "dataset_revision": "cab853a1dbdf4c42c2b3ef2173804746df8825fe",
+  "files": {
+    "experiment.py": {
+      "bytes": 16465,
+      "sha256": "f77835f50feeb28a8a2e1f77feda16e539c585ccadbe442fe87291f8cfffc4a8"
+    },
+    "check.py": {
+      "bytes": 2012,
+      "sha256": "74284e6ffcf8b901a97adbb2e0cf1c167c18e512f5b34278957a6e7fc7f773eb"
+    },
+    "requirements.txt": {
+      "bytes": 144,
+      "sha256": "f1b9605543dd1f38e618935686761fe82ba8d3b866c1a63aaa2c5a36ec5bc157"
+    },
+    "run_aviflow.py": {
+      "bytes": 11319,
+      "sha256": "6e6460faed3c6a6ae84888bddc2f08c6b5b9205779291ec6bf8664f7ae55c208"
+    }
+  },
+  "torch_wheel": {
+    "filename": "torch-2.6.0+cu124-cp311-cp311-linux_x86_64.whl",
+    "sha256": "d4c3e9a8d31a7c0fcbb9da17c31a1917e1fac26c566a4cfbd8c9568ad7cade79"
+  },
+  "pipeline_sha256": "36bb99f4f70ee53901e80d51e35dae24bd01eeea7514d689df296ebcb58dbb30",
+  "namespace": "students",
+  "queue": "default",
+  "gpu": "a100-80gb",
+  "payload_bytes": 12536,
+  "compiler_versions": {
+    "aviflow": "0.3.0.dev121",
+    "kfp": "2.14.6",
+    "kfp-kubernetes": "2.14.6"
+  }
+}
