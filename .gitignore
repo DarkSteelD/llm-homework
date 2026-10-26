@@ -28,3 +28,5 @@ checkpoint-*/
 /hw3/outputs/full_sft/
 /hw3/results/aviflow/pipeline.yaml
 /hw3/results/aviflow-*/pipeline.yaml
+/hw4_lora/results/aviflow-*/pipeline.yaml
+/hw4_lora/weights/
