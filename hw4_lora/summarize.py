@@ -12,7 +12,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from sklearn.metrics import accuracy_score, f1_score
 
-from experiment import CONFIGS, LABELS, read_jsonl, write_json
+from experiment import CONFIGS, LABELS, parse_prediction, read_jsonl, write_json
 
 NAMES = dict(base="Base", full="Full FT", lora="LoRA", rank="r=32", alpha="alpha=32",
              dropout="dropout=0.1", targets="Attention + MLP")
@@ -40,7 +40,10 @@ def main():
             original = [{key: row[key] for key in ("id", "text", "label")} for row in rows]
             blob = "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in original).encode()
             assert hashlib.sha256(blob).hexdigest() == manifest["splits"][split]["sha256"]
-            gold, pred = [r["label"] for r in rows], [r["prediction"] for r in rows]
+            gold = [r["label"] for r in rows]
+            pred = [parse_prediction(r["output"]) for r in rows]
+            assert pred == [r["prediction"] for r in rows]
+            assert pred.count(-1) == metrics[split]["invalid_outputs"]
             actual = scores(gold, pred)
             assert np.allclose(actual, [metrics[split]["accuracy"], metrics[split]["macro_f1"]], atol=1e-12)
             assert len(rows) == metrics[split]["n"]
@@ -72,28 +75,43 @@ def main():
                                  peak_reserved_gib=(metrics["peak_reserved_bytes"] or 0) / 2**30,
                                  invalid_outputs=metrics["test"]["invalid_outputs"]))
 
-    rng = np.random.default_rng(42)
+    candidates = [dict(variant=m["variant"], validation_macro_f1=m["validation"]["macro_f1"],
+                       trainable_parameters=m["trainable_parameters"])
+                  for m in all_metrics if m["lora"] is not None]
+    selected = max(candidates, key=lambda m: (m["validation_macro_f1"], -m["trainable_parameters"]))
+    selected_variant = selected["variant"]
+    write_json(root / "selection.json", dict(
+        rule="Maximum validation macro-F1, then fewer trainable parameters; exact ties retain CONFIGS order.",
+        selected_variant=selected_variant, candidates=candidates))
+
     gold = np.array([r["label"] for r in read_jsonl(root / "base/test_predictions.jsonl")])
-    delta = []
-    for _ in range(2000):
-        indices = rng.integers(len(gold), size=len(gold))
-        delta.append(scores(gold[indices], test_predictions["full"][indices]) -
-                     scores(gold[indices], test_predictions["lora"][indices]))
-    ci = np.quantile(delta, [0.025, 0.975], axis=0)
-    write_json(root / "paired_bootstrap.json", dict(
-        contrast="Full FT minus baseline LoRA", samples=2000, unit="test row", seed=42,
-        accuracy_delta=scores(gold, test_predictions["full"])[0] - scores(gold, test_predictions["lora"])[0],
-        macro_f1_delta=scores(gold, test_predictions["full"])[1] - scores(gold, test_predictions["lora"])[1],
-        accuracy_ci95=ci[:, 0].tolist(), macro_f1_ci95=ci[:, 1].tolist(),
-        limitation="Conditional on these single training runs; does not measure seed uncertainty."))
+    for variant, filename, contrast in [
+        ("lora", "paired_bootstrap.json", "Full FT minus baseline LoRA"),
+        (selected_variant, "paired_bootstrap_selected.json", f"Full FT minus selected LoRA ({selected_variant})"),
+    ]:
+        rng = np.random.default_rng(42)
+        delta = []
+        for _ in range(2000):
+            indices = rng.integers(len(gold), size=len(gold))
+            delta.append(scores(gold[indices], test_predictions["full"][indices]) -
+                         scores(gold[indices], test_predictions[variant][indices]))
+        ci = np.quantile(delta, [0.025, 0.975], axis=0)
+        observed = scores(gold, test_predictions["full"]) - scores(gold, test_predictions[variant])
+        write_json(root / filename, dict(
+            contrast=contrast, comparison_variant=variant, samples=2000, unit="test row", seed=42,
+            accuracy_delta=observed[0], macro_f1_delta=observed[1],
+            accuracy_ci95=ci[:, 0].tolist(), macro_f1_ci95=ci[:, 1].tolist(),
+            limitation="Conditional on these single training runs and fixed selection; does not measure seed or selection uncertainty."))
 
     manual = []
     predictions = {v: {r["id"]: r for r in read_jsonl(root / v / "test_predictions.jsonl")}
-                   for v in ("base", "full", "lora")}
+                   for v in dict.fromkeys(("base", "full", "lora", selected_variant))}
     for id_ in manifest["manual_ids"]:
         original = predictions["base"][id_]
         manual.append(dict(id=id_, text=original["text"], gold=LABELS[original["label"]],
-                           **{v: predictions[v][id_]["output"] for v in predictions}))
+                           **{v: predictions[v][id_]["output"] for v in ("base", "full", "lora")},
+                           selected_variant=selected_variant,
+                           selected_output=predictions[selected_variant][id_]["output"]))
     write_json(root / "manual_examples.json", manual)
 
     plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False})
@@ -135,6 +153,7 @@ def main():
     plt.close(fig)
     write_json(root / "verification.json", dict(passed=True, variants=list(CONFIGS),
                checks=["identical validation/test hashes", "all 14 metric pairs recomputed",
+                       "raw outputs parsed and invalid-output counts verified",
                        "998 optimizer steps per trained model", "one-factor LoRA configs", "memory ordering"]))
     print("PASS: all saved scores, data hashes, final epochs and comparison artifacts")
 

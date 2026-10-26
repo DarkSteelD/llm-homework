@@ -1,0 +1,16 @@
+{
+  "run_id": "af2377b4-ae59-4553-b563-9a43c428eb6d",
+  "namespace": "students",
+  "pod": "homework-rhhlv-system-container-impl-1065747600",
+  "gpu": "NVIDIA A100 80GB PCIe",
+  "gpu_uuid": "65048afe-549e-f9c2-a710-420452a79df9",
+  "torch": "2.6.0+cu124",
+  "cuda": "12.4",
+  "code_checks_passed": true,
+  "variant": "full",
+  "observations": [
+    {"observed_at_utc": "2026-10-26T19:36:56Z", "latest_logged_step": 40, "train_loss": 0.1707014338536696},
+    {"observed_at_utc": "2026-10-26T19:37:43Z", "latest_logged_step": 80, "train_loss": 0.21831306416009152}
+  ],
+  "timing_note": "Times are log polling observations, not exact step completion timestamps. Training logs print every 20 steps."
+}
