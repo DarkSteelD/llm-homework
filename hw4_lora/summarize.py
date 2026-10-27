@@ -71,8 +71,10 @@ def main():
                                  validation_macro_f1=metrics["validation"]["macro_f1"],
                                  trainable_parameters=metrics["trainable_parameters"],
                                  training_seconds=metrics["training_seconds"],
-                                 peak_allocated_gib=(metrics["peak_allocated_bytes"] or 0) / 2**30,
-                                 peak_reserved_gib=(metrics["peak_reserved_bytes"] or 0) / 2**30,
+                                 peak_allocated_gib=(metrics["peak_allocated_bytes"] / 2**30
+                                                     if metrics["peak_allocated_bytes"] is not None else ""),
+                                 peak_reserved_gib=(metrics["peak_reserved_bytes"] / 2**30
+                                                    if metrics["peak_reserved_bytes"] is not None else ""),
                                  invalid_outputs=metrics["test"]["invalid_outputs"]))
 
     candidates = [dict(variant=m["variant"], validation_macro_f1=m["validation"]["macro_f1"],

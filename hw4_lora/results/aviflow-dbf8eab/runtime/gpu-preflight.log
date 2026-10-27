@@ -1,0 +1,1 @@
+_CudaDeviceProperties(name='NVIDIA A100 80GB PCIe', major=8, minor=0, total_memory=81151MB, multi_processor_count=108, uuid=65048afe-549e-f9c2-a710-420452a79df9, L2_cache_size=40MB) 2.6.0+cu124 12.4

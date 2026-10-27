@@ -1,0 +1,82 @@
+[
+  {
+    "id": "test_0",
+    "text": "im feeling rather rotten so im not very ambitious right now",
+    "gold": "sadness",
+    "base": "sadness",
+    "full": "sadness",
+    "lora": "sadness",
+    "selected_variant": "targets",
+    "selected_output": "sadness"
+  },
+  {
+    "id": "test_3",
+    "text": "i left with my bouquet of red and yellow tulips under my arm feeling slightly more optimistic than when i arrived",
+    "gold": "joy",
+    "base": "joy",
+    "full": "joy",
+    "lora": "joy",
+    "selected_variant": "targets",
+    "selected_output": "joy"
+  },
+  {
+    "id": "test_14",
+    "text": "i find myself in the odd position of feeling supportive of",
+    "gold": "love",
+    "base": "supportive",
+    "full": "love",
+    "lora": "love",
+    "selected_variant": "targets",
+    "selected_output": "love"
+  },
+  {
+    "id": "test_6",
+    "text": "i felt anger when at the end of a telephone call",
+    "gold": "anger",
+    "base": "anger",
+    "full": "anger",
+    "lora": "anger",
+    "selected_variant": "targets",
+    "selected_output": "anger"
+  },
+  {
+    "id": "test_5",
+    "text": "i cant walk into a shop anywhere where i do not feel uncomfortable",
+    "gold": "fear",
+    "base": "sadness",
+    "full": "fear",
+    "lora": "fear",
+    "selected_variant": "targets",
+    "selected_output": "fear"
+  },
+  {
+    "id": "test_65",
+    "text": "i feel a little stunned but can t imagine what the folks who were working in the studio up until this morning are feeling",
+    "gold": "surprise",
+    "base": "surprise",
+    "full": "surprise",
+    "lora": "surprise",
+    "selected_variant": "targets",
+    "selected_output": "surprise"
+  },
+  {
+    "id": "test_100",
+    "text": "i feel needy but comfortable with it i feel vulnerable but secure i feel the urge to cum hard but i get no relief",
+    "gold": "sadness",
+    "base": "sadness",
+    "full": "sadness",
+    "lora": "sadness",
+    "selected_variant": "targets",
+    "selected_output": "sadness"
+  },
+  {
+    "id": "test_500",
+    "text": "i feel it is dangerous especially for the new believer who is not grounded in the word of god",
+    "gold": "anger",
+    "base": "fear",
+    "full": "anger",
+    "lora": "anger",
+    "selected_variant": "targets",
+    "selected_output": "anger"
+  }
+]

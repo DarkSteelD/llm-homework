@@ -1,0 +1,708 @@
+{
+  "run_id": "af2377b4-ae59-4553-b563-9a43c428eb6d",
+  "display_name": "dzkhomidov-llm-hw4-lora-dbf8eab",
+  "state": "SUCCEEDED",
+  "created_at": "2026-10-26T19:28:43Z",
+  "scheduled_at": "2026-10-26T19:28:43Z",
+  "finished_at": "2026-10-26T21:21:22Z",
+  "experiment_id": "8a8d67f8-5058-4d3d-b624-e94e93df2c03",
+  "pipeline_version_id": null,
+  "runtime_config": {},
+  "error": null,
+  "failed_tasks": [],
+  "task_details": [
+    {
+      "run_id": "af2377b4-ae59-4553-b563-9a43c428eb6d",
+      "task_id": "040222d6-22fc-4925-84f0-6283e72a8779",
+      "display_name": "importer",
+      "create_time": "2026-10-26T19:28:43Z",
+      "start_time": "2026-10-26T19:29:14Z",
+      "end_time": "2026-10-26T19:29:20Z",
+      "state": "SUCCEEDED",
+      "state_history": [
+        {
+          "update_time": "2026-10-26T19:29:15Z",
+          "state": "PENDING"
+        },
+        {
+          "update_time": "2026-10-26T19:29:25Z",
+          "state": "SUCCEEDED"
+        }
+      ],
+      "child_tasks": [
+        {
+          "pod_name": "homework-rhhlv-70540230"
+        }
+      ]
+    },
+    {
+      "run_id": "af2377b4-ae59-4553-b563-9a43c428eb6d",
+      "task_id": "28360167-50d5-40e8-bec3-da3c96c62344",
+      "display_name": "experiment",
+      "create_time": "2026-10-26T19:28:43Z",
+      "start_time": "2026-10-26T19:31:36Z",
+      "end_time": "2026-10-26T21:20:43Z",
+      "state": "SUCCEEDED",
+      "state_history": [
+        {
+          "update_time": "2026-10-26T19:31:37Z",
+          "state": "RUNNING"
+        },
+        {
+          "update_time": "2026-10-26T21:20:44Z",
+          "state": "SUCCEEDED"
+        }
+      ],
+      "child_tasks": [
+        {
+          "pod_name": "homework-rhhlv-1065747600"
+        }
+      ]
+    },
+    {
+      "run_id": "af2377b4-ae59-4553-b563-9a43c428eb6d",
+      "task_id": "305d0fe1-9be6-4fe6-82ef-d55588b9a781",
+      "display_name": "validate",
+      "create_time": "2026-10-26T19:28:43Z",
+      "start_time": "2026-10-26T21:20:53Z",
+      "end_time": "2026-10-26T21:21:22Z",
+      "state": "SUCCEEDED",
+      "state_history": [
+        {
+          "update_time": "2026-10-26T21:20:54Z",
+          "state": "RUNNING"
+        },
+        {
+          "update_time": "2026-10-26T21:21:23Z",
+          "state": "SUCCEEDED"
+        }
+      ],
+      "child_tasks": [
+        {
+          "pod_name": "homework-rhhlv-1188522783"
+        }
+      ]
+    },
+    {
+      "run_id": "af2377b4-ae59-4553-b563-9a43c428eb6d",
+      "task_id": "3446934a-281e-46e7-95b8-8ce0ed317082",
+      "display_name": "executor",
+      "create_time": "2026-10-26T19:28:43Z",
+      "start_time": "2026-10-26T19:29:34Z",
+      "end_time": "2026-10-26T19:31:06Z",
+      "state": "SUCCEEDED",
+      "state_history": [
+        {
+          "update_time": "2026-10-26T19:29:35Z",
+          "state": "PENDING"
+        },
+        {
+          "update_time": "2026-10-26T19:29:45Z",
+          "state": "RUNNING"
+        },
+        {
+          "update_time": "2026-10-26T19:31:17Z",
+          "state": "SUCCEEDED"
+        }
+      ],
+      "child_tasks": [
+        {
+          "pod_name": "homework-rhhlv-70540230"
+        }
+      ]
+    },
+    {
+      "run_id": "af2377b4-ae59-4553-b563-9a43c428eb6d",
+      "task_id": "6041da9a-4021-48c6-8b87-debe0b023a4e",
+      "display_name": "root-driver",
+      "create_time": "2026-10-26T19:28:43Z",
+      "start_time": "2026-10-26T19:28:43Z",
+      "end_time": "2026-10-26T19:29:04Z",
+      "state": "SUCCEEDED",
+      "state_history": [
+        {
+          "update_time": "2026-10-26T19:28:44Z",
+          "state": "PENDING"
+        },
+        {
+          "update_time": "2026-10-26T19:29:05Z",
+          "state": "SUCCEEDED"
+        }
+      ],
+      "child_tasks": [
+        {
+          "pod_name": "homework-rhhlv-1459370392"
+        }
+      ]
+    },
+    {
+      "run_id": "af2377b4-ae59-4553-b563-9a43c428eb6d",
+      "task_id": "77e7936b-e537-424c-bf30-21fdc7567c03",
+      "display_name": "prepare",
+      "create_time": "2026-10-26T19:28:43Z",
+      "start_time": "2026-10-26T19:29:34Z",
+      "end_time": "2026-10-26T19:31:16Z",
+      "state": "SUCCEEDED",
+      "state_history": [
+        {
+          "update_time": "2026-10-26T19:29:35Z",
+          "state": "RUNNING"
+        },
+        {
+          "update_time": "2026-10-26T19:31:17Z",
+          "state": "SUCCEEDED"
+        }
+      ],
+      "child_tasks": [
+        {
+          "pod_name": "homework-rhhlv-1937030780"
+        }
+      ]
+    },
+    {
+      "run_id": "af2377b4-ae59-4553-b563-9a43c428eb6d",
+      "task_id": "8478d984-69f7-46bc-ae67-005d3ed59d40",
+      "display_name": "homework-rhhlv",
+      "create_time": "2026-10-26T19:28:43Z",
+      "start_time": "2026-10-26T19:28:43Z",
+      "end_time": "2026-10-26T21:21:22Z",
+      "state": "SUCCEEDED",
+      "state_history": [
+        {
+          "update_time": "2026-10-26T19:28:44Z",
+          "state": "RUNNING"
+        },
+        {
+          "update_time": "2026-10-26T21:21:23Z",
+          "state": "SUCCEEDED"
+        }
+      ],
+      "child_tasks": [
+        {
+          "pod_name": "homework-rhhlv-3563879077"
+        }
+      ]
+    },
+    {
+      "run_id": "af2377b4-ae59-4553-b563-9a43c428eb6d",
+      "task_id": "8b83d768-57e6-49c5-b925-d28717f3a8cc",
+      "display_name": "validate-driver",
+      "create_time": "2026-10-26T19:28:43Z",
+      "start_time": "2026-10-26T21:20:43Z",
+      "end_time": "2026-10-26T21:20:53Z",
+      "state": "SUCCEEDED",
+      "state_history": [
+        {
+          "update_time": "2026-10-26T21:20:44Z",
+          "state": "PENDING"
+        },
+        {
+          "update_time": "2026-10-26T21:20:54Z",
+          "state": "SUCCEEDED"
+        }
+      ],
+      "child_tasks": [
+        {
+          "pod_name": "homework-rhhlv-3527384028"
+        }
+      ]
+    },
+    {
+      "run_id": "af2377b4-ae59-4553-b563-9a43c428eb6d",
+      "task_id": "a4feedc8-87d3-453e-8710-0104994787e9",
+      "display_name": "root",
+      "create_time": "2026-10-26T19:28:43Z",
+      "start_time": "2026-10-26T19:29:14Z",
+      "end_time": "2026-10-26T21:21:22Z",
+      "state": "SUCCEEDED",
+      "state_history": [
+        {
+          "update_time": "2026-10-26T19:29:15Z",
+          "state": "RUNNING"
+        },
+        {
+          "update_time": "2026-10-26T21:21:23Z",
+          "state": "SUCCEEDED"
+        }
+      ],
+      "child_tasks": [
+        {
+          "pod_name": "homework-rhhlv-814805780"
+        },
+        {
+          "pod_name": "homework-rhhlv-206863186"
+        }
+      ]
+    },
+    {
+      "run_id": "af2377b4-ae59-4553-b563-9a43c428eb6d",
+      "task_id": "be62d4c7-7c8e-4776-a726-249058c1be61",
+      "display_name": "executor",
+      "create_time": "2026-10-26T19:28:43Z",
+      "start_time": "2026-10-26T19:31:36Z",
+      "end_time": "2026-10-26T21:20:33Z",
+      "state": "SUCCEEDED",
+      "state_history": [
+        {
+          "update_time": "2026-10-26T19:31:37Z",
+          "state": "PENDING"
+        },
+        {
+          "update_time": "2026-10-26T19:32:46Z",
+          "state": "RUNNING"
+        },
+        {
+          "update_time": "2026-10-26T21:20:44Z",
+          "state": "SUCCEEDED"
+        }
+      ],
+      "child_tasks": [
+        {
+          "pod_name": "homework-rhhlv-2352974161"
+        }
+      ]
+    },
+    {
+      "run_id": "af2377b4-ae59-4553-b563-9a43c428eb6d",
+      "task_id": "c65f511c-1762-4aac-8c17-c838ebb7bb9c",
+      "display_name": "executor",
+      "create_time": "2026-10-26T19:28:43Z",
+      "start_time": "2026-10-26T21:20:53Z",
+      "end_time": "2026-10-26T21:21:03Z",
+      "state": "SUCCEEDED",
+      "state_history": [
+        {
+          "update_time": "2026-10-26T21:20:54Z",
+          "state": "PENDING"
+        },
+        {
+          "update_time": "2026-10-26T21:21:04Z",
+          "state": "RUNNING"
+        },
+        {
+          "update_time": "2026-10-26T21:21:23Z",
+          "state": "SUCCEEDED"
+        }
+      ]
+    },
+    {
+      "run_id": "af2377b4-ae59-4553-b563-9a43c428eb6d",
+      "task_id": "e6f89396-dc2e-4e29-8a12-624e5d9d58bf",
+      "display_name": "experiment-driver",
+      "create_time": "2026-10-26T19:28:43Z",
+      "start_time": "2026-10-26T19:31:16Z",
+      "end_time": "2026-10-26T19:31:26Z",
+      "state": "SUCCEEDED",
+      "state_history": [
+        {
+          "update_time": "2026-10-26T19:31:17Z",
+          "state": "PENDING"
+        },
+        {
+          "update_time": "2026-10-26T19:31:27Z",
+          "state": "SUCCEEDED"
+        }
+      ],
+      "child_tasks": [
+        {
+          "pod_name": "homework-rhhlv-1732134373"
+        }
+      ]
+    },
+    {
+      "run_id": "af2377b4-ae59-4553-b563-9a43c428eb6d",
+      "task_id": "fa3ad1ec-a628-4f77-817e-b78456f84987",
+      "display_name": "prepare-driver",
+      "create_time": "2026-10-26T19:28:43Z",
+      "start_time": "2026-10-26T19:29:14Z",
+      "end_time": "2026-10-26T19:29:24Z",
+      "state": "SUCCEEDED",
+      "state_history": [
+        {
+          "update_time": "2026-10-26T19:29:15Z",
+          "state": "PENDING"
+        },
+        {
+          "update_time": "2026-10-26T19:29:25Z",
+          "state": "SUCCEEDED"
+        }
+      ],
+      "child_tasks": [
+        {
+          "pod_name": "homework-rhhlv-1681798441"
+        }
+      ]
+    }
+  ],
+  "pipeline_spec": {
+    "pipeline_spec": {
+      "components": {
+        "comp-experiment": {
+          "executorLabel": "exec-experiment",
+          "inputDefinitions": {
+            "artifacts": {
+              "cache": {
+                "artifactType": {
+                  "schemaTitle": "system.Artifact",
+                  "schemaVersion": "0.0.1"
+                }
+              },
+              "torch_wheel": {
+                "artifactType": {
+                  "schemaTitle": "system.Artifact",
+                  "schemaVersion": "0.0.1"
+                }
+              }
+            },
+            "parameters": {
+              "manifest_json": {
+                "parameterType": "STRING"
+              },
+              "payload": {
+                "parameterType": "STRING"
+              }
+            }
+          },
+          "outputDefinitions": {
+            "artifacts": {
+              "results": {
+                "artifactType": {
+                  "schemaTitle": "system.Artifact",
+                  "schemaVersion": "0.0.1"
+                }
+              },
+              "weights": {
+                "artifactType": {
+                  "schemaTitle": "system.Artifact",
+                  "schemaVersion": "0.0.1"
+                }
+              }
+            }
+          }
+        },
+        "comp-importer": {
+          "executorLabel": "exec-importer",
+          "inputDefinitions": {
+            "parameters": {
+              "uri": {
+                "parameterType": "STRING"
+              }
+            }
+          },
+          "outputDefinitions": {
+            "artifacts": {
+              "artifact": {
+                "artifactType": {
+                  "schemaTitle": "system.Artifact",
+                  "schemaVersion": "0.0.1"
+                }
+              }
+            }
+          }
+        },
+        "comp-prepare": {
+          "executorLabel": "exec-prepare",
+          "inputDefinitions": {
+            "parameters": {
+              "manifest_json": {
+                "parameterType": "STRING"
+              }
+            }
+          },
+          "outputDefinitions": {
+            "artifacts": {
+              "cache": {
+                "artifactType": {
+                  "schemaTitle": "system.Artifact",
+                  "schemaVersion": "0.0.1"
+                }
+              }
+            }
+          }
+        },
+        "comp-validate": {
+          "executorLabel": "exec-validate",
+          "inputDefinitions": {
+            "artifacts": {
+              "results": {
+                "artifactType": {
+                  "schemaTitle": "system.Artifact",
+                  "schemaVersion": "0.0.1"
+                }
+              }
+            }
+          }
+        }
+      },
+      "deploymentSpec": {
+        "executors": {
+          "exec-experiment": {
+            "container": {
+              "args": [
+                "--executor_input",
+                "{{$}}",
+                "--function_to_execute",
+                "experiment"
+              ],
+              "command": [
+                "sh",
+                "-c",
+                "\nif ! [ -x \"$(command -v pip)\" ]; then\n    python3 -m ensurepip || python3 -m ensurepip --user || apt-get install python3-pip\nfi\n\nPIP_DISABLE_PIP_VERSION_CHECK=1 python3 -m pip install --quiet --no-warn-script-location --index-url https://pypi.k.avito.ru/pypi/ --extra-index-url http://pypi.org/simple --trusted-host https://pypi.k.avito.ru/pypi/ --trusted-host http://pypi.org/simple 'kfp==2.14.6' '--no-deps' 'typing-extensions>=3.7.4,<5; python_version<\"3.9\"' && \"$0\" \"$@\"\n",
+                "sh",
+                "-ec",
+                "program_path=$(mktemp -d)\n\nprintf \"%s\" \"$0\" > \"$program_path/ephemeral_component.py\"\n_KFP_RUNTIME=true python3 -m kfp.dsl.executor_main                         --component_module_path                         \"$program_path/ephemeral_component.py\"                         \"$@\"\n",
+                "\nimport kfp\nfrom kfp import dsl\nfrom kfp.dsl import *\nfrom typing import *\n\ndef experiment(cache: Input[Artifact], torch_wheel: Input[Artifact], payload: str,\n               manifest_json: str, results: Output[Artifact], weights: Output[Artifact]):\n    import base64\n    import gzip\n    import hashlib\n    import json\n    import os\n    from pathlib import Path\n    import shutil\n    import subprocess\n    import sys\n    import tarfile\n    import tempfile\n    import time\n    import traceback\n\n    scratch = Path(tempfile.mkdtemp(prefix=\"hw4-experiment-\"))\n    work = scratch / \"work\"\n    work.mkdir()\n    manifest = json.loads(manifest_json)\n    audit = dict(succeeded=False, source_commit=manifest[\"source_commit\"], started_unix=time.time())\n    env = dict(os.environ, HF_HOME=\"/tmp/hw4-hf\", HF_HUB_OFFLINE=\"1\", HF_DATASETS_OFFLINE=\"1\",\n               HF_HUB_DISABLE_IMPLICIT_TOKEN=\"1\", PYTHONUNBUFFERED=\"1\",\n               TOKENIZERS_PARALLELISM=\"false\", OMP_NUM_THREADS=\"8\", OPENBLAS_NUM_THREADS=\"1\",\n               MPLBACKEND=\"Agg\", PIP_INDEX_URL=\"https://pypi.org/simple\", PIP_EXTRA_INDEX_URL=\"\",\n               PIP_CONFIG_FILE=os.devnull, PIP_NO_INPUT=\"1\", TMPDIR=str(scratch / \"tmp\"))\n    Path(env[\"TMPDIR\"]).mkdir()\n\n    def run(command, log_name):\n        with (work / log_name).open(\"x\") as log:\n            process = subprocess.Popen(command, cwd=work, env=env, text=True,\n                                       stdout=subprocess.PIPE, stderr=subprocess.STDOUT)\n            for line in process.stdout:\n                print(line, end=\"\", flush=True)\n                log.write(line)\n                log.flush()\n            assert process.wait() == 0, f\"Command failed; see {log_name}\"\n\n    try:\n        assert sys.version_info[:2] == (3, 11), sys.version\n        files = json.loads(gzip.decompress(base64.b64decode(payload, validate=True)))\n        assert set(files) == set(manifest[\"files\"])\n        for name, content in files.items():\n            assert Path(name).name == name and name not in {\"\", \".\", \"..\"}\n            assert hashlib.sha256(content.encode()).hexdigest() == manifest[\"files\"][name][\"sha256\"], name\n            (work / name).write_text(content)\n        (work / \"source_manifest.json\").write_text(manifest_json)\n        with tarfile.open(cache.path, \"r:\") as archive:\n            archive.extractall(scratch, filter=\"data\")\n        assert not Path(env[\"HF_HOME\"]).exists()\n        shutil.move(str(scratch / \"hf\"), env[\"HF_HOME\"])\n        assert json.loads((Path(env[\"HF_HOME\"]) / \"prefetch_manifest.json\").read_text()) == manifest\n        wheel = work / manifest[\"torch_wheel\"][\"filename\"]\n        shutil.copyfile(torch_wheel.path, wheel)\n        with wheel.open(\"rb\") as stream:\n            assert hashlib.file_digest(stream, \"sha256\").hexdigest() == manifest[\"torch_wheel\"][\"sha256\"]\n        python = str(scratch / \"venv/bin/python\")\n        run([sys.executable, \"-m\", \"venv\", str(scratch / \"venv\")], \"venv.log\")\n        run([python, \"-m\", \"pip\", \"install\", \"--disable-pip-version-check\", \"--no-cache-dir\",\n             \"--retries\", \"2\", \"--timeout\", \"45\", str(wheel)], \"torch-setup.log\")\n        wheel.unlink()\n        run([python, \"-m\", \"pip\", \"install\", \"--disable-pip-version-check\", \"--no-cache-dir\",\n             \"--retries\", \"2\", \"--timeout\", \"45\", \"-r\", \"requirements.txt\"], \"setup.log\")\n        run([python, \"-m\", \"pip\", \"check\"], \"pip-check.log\")\n        run([python, \"-m\", \"pip\", \"freeze\"], \"pip-freeze.txt\")\n        run([python, \"-c\", \"import torch; assert torch.cuda.device_count()==1; \"\n             \"p=torch.cuda.get_device_properties(0); assert 'A100' in p.name and p.total_memory>79*2**30; \"\n             \"print(p, torch.__version__, torch.version.cuda, flush=True)\"], \"gpu-preflight.log\")\n        run([python, \"check.py\", \"--tokenizer\"], \"checks.log\")\n        run([python, \"-u\", \"experiment.py\", \"--output\", \"results\", \"--weights-dir\", \"weights\"], \"execution.log\")\n        audit[\"succeeded\"] = True\n    except Exception:\n        audit[\"error\"] = traceback.format_exc()\n        print(audit[\"error\"], flush=True)\n    finally:\n        audit[\"ended_unix\"] = time.time()\n        (work / \"audit.json\").write_text(json.dumps(audit, indent=2))\n        for artifact, root, mode in ((results, work, \"w:gz\"), (weights, work / \"weights\", \"w\")):\n            destination = Path(artifact.path)\n            destination.parent.mkdir(parents=True, exist_ok=True)\n            with tarfile.open(destination, mode) as archive:\n                if root.exists():\n                    for path in sorted(root.rglob(\"*\")):\n                        relative = path.relative_to(root)\n                        if root == work and (set(relative.parts) & {\"weights\", \"data\", \"__pycache__\"}):\n                            continue\n                        if path.is_file() and path.suffix != \".whl\":\n                            archive.add(path, arcname=str(relative), recursive=False)\n                else:\n                    archive.add(work / \"audit.json\", arcname=\"audit.json\")\n            print(\"OUTPUT_ARTIFACT\", artifact.path, destination.stat().st_size, flush=True)\n\n"
+              ],
+              "image": "registry.k.avito.ru/avito/python:3.11.10-deb",
+              "resources": {
+                "accelerator": {
+                  "count": "1",
+                  "resourceCount": "1",
+                  "resourceType": "nvidia.com/gpu",
+                  "type": "nvidia.com/gpu"
+                },
+                "cpuLimit": 8,
+                "cpuRequest": 8,
+                "memoryLimit": 65.536,
+                "memoryRequest": 65.536,
+                "resourceCpuLimit": "8000m",
+                "resourceCpuRequest": "8000m",
+                "resourceMemoryLimit": "65536M",
+                "resourceMemoryRequest": "65536M"
+              }
+            }
+          },
+          "exec-importer": {
+            "importer": {
+              "artifactUri": {
+                "constant": "s3://linguistics-new/experiment/f8561448-8ec2-4313-b6e9-0322e688fe1d/prepare/9a0a6309-2fac-4376-ada0-ccfa7b5c15ee/torch_wheel"
+              },
+              "typeSchema": {
+                "schemaTitle": "system.Artifact",
+                "schemaVersion": "0.0.1"
+              }
+            }
+          },
+          "exec-prepare": {
+            "container": {
+              "args": [
+                "--executor_input",
+                "{{$}}",
+                "--function_to_execute",
+                "prepare"
+              ],
+              "command": [
+                "sh",
+                "-c",
+                "\nif ! [ -x \"$(command -v pip)\" ]; then\n    python3 -m ensurepip || python3 -m ensurepip --user || apt-get install python3-pip\nfi\n\nPIP_DISABLE_PIP_VERSION_CHECK=1 python3 -m pip install --quiet --no-warn-script-location --index-url https://pypi.k.avito.ru/pypi/ --extra-index-url http://pypi.org/simple --trusted-host https://pypi.k.avito.ru/pypi/ --trusted-host http://pypi.org/simple 'kfp==2.14.6' '--no-deps' 'typing-extensions>=3.7.4,<5; python_version<\"3.9\"' && \"$0\" \"$@\"\n",
+                "sh",
+                "-ec",
+                "program_path=$(mktemp -d)\n\nprintf \"%s\" \"$0\" > \"$program_path/ephemeral_component.py\"\n_KFP_RUNTIME=true python3 -m kfp.dsl.executor_main                         --component_module_path                         \"$program_path/ephemeral_component.py\"                         \"$@\"\n",
+                "\nimport kfp\nfrom kfp import dsl\nfrom kfp.dsl import *\nfrom typing import *\n\ndef prepare(manifest_json: str, cache: Output[Artifact]):\n    import json\n    import os\n    from pathlib import Path\n    import subprocess\n    import sys\n    import tarfile\n    import tempfile\n\n    manifest = json.loads(manifest_json)\n    scratch = Path(tempfile.mkdtemp(prefix=\"hw4-prepare-\"))\n    hf = Path(\"/tmp/hw4-hf\")\n    hf.mkdir(exist_ok=False)\n    env = dict(os.environ, HF_HOME=str(hf), HF_HUB_DISABLE_IMPLICIT_TOKEN=\"1\",\n               HF_HUB_DISABLE_XET=\"1\", HF_HUB_ETAG_TIMEOUT=\"30\", HF_HUB_DOWNLOAD_TIMEOUT=\"120\",\n               PIP_INDEX_URL=\"https://pypi.org/simple\", PIP_EXTRA_INDEX_URL=\"\",\n               PIP_CONFIG_FILE=os.devnull, PIP_NO_INPUT=\"1\", PYTHONUNBUFFERED=\"1\")\n    python = str(scratch / \"venv/bin/python\")\n    subprocess.run([sys.executable, \"-m\", \"venv\", str(scratch / \"venv\")], check=True, env=env)\n    subprocess.run([python, \"-m\", \"pip\", \"install\", \"--disable-pip-version-check\",\n                    \"--retries\", \"2\", \"--timeout\", \"45\", \"huggingface_hub==0.34.4\",\n                    \"datasets==3.6.0\"], check=True, env=env)\n    code = '''\nimport json, sys\nfrom pathlib import Path\nfrom datasets import load_dataset\nfrom huggingface_hub import snapshot_download\nm = json.loads(sys.argv[1])\nmodel = snapshot_download(m[\"model_id\"], revision=m[\"model_revision\"], max_workers=4,\n    allow_patterns=[\"*.json\", \"*.safetensors\", \"merges.txt\", \"vocab.json\", \"tokenizer.model\"])\nassert any(Path(model).glob(\"*.safetensors\"))\ndata = load_dataset(m[\"dataset_id\"], \"split\", revision=m[\"dataset_revision\"])\ncounts = {name: len(split) for name, split in data.items()}\nassert counts == {\"train\": 16000, \"validation\": 2000, \"test\": 2000}, counts\nprint(\"PREFETCH_OK\", json.dumps(dict(model=model, counts=counts)), flush=True)\n'''\n    subprocess.run([python, \"-c\", code, manifest_json], check=True, env=env)\n    (hf / \"prefetch_manifest.json\").write_text(manifest_json)\n    destination = Path(cache.path)\n    destination.parent.mkdir(parents=True, exist_ok=True)\n    # Model tensors are already dense binary data; no compression keeps CPU staging short.\n    with tarfile.open(destination, \"w\") as archive:\n        archive.add(hf, arcname=\"hf\")\n    print(\"CACHE_ARTIFACT_BYTES\", destination.stat().st_size, flush=True)\n\n"
+              ],
+              "image": "registry.k.avito.ru/avito/python:3.11.10-deb",
+              "resources": {
+                "cpuLimit": 4,
+                "cpuRequest": 4,
+                "memoryLimit": 16.384,
+                "memoryRequest": 16.384,
+                "resourceCpuLimit": "4000m",
+                "resourceCpuRequest": "4000m",
+                "resourceMemoryLimit": "16384M",
+                "resourceMemoryRequest": "16384M"
+              }
+            }
+          },
+          "exec-validate": {
+            "container": {
+              "args": [
+                "--executor_input",
+                "{{$}}",
+                "--function_to_execute",
+                "validate"
+              ],
+              "command": [
+                "sh",
+                "-c",
+                "\nif ! [ -x \"$(command -v pip)\" ]; then\n    python3 -m ensurepip || python3 -m ensurepip --user || apt-get install python3-pip\nfi\n\nPIP_DISABLE_PIP_VERSION_CHECK=1 python3 -m pip install --quiet --no-warn-script-location --index-url https://pypi.k.avito.ru/pypi/ --extra-index-url http://pypi.org/simple --trusted-host https://pypi.k.avito.ru/pypi/ --trusted-host http://pypi.org/simple 'kfp==2.14.6' '--no-deps' 'typing-extensions>=3.7.4,<5; python_version<\"3.9\"' && \"$0\" \"$@\"\n",
+                "sh",
+                "-ec",
+                "program_path=$(mktemp -d)\n\nprintf \"%s\" \"$0\" > \"$program_path/ephemeral_component.py\"\n_KFP_RUNTIME=true python3 -m kfp.dsl.executor_main                         --component_module_path                         \"$program_path/ephemeral_component.py\"                         \"$@\"\n",
+                "\nimport kfp\nfrom kfp import dsl\nfrom kfp.dsl import *\nfrom typing import *\n\ndef validate(results: Input[Artifact]):\n    import json\n    import tarfile\n\n    with tarfile.open(results.path, \"r:gz\") as archive:\n        audit = json.load(archive.extractfile(\"audit.json\"))\n        assert audit[\"succeeded\"], audit\n        metrics = [name for name in archive.getnames() if name.endswith(\"/metrics.json\")]\n        assert len(metrics) >= 7, metrics\n        for name in metrics:\n            assert json.load(archive.extractfile(name)), name\n        assert \"results/data_manifest.json\" in archive.getnames()\n        print(\"PASS: completed experiment with seven metric files and common dataset manifest\", flush=True)\n\n"
+              ],
+              "image": "registry.k.avito.ru/avito/python:3.11.10-deb",
+              "resources": {
+                "cpuLimit": 1,
+                "cpuRequest": 1,
+                "memoryLimit": 1.024,
+                "memoryRequest": 1.024,
+                "resourceCpuLimit": "1000m",
+                "resourceCpuRequest": "1000m",
+                "resourceMemoryLimit": "1024M",
+                "resourceMemoryRequest": "1024M"
+              }
+            }
+          }
+        }
+      },
+      "pipelineInfo": {
+        "name": "homework"
+      },
+      "root": {
+        "dag": {
+          "tasks": {
+            "experiment": {
+              "cachingOptions": {},
+              "componentRef": {
+                "name": "comp-experiment"
+              },
+              "dependentTasks": [
+                "importer",
+                "prepare"
+              ],
+              "inputs": {
+                "artifacts": {
+                  "cache": {
+                    "taskOutputArtifact": {
+                      "outputArtifactKey": "cache",
+                      "producerTask": "prepare"
+                    }
+                  },
+                  "torch_wheel": {
+                    "taskOutputArtifact": {
+                      "outputArtifactKey": "artifact",
+                      "producerTask": "importer"
+                    }
+                  }
+                },
+                "parameters": {
+                  "manifest_json": {
+                    "componentInputParameter": "manifest_json"
+                  },
+                  "payload": {
+                    "componentInputParameter": "payload"
+                  }
+                }
+              },
+              "taskInfo": {
+                "name": "experiment"
+              }
+            },
+            "importer": {
+              "cachingOptions": {
+                "enableCache": true
+              },
+              "componentRef": {
+                "name": "comp-importer"
+              },
+              "inputs": {
+                "parameters": {
+                  "uri": {
+                    "runtimeValue": {
+                      "constant": "s3://linguistics-new/experiment/f8561448-8ec2-4313-b6e9-0322e688fe1d/prepare/9a0a6309-2fac-4376-ada0-ccfa7b5c15ee/torch_wheel"
+                    }
+                  }
+                }
+              },
+              "taskInfo": {
+                "name": "importer"
+              }
+            },
+            "prepare": {
+              "cachingOptions": {},
+              "componentRef": {
+                "name": "comp-prepare"
+              },
+              "inputs": {
+                "parameters": {
+                  "manifest_json": {
+                    "componentInputParameter": "manifest_json"
+                  }
+                }
+              },
+              "taskInfo": {
+                "name": "prepare"
+              }
+            },
+            "validate": {
+              "cachingOptions": {},
+              "componentRef": {
+                "name": "comp-validate"
+              },
+              "dependentTasks": [
+                "experiment"
+              ],
+              "inputs": {
+                "artifacts": {
+                  "results": {
+                    "taskOutputArtifact": {
+                      "outputArtifactKey": "results",
+                      "producerTask": "experiment"
+                    }
+                  }
+                }
+              },
+              "taskInfo": {
+                "name": "validate"
+              }
+            }
+          }
+        },
+        "inputDefinitions": {
+          "parameters": {
+            "custom_priority_queue": {
+              "defaultValue": "",
+              "isOptional": true,
+              "parameterType": "STRING"
+            },
+            "manifest_json": {
+              "defaultValue": "{\"source_commit\": \"dbf8eab3c056cd4b9d824bb7a8bd2cdfeb25f04a\", \"model_id\": \"Qwen/Qwen2.5-1.5B-Instruct\", \"model_revision\": \"989aa7980e4cf806f80c7fef2b1adb7bc71aa306\", \"dataset_id\": \"dair-ai/emotion\", \"dataset_revision\": \"cab853a1dbdf4c42c2b3ef2173804746df8825fe\", \"files\": {\"experiment.py\": {\"bytes\": 16465, \"sha256\": \"f77835f50feeb28a8a2e1f77feda16e539c585ccadbe442fe87291f8cfffc4a8\"}, \"check.py\": {\"bytes\": 2012, \"sha256\": \"74284e6ffcf8b901a97adbb2e0cf1c167c18e512f5b34278957a6e7fc7f773eb\"}, \"requirements.txt\": {\"bytes\": 144, \"sha256\": \"f1b9605543dd1f38e618935686761fe82ba8d3b866c1a63aaa2c5a36ec5bc157\"}, \"run_aviflow.py\": {\"bytes\": 11319, \"sha256\": \"6e6460faed3c6a6ae84888bddc2f08c6b5b9205779291ec6bf8664f7ae55c208\"}}, \"torch_wheel\": {\"filename\": \"torch-2.6.0+cu124-cp311-cp311-linux_x86_64.whl\", \"sha256\": \"d4c3e9a8d31a7c0fcbb9da17c31a1917e1fac26c566a4cfbd8c9568ad7cade79\"}}",
+              "parameterType": "STRING"
+            },
+            "notifications": {
+              "defaultValue": [],
+              "isOptional": true,
+              "parameterType": "LIST"
+            },
+            "payload": {
+              "defaultValue": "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",
+              "parameterType": "STRING"
+            },
+            "run_priority": {
+              "defaultValue": "",
+              "isOptional": true,
+              "parameterType": "STRING"
+            }
+          }
+        }
+      },
+      "schemaVersion": "2.1.0",
+      "sdkVersion": "kfp-2.14.6"
+    },
+    "platform_spec": {
+      "platforms": {
+        "kubernetes": {
+          "deploymentSpec": {
+            "executors": {
+              "exec-experiment": {
+                "emptyDirMounts": [
+                  {
+                    "medium": "Memory",
+                    "mountPath": "/dev/shm",
+                    "sizeLimit": "16384M",
+                    "volumeName": "random-name-2"
+                  }
+                ],
+                "nodeSelector": {
+                  "labels": {
+                    "flavor.node.aviflow.io/type": "a100-80gb"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

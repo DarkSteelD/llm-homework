@@ -1,0 +1,200 @@
+{
+  "variant": "dropout",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "model_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "seed": 42,
+  "lora": {
+    "r": 8,
+    "lora_alpha": 16,
+    "lora_dropout": 0.1,
+    "target_modules": [
+      "q_proj",
+      "v_proj"
+    ]
+  },
+  "learning_rate": 0.0002,
+  "micro_batch": 8,
+  "accumulation": 4,
+  "max_length": 256,
+  "trainable_parameters": 1089536,
+  "total_parameters": 1544803840,
+  "parameter_dtypes": {
+    "torch.bfloat16": 338,
+    "torch.float32": 112
+  },
+  "gpu": "NVIDIA A100 80GB PCIe",
+  "versions": {
+    "torch": "2.6.0+cu124",
+    "transformers": "4.56.1",
+    "peft": "0.17.1",
+    "datasets": "3.6.0",
+    "huggingface-hub": "0.34.4",
+    "accelerate": "1.6.0"
+  },
+  "optimizer_steps": 998,
+  "epochs": 2,
+  "training_seconds": 875.0709545630962,
+  "peak_allocated_bytes": 5208589312,
+  "peak_reserved_bytes": 12484345856,
+  "final_validation_loss": 0.055953424062187805,
+  "validation": {
+    "accuracy": 0.9298245614035088,
+    "macro_f1": 0.902090103474466,
+    "per_class_f1": [
+      0.9588550983899821,
+      0.9523131672597864,
+      0.8695652173913043,
+      0.922509225092251,
+      0.8705882352941177,
+      0.8387096774193549
+    ],
+    "confusion_matrix": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        536,
+        4,
+        0,
+        5,
+        5,
+        0
+      ],
+      [
+        0,
+        8,
+        669,
+        17,
+        4,
+        3,
+        1
+      ],
+      [
+        0,
+        2,
+        23,
+        150,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        11,
+        1,
+        0,
+        250,
+        12,
+        0
+      ],
+      [
+        0,
+        10,
+        1,
+        0,
+        7,
+        185,
+        9
+      ],
+      [
+        0,
+        1,
+        5,
+        1,
+        0,
+        8,
+        65
+      ]
+    ],
+    "invalid_outputs": 0,
+    "n": 1995,
+    "evaluation_seconds": 10.513338865712285
+  },
+  "test": {
+    "accuracy": 0.914,
+    "macro_f1": 0.8621187017559139,
+    "per_class_f1": [
+      0.951240376390077,
+      0.9396735273243435,
+      0.819672131147541,
+      0.9080882352941176,
+      0.8711111111111111,
+      0.6829268292682927
+    ],
+    "confusion_matrix": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        556,
+        7,
+        1,
+        13,
+        4,
+        0
+      ],
+      [
+        0,
+        6,
+        662,
+        20,
+        2,
+        2,
+        3
+      ],
+      [
+        0,
+        2,
+        32,
+        125,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        13,
+        4,
+        0,
+        247,
+        11,
+        0
+      ],
+      [
+        0,
+        9,
+        1,
+        0,
+        6,
+        196,
+        12
+      ],
+      [
+        0,
+        2,
+        8,
+        0,
+        1,
+        13,
+        42
+      ]
+    ],
+    "invalid_outputs": 0,
+    "n": 2000,
+    "evaluation_seconds": 10.382427122443914
+  }
+}

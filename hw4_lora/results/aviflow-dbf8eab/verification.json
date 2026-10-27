@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "variants": [
+    "base",
+    "full",
+    "lora",
+    "rank",
+    "alpha",
+    "dropout",
+    "targets"
+  ],
+  "checks": [
+    "identical validation/test hashes",
+    "all 14 metric pairs recomputed",
+    "raw outputs parsed and invalid-output counts verified",
+    "998 optimizer steps per trained model",
+    "one-factor LoRA configs",
+    "memory ordering"
+  ]
+}

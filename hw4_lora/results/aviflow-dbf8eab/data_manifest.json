@@ -1,0 +1,105 @@
+{
+  "dataset": "dair-ai/emotion",
+  "revision": "cab853a1dbdf4c42c2b3ef2173804746df8825fe",
+  "config": "split",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "model_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "normalization": "lowercase and collapse whitespace",
+  "deduplication": "test unchanged; validation then train exclude previously seen texts",
+  "removed": {
+    "validation": 5,
+    "train": 47
+  },
+  "splits": {
+    "test": {
+      "original_rows": 2000,
+      "rows": 2000,
+      "unique_texts": 2000,
+      "sha256": "2f0eb2a84472cfc77512e2b1bb263c8d34508b119e9e49d41550d820455d71cf",
+      "counts": {
+        "sadness": 581,
+        "joy": 695,
+        "love": 159,
+        "anger": 275,
+        "fear": 224,
+        "surprise": 66
+      },
+      "max_tokens": 112,
+      "target_tokens": 6871
+    },
+    "validation": {
+      "original_rows": 2000,
+      "rows": 1995,
+      "unique_texts": 1995,
+      "sha256": "ae762e4e2934ecd4a7a6b240c9648692808de4daf3e4ccf16ff0368c8227871d",
+      "counts": {
+        "sadness": 550,
+        "joy": 702,
+        "love": 177,
+        "anger": 274,
+        "fear": 212,
+        "surprise": 80
+      },
+      "max_tokens": 117,
+      "target_tokens": 6827
+    },
+    "train": {
+      "original_rows": 16000,
+      "rows": 15953,
+      "unique_texts": 15953,
+      "sha256": "34286e47519a79f0f77192001f676888d643b63082ee19fa39ff663b632284eb",
+      "counts": {
+        "sadness": 4663,
+        "joy": 5345,
+        "love": 1293,
+        "anger": 2155,
+        "fear": 1930,
+        "surprise": 567
+      },
+      "max_tokens": 132,
+      "target_tokens": 55019
+    }
+  },
+  "training_examples": [
+    {
+      "id": "train_0",
+      "text": "i didnt feel humiliated",
+      "label": 0
+    },
+    {
+      "id": "train_1",
+      "text": "i can go from feeling so hopeless to so damned hopeful just from being around someone who cares and is awake",
+      "label": 0
+    },
+    {
+      "id": "train_2",
+      "text": "im grabbing a minute to post i feel greedy wrong",
+      "label": 3
+    },
+    {
+      "id": "train_3",
+      "text": "i am ever feeling nostalgic about the fireplace i will know that it is still on the property",
+      "label": 2
+    },
+    {
+      "id": "train_4",
+      "text": "i am feeling grouchy",
+      "label": 3
+    },
+    {
+      "id": "train_5",
+      "text": "ive been feeling a little burdened lately wasnt sure why that was",
+      "label": 0
+    }
+  ],
+  "manual_ids": [
+    "test_0",
+    "test_3",
+    "test_14",
+    "test_6",
+    "test_5",
+    "test_65",
+    "test_100",
+    "test_500"
+  ]
+}

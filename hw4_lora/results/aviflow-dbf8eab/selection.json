@@ -1,0 +1,31 @@
+{
+  "rule": "Maximum validation macro-F1, then fewer trainable parameters; exact ties retain CONFIGS order.",
+  "selected_variant": "targets",
+  "candidates": [
+    {
+      "variant": "lora",
+      "validation_macro_f1": 0.9036374864348473,
+      "trainable_parameters": 1089536
+    },
+    {
+      "variant": "rank",
+      "validation_macro_f1": 0.9054313987225914,
+      "trainable_parameters": 4358144
+    },
+    {
+      "variant": "alpha",
+      "validation_macro_f1": 0.9055120336528218,
+      "trainable_parameters": 1089536
+    },
+    {
+      "variant": "dropout",
+      "validation_macro_f1": 0.902090103474466,
+      "trainable_parameters": 1089536
+    },
+    {
+      "variant": "targets",
+      "validation_macro_f1": 0.9142675362659304,
+      "trainable_parameters": 9232384
+    }
+  ]
+}

@@ -1,0 +1,345 @@
+Using the latest cached version of the dataset since dair-ai/emotion couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'split' at /tmp/hw4-hf/datasets/dair-ai___emotion/split/0.0.0/cab853a1dbdf4c42c2b3ef2173804746df8825fe (last modified on Mon Oct 26 19:30:31 2026).
+DATA {"dataset": "dair-ai/emotion", "revision": "cab853a1dbdf4c42c2b3ef2173804746df8825fe", "config": "split", "model": "Qwen/Qwen2.5-1.5B-Instruct", "model_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306", "normalization": "lowercase and collapse whitespace", "deduplication": "test unchanged; validation then train exclude previously seen texts", "removed": {"validation": 5, "train": 47}, "splits": {"test": {"original_rows": 2000, "rows": 2000, "unique_texts": 2000, "sha256": "2f0eb2a84472cfc77512e2b1bb263c8d34508b119e9e49d41550d820455d71cf", "counts": {"sadness": 581, "joy": 695, "love": 159, "anger": 275, "fear": 224, "surprise": 66}, "max_tokens": 112, "target_tokens": 6871}, "validation": {"original_rows": 2000, "rows": 1995, "unique_texts": 1995, "sha256": "ae762e4e2934ecd4a7a6b240c9648692808de4daf3e4ccf16ff0368c8227871d", "counts": {"sadness": 550, "joy": 702, "love": 177, "anger": 274, "fear": 212, "surprise": 80}, "max_tokens": 117, "target_tokens": 6827}, "train": {"original_rows": 16000, "rows": 15953, "unique_texts": 15953, "sha256": "34286e47519a79f0f77192001f676888d643b63082ee19fa39ff663b632284eb", "counts": {"sadness": 4663, "joy": 5345, "love": 1293, "anger": 2155, "fear": 1930, "surprise": 567}, "max_tokens": 132, "target_tokens": 55019}}, "training_examples": [{"id": "train_0", "text": "i didnt feel humiliated", "label": 0}, {"id": "train_1", "text": "i can go from feeling so hopeless to so damned hopeful just from being around someone who cares and is awake", "label": 0}, {"id": "train_2", "text": "im grabbing a minute to post i feel greedy wrong", "label": 3}, {"id": "train_3", "text": "i am ever feeling nostalgic about the fireplace i will know that it is still on the property", "label": 2}, {"id": "train_4", "text": "i am feeling grouchy", "label": 3}, {"id": "train_5", "text": "ive been feeling a little burdened lately wasnt sure why that was", "label": 0}], "manual_ids": ["test_0", "test_3", "test_14", "test_6", "test_5", "test_65", "test_100", "test_500"]}
+`torch_dtype` is deprecated! Use `dtype` instead!
+RESULT {"variant": "base", "model": "Qwen/Qwen2.5-1.5B-Instruct", "model_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306", "seed": 42, "lora": null, "learning_rate": null, "micro_batch": 8, "accumulation": 4, "max_length": 256, "trainable_parameters": 0, "total_parameters": 1543714304, "parameter_dtypes": {"torch.bfloat16": 338}, "gpu": "NVIDIA A100 80GB PCIe", "versions": {"torch": "2.6.0+cu124", "transformers": "4.56.1", "peft": "0.17.1", "datasets": "3.6.0", "huggingface-hub": "0.34.4", "accelerate": "1.6.0"}, "optimizer_steps": 0, "epochs": 0, "training_seconds": 0, "peak_allocated_bytes": null, "peak_reserved_bytes": null, "validation": {"accuracy": 0.45864661654135336, "macro_f1": 0.39968266113040607, "per_class_f1": [0.6044568245125348, 0.43568464730290457, 0.2703862660944206, 0.4902597402597403, 0.3115942028985507, 0.2857142857142857], "confusion_matrix": [[0, 0, 0, 0, 0, 0, 0], [19, 434, 17, 21, 54, 4, 1], [49, 194, 210, 173, 64, 10, 2], [11, 69, 15, 63, 18, 1, 0], [11, 91, 4, 12, 151, 5, 0], [30, 74, 6, 12, 46, 43, 1], [14, 24, 10, 8, 9, 1, 14]], "invalid_outputs": 134, "n": 1995, "evaluation_seconds": 10.181647750549018}, "test": {"accuracy": 0.465, "macro_f1": 0.38472678124792575, "per_class_f1": [0.6130584192439863, 0.4423676012461059, 0.3277310924369748, 0.4790996784565916, 0.2642857142857143, 0.18181818181818182], "confusion_matrix": [[0, 0, 0, 0, 0, 0, 0], [21, 446, 18, 29, 61, 6, 0], [49, 179, 213, 178, 66, 7, 3], [6, 52, 12, 78, 11, 0, 0], [15, 86, 5, 15, 149, 5, 0], [25, 93, 10, 10, 48, 37, 1], [11, 18, 10, 7, 12, 1, 7]], "invalid_outputs": 127, "n": 2000, "evaluation_seconds": 9.598631204105914}}
+`torch_dtype` is deprecated! Use `dtype` instead!
+TRAIN {"step": 1, "epoch": 0.0020058923086566788, "train_loss": 1.017483595314376, "lr": 4.0000000000000003e-07}
+TRAIN {"step": 20, "epoch": 0.04011784617313358, "train_loss": 0.26287228580530697, "lr": 8.000000000000001e-06}
+TRAIN {"step": 40, "epoch": 0.08023569234626717, "train_loss": 0.1707014338536696, "lr": 1.6000000000000003e-05}
+TRAIN {"step": 60, "epoch": 0.12035353851940074, "train_loss": 0.14453975681786066, "lr": 1.978902953586498e-05}
+TRAIN {"step": 80, "epoch": 0.1604713846925343, "train_loss": 0.21831306416009152, "lr": 1.936708860759494e-05}
+TRAIN {"step": 100, "epoch": 0.20058923086566788, "train_loss": 0.09598967904729822, "lr": 1.8945147679324897e-05}
+TRAIN {"step": 120, "epoch": 0.24070707703880145, "train_loss": 0.06652097898934568, "lr": 1.8523206751054853e-05}
+TRAIN {"step": 140, "epoch": 0.28082492321193503, "train_loss": 0.13420585819429395, "lr": 1.8101265822784813e-05}
+TRAIN {"step": 160, "epoch": 0.3209427693850686, "train_loss": 0.03510213399475271, "lr": 1.767932489451477e-05}
+TRAIN {"step": 180, "epoch": 0.3610606155582022, "train_loss": 0.04866047046326716, "lr": 1.725738396624473e-05}
+TRAIN {"step": 200, "epoch": 0.4011784617313358, "train_loss": 0.02565554873430514, "lr": 1.6835443037974685e-05}
+TRAIN {"step": 220, "epoch": 0.4412963079044694, "train_loss": 0.1427991653030569, "lr": 1.641350210970464e-05}
+TRAIN {"step": 240, "epoch": 0.48141415407760296, "train_loss": 0.09572871129282497, "lr": 1.59915611814346e-05}
+TRAIN {"step": 260, "epoch": 0.5215320002507365, "train_loss": 0.05808231074587201, "lr": 1.556962025316456e-05}
+TRAIN {"step": 280, "epoch": 0.5616498464238701, "train_loss": 0.07061425696057896, "lr": 1.5147679324894515e-05}
+TRAIN {"step": 300, "epoch": 0.6017676925970037, "train_loss": 0.017246277107277132, "lr": 1.4725738396624474e-05}
+TRAIN {"step": 320, "epoch": 0.6418855387701372, "train_loss": 0.04573533344747765, "lr": 1.4303797468354432e-05}
+TRAIN {"step": 340, "epoch": 0.6820033849432708, "train_loss": 0.06309592475665453, "lr": 1.3881856540084389e-05}
+TRAIN {"step": 360, "epoch": 0.7221212311164045, "train_loss": 0.05891719816929915, "lr": 1.3459915611814346e-05}
+TRAIN {"step": 380, "epoch": 0.762239077289538, "train_loss": 0.042188156133686955, "lr": 1.3037974683544306e-05}
+TRAIN {"step": 400, "epoch": 0.8023569234626716, "train_loss": 0.023479841416701674, "lr": 1.2616033755274262e-05}
+TRAIN {"step": 420, "epoch": 0.8424747696358051, "train_loss": 0.032216156851923604, "lr": 1.219409282700422e-05}
+TRAIN {"step": 440, "epoch": 0.8825926158089388, "train_loss": 0.03628572111174596, "lr": 1.1772151898734178e-05}
+TRAIN {"step": 460, "epoch": 0.9227104619820723, "train_loss": 0.053154175102367605, "lr": 1.1350210970464134e-05}
+TRAIN {"step": 480, "epoch": 0.9628283081552059, "train_loss": 0.03694393866861172, "lr": 1.0928270042194094e-05}
+TRAIN {"step": 499, "epoch": 1, "epoch_train_loss": 0.11413510817549818, "validation_loss": 0.03995262506753612, "training_seconds": 447.6177849955857, "peak_allocated_bytes": 30965871104, "peak_reserved_bytes": 35003564032}
+TRAIN {"step": 500, "epoch": 1.0020058923086568, "train_loss": 0.02229158498250814, "lr": 1.0506329113924052e-05}
+TRAIN {"step": 520, "epoch": 1.0421237384817903, "train_loss": 0.044372127940962174, "lr": 1.0084388185654008e-05}
+TRAIN {"step": 540, "epoch": 1.082241584654924, "train_loss": 0.009893385238762636, "lr": 9.662447257383967e-06}
+TRAIN {"step": 560, "epoch": 1.1223594308280576, "train_loss": 0.04917309708266615, "lr": 9.240506329113925e-06}
+TRAIN {"step": 580, "epoch": 1.162477277001191, "train_loss": 0.036426864283425175, "lr": 8.818565400843883e-06}
+TRAIN {"step": 600, "epoch": 1.2025951231743246, "train_loss": 0.038029281918061986, "lr": 8.39662447257384e-06}
+TRAIN {"step": 620, "epoch": 1.2427129693474583, "train_loss": 0.014376762381022147, "lr": 7.974683544303799e-06}
+TRAIN {"step": 640, "epoch": 1.2828308155205919, "train_loss": 0.05070888503853764, "lr": 7.552742616033756e-06}
+TRAIN {"step": 660, "epoch": 1.3229486616937254, "train_loss": 0.049725045393884545, "lr": 7.130801687763713e-06}
+TRAIN {"step": 680, "epoch": 1.3630665078668591, "train_loss": 0.053614633283512576, "lr": 6.708860759493672e-06}
+TRAIN {"step": 700, "epoch": 1.4031843540399926, "train_loss": 0.005845950423761017, "lr": 6.286919831223629e-06}
+TRAIN {"step": 720, "epoch": 1.4433022002131262, "train_loss": 0.0288413172820583, "lr": 5.864978902953588e-06}
+TRAIN {"step": 740, "epoch": 1.4834200463862597, "train_loss": 0.03140180772007035, "lr": 5.443037974683545e-06}
+TRAIN {"step": 760, "epoch": 1.5235378925593932, "train_loss": 0.07249042176218885, "lr": 5.021097046413503e-06}
+TRAIN {"step": 780, "epoch": 1.563655738732527, "train_loss": 0.04792243186219604, "lr": 4.5991561181434605e-06}
+TRAIN {"step": 800, "epoch": 1.6037735849056605, "train_loss": 0.008338497447299892, "lr": 4.177215189873418e-06}
+TRAIN {"step": 820, "epoch": 1.643891431078794, "train_loss": 0.03857592429583517, "lr": 3.755274261603376e-06}
+TRAIN {"step": 840, "epoch": 1.6840092772519277, "train_loss": 0.019814404660118506, "lr": 3.3333333333333333e-06}
+TRAIN {"step": 860, "epoch": 1.7241271234250612, "train_loss": 0.02242316372498213, "lr": 2.9113924050632912e-06}
+TRAIN {"step": 880, "epoch": 1.7642449695981948, "train_loss": 0.0016057993806342737, "lr": 2.489451476793249e-06}
+TRAIN {"step": 900, "epoch": 1.8043628157713285, "train_loss": 0.07366907620772645, "lr": 2.067510548523207e-06}
+TRAIN {"step": 920, "epoch": 1.8444806619444618, "train_loss": 0.02968489122484346, "lr": 1.6455696202531647e-06}
+TRAIN {"step": 940, "epoch": 1.8845985081175956, "train_loss": 0.033100500831314036, "lr": 1.2236286919831226e-06}
+TRAIN {"step": 960, "epoch": 1.924716354290729, "train_loss": 0.028788846990764363, "lr": 8.016877637130803e-07}
+TRAIN {"step": 980, "epoch": 1.9648342004638626, "train_loss": 0.005677440074037263, "lr": 3.79746835443038e-07}
+TRAIN {"step": 998, "epoch": 2.0, "train_loss": 0.05340115740427791, "lr": 0.0}
+TRAIN {"step": 998, "epoch": 2, "epoch_train_loss": 0.027290193127577824, "validation_loss": 0.028865041382357008, "training_seconds": 897.1094328351319, "peak_allocated_bytes": 30969782784, "peak_reserved_bytes": 35003564032}
+RESULT {"variant": "full", "model": "Qwen/Qwen2.5-1.5B-Instruct", "model_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306", "seed": 42, "lora": null, "learning_rate": 2e-05, "micro_batch": 8, "accumulation": 4, "max_length": 256, "trainable_parameters": 1543714304, "total_parameters": 1543714304, "parameter_dtypes": {"torch.float32": 338}, "gpu": "NVIDIA A100 80GB PCIe", "versions": {"torch": "2.6.0+cu124", "transformers": "4.56.1", "peft": "0.17.1", "datasets": "3.6.0", "huggingface-hub": "0.34.4", "accelerate": "1.6.0"}, "optimizer_steps": 998, "epochs": 2, "training_seconds": 897.1094328351319, "peak_allocated_bytes": 30969782784, "peak_reserved_bytes": 35003564032, "final_validation_loss": 0.028865041382357008, "validation": {"accuracy": 0.9483709273182958, "macro_f1": 0.9228061053677147, "per_class_f1": [0.9764065335753176, 0.9664045746962115, 0.9005524861878453, 0.9473684210526315, 0.8926014319809069, 0.8535031847133758], "confusion_matrix": [[0, 0, 0, 0, 0, 0, 0], [0, 538, 0, 0, 6, 6, 0], [0, 1, 676, 22, 0, 2, 1], [0, 0, 14, 163, 0, 0, 0], [0, 7, 1, 0, 261, 5, 0], [0, 5, 1, 0, 10, 187, 9], [0, 1, 5, 0, 0, 7, 67]], "invalid_outputs": 0, "n": 1995, "evaluation_seconds": 9.030602908693254}, "test": {"accuracy": 0.9325, "macro_f1": 0.888006022605525, "per_class_f1": [0.9657534246575342, 0.9567723342939481, 0.8440366972477065, 0.9314079422382672, 0.8899082568807339, 0.7401574803149606], "confusion_matrix": [[0, 0, 0, 0, 0, 0, 0], [0, 564, 0, 0, 15, 2, 0], [0, 1, 664, 30, 0, 0, 0], [0, 0, 21, 138, 0, 0, 0], [0, 10, 2, 0, 258, 5, 0], [0, 10, 0, 0, 6, 194, 14], [0, 2, 6, 0, 0, 11, 47]], "invalid_outputs": 0, "n": 2000, "evaluation_seconds": 9.003077156841755}}
+`torch_dtype` is deprecated! Use `dtype` instead!
+TRAIN {"step": 1, "epoch": 0.0020058923086566788, "train_loss": 1.0107067429691279, "lr": 4.000000000000001e-06}
+TRAIN {"step": 20, "epoch": 0.04011784617313358, "train_loss": 0.6783665367611894, "lr": 8e-05}
+TRAIN {"step": 40, "epoch": 0.08023569234626717, "train_loss": 0.33312962488694625, "lr": 0.00016}
+TRAIN {"step": 60, "epoch": 0.12035353851940074, "train_loss": 0.2881824595702661, "lr": 0.0001978902953586498}
+TRAIN {"step": 80, "epoch": 0.1604713846925343, "train_loss": 0.309246283822826, "lr": 0.00019367088607594938}
+TRAIN {"step": 100, "epoch": 0.20058923086566788, "train_loss": 0.24580737043206938, "lr": 0.00018945147679324894}
+TRAIN {"step": 120, "epoch": 0.24070707703880145, "train_loss": 0.29955819703283765, "lr": 0.00018523206751054855}
+TRAIN {"step": 140, "epoch": 0.28082492321193503, "train_loss": 0.23309297279446525, "lr": 0.00018101265822784813}
+TRAIN {"step": 160, "epoch": 0.3209427693850686, "train_loss": 0.15752625126730313, "lr": 0.00017679324894514769}
+TRAIN {"step": 180, "epoch": 0.3610606155582022, "train_loss": 0.22789705360154494, "lr": 0.00017257383966244727}
+TRAIN {"step": 200, "epoch": 0.4011784617313358, "train_loss": 0.12251339523910403, "lr": 0.00016835443037974685}
+TRAIN {"step": 220, "epoch": 0.4412963079044694, "train_loss": 0.2092262162403627, "lr": 0.0001641350210970464}
+TRAIN {"step": 240, "epoch": 0.48141415407760296, "train_loss": 0.1117719283158129, "lr": 0.000159915611814346}
+TRAIN {"step": 260, "epoch": 0.5215320002507365, "train_loss": 0.11524283999784125, "lr": 0.0001556962025316456}
+TRAIN {"step": 280, "epoch": 0.5616498464238701, "train_loss": 0.10968270367598748, "lr": 0.00015147679324894515}
+TRAIN {"step": 300, "epoch": 0.6017676925970037, "train_loss": 0.09557829854454387, "lr": 0.00014725738396624473}
+TRAIN {"step": 320, "epoch": 0.6418855387701372, "train_loss": 0.12431646407847959, "lr": 0.00014303797468354432}
+TRAIN {"step": 340, "epoch": 0.6820033849432708, "train_loss": 0.08517170097448129, "lr": 0.00013881856540084387}
+TRAIN {"step": 360, "epoch": 0.7221212311164045, "train_loss": 0.11631980755112388, "lr": 0.00013459915611814345}
+TRAIN {"step": 380, "epoch": 0.762239077289538, "train_loss": 0.20811173218217763, "lr": 0.00013037974683544306}
+TRAIN {"step": 400, "epoch": 0.8023569234626716, "train_loss": 0.05881066108122468, "lr": 0.00012616033755274262}
+TRAIN {"step": 420, "epoch": 0.8424747696358051, "train_loss": 0.10577110201120377, "lr": 0.0001219409282700422}
+TRAIN {"step": 440, "epoch": 0.8825926158089388, "train_loss": 0.08357253721791559, "lr": 0.00011772151898734178}
+TRAIN {"step": 460, "epoch": 0.9227104619820723, "train_loss": 0.1135176039186486, "lr": 0.00011350210970464135}
+TRAIN {"step": 480, "epoch": 0.9628283081552059, "train_loss": 0.052283592421460794, "lr": 0.00010928270042194093}
+TRAIN {"step": 499, "epoch": 1, "epoch_train_loss": 0.19980474897765904, "validation_loss": 0.0829656410423869, "training_seconds": 422.27181250508875, "peak_allocated_bytes": 5204558848, "peak_reserved_bytes": 12484345856}
+TRAIN {"step": 500, "epoch": 1.0020058923086568, "train_loss": 0.09791499657327668, "lr": 0.00010506329113924052}
+TRAIN {"step": 520, "epoch": 1.0421237384817903, "train_loss": 0.09914142779401831, "lr": 0.00010084388185654009}
+TRAIN {"step": 540, "epoch": 1.082241584654924, "train_loss": 0.06314655395994044, "lr": 9.662447257383967e-05}
+TRAIN {"step": 560, "epoch": 1.1223594308280576, "train_loss": 0.02719235291408601, "lr": 9.240506329113925e-05}
+TRAIN {"step": 580, "epoch": 1.162477277001191, "train_loss": 0.03430086913296079, "lr": 8.818565400843882e-05}
+TRAIN {"step": 600, "epoch": 1.2025951231743246, "train_loss": 0.1646022901895943, "lr": 8.39662447257384e-05}
+TRAIN {"step": 620, "epoch": 1.2427129693474583, "train_loss": 0.05616158833129144, "lr": 7.974683544303798e-05}
+TRAIN {"step": 640, "epoch": 1.2828308155205919, "train_loss": 0.03595522837713361, "lr": 7.552742616033755e-05}
+TRAIN {"step": 660, "epoch": 1.3229486616937254, "train_loss": 0.15000786665266594, "lr": 7.130801687763713e-05}
+TRAIN {"step": 680, "epoch": 1.3630665078668591, "train_loss": 0.10027212996000999, "lr": 6.708860759493672e-05}
+TRAIN {"step": 700, "epoch": 1.4031843540399926, "train_loss": 0.0075020912526683374, "lr": 6.286919831223629e-05}
+TRAIN {"step": 720, "epoch": 1.4433022002131262, "train_loss": 0.04781852848827839, "lr": 5.8649789029535875e-05}
+TRAIN {"step": 740, "epoch": 1.4834200463862597, "train_loss": 0.046159547541225164, "lr": 5.4430379746835444e-05}
+TRAIN {"step": 760, "epoch": 1.5235378925593932, "train_loss": 0.11965286283065443, "lr": 5.021097046413502e-05}
+TRAIN {"step": 780, "epoch": 1.563655738732527, "train_loss": 0.08750172737425407, "lr": 4.59915611814346e-05}
+TRAIN {"step": 800, "epoch": 1.6037735849056605, "train_loss": 0.03207834653424478, "lr": 4.177215189873418e-05}
+TRAIN {"step": 820, "epoch": 1.643891431078794, "train_loss": 0.07735791351008522, "lr": 3.755274261603376e-05}
+TRAIN {"step": 840, "epoch": 1.6840092772519277, "train_loss": 0.021582061799967453, "lr": 3.3333333333333335e-05}
+TRAIN {"step": 860, "epoch": 1.7241271234250612, "train_loss": 0.12741874224905456, "lr": 2.9113924050632914e-05}
+TRAIN {"step": 880, "epoch": 1.7642449695981948, "train_loss": 0.009775613585638034, "lr": 2.4894514767932493e-05}
+TRAIN {"step": 900, "epoch": 1.8043628157713285, "train_loss": 0.07647503764096615, "lr": 2.067510548523207e-05}
+TRAIN {"step": 920, "epoch": 1.8444806619444618, "train_loss": 0.04923604664344446, "lr": 1.6455696202531644e-05}
+TRAIN {"step": 940, "epoch": 1.8845985081175956, "train_loss": 0.0429347311517438, "lr": 1.2236286919831224e-05}
+TRAIN {"step": 960, "epoch": 1.924716354290729, "train_loss": 0.06268070674102222, "lr": 8.016877637130803e-06}
+TRAIN {"step": 980, "epoch": 1.9648342004638626, "train_loss": 0.11759972037025937, "lr": 3.7974683544303802e-06}
+TRAIN {"step": 998, "epoch": 2.0, "train_loss": 0.05185782785993069, "lr": 0.0}
+TRAIN {"step": 998, "epoch": 2, "epoch_train_loss": 0.05714157341360214, "validation_loss": 0.05473393071342916, "training_seconds": 854.1378191364929, "peak_allocated_bytes": 5208589312, "peak_reserved_bytes": 12484345856}
+/tmp/hw4-experiment-0dtioht0/venv/lib/python3.11/site-packages/peft/utils/save_and_load.py:286: UserWarning: Could not find a config file in Qwen/Qwen2.5-1.5B-Instruct - will assume that the vocabulary was not modified.
+  warnings.warn(
+RESULT {"variant": "lora", "model": "Qwen/Qwen2.5-1.5B-Instruct", "model_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306", "seed": 42, "lora": {"r": 8, "lora_alpha": 16, "lora_dropout": 0.05, "target_modules": ["q_proj", "v_proj"]}, "learning_rate": 0.0002, "micro_batch": 8, "accumulation": 4, "max_length": 256, "trainable_parameters": 1089536, "total_parameters": 1544803840, "parameter_dtypes": {"torch.bfloat16": 338, "torch.float32": 112}, "gpu": "NVIDIA A100 80GB PCIe", "versions": {"torch": "2.6.0+cu124", "transformers": "4.56.1", "peft": "0.17.1", "datasets": "3.6.0", "huggingface-hub": "0.34.4", "accelerate": "1.6.0"}, "optimizer_steps": 998, "epochs": 2, "training_seconds": 854.1378191364929, "peak_allocated_bytes": 5208589312, "peak_reserved_bytes": 12484345856, "final_validation_loss": 0.05473393071342916, "validation": {"accuracy": 0.9318295739348371, "macro_f1": 0.9036374864348473, "per_class_f1": [0.9623655913978495, 0.9544159544159544, 0.8735632183908046, 0.9227941176470589, 0.8699763593380615, 0.8387096774193549], "confusion_matrix": [[0, 0, 0, 0, 0, 0, 0], [0, 537, 4, 0, 4, 5, 0], [0, 6, 670, 17, 4, 4, 1], [0, 2, 21, 152, 2, 0, 0], [0, 11, 1, 1, 251, 10, 0], [0, 9, 1, 0, 9, 184, 9], [0, 1, 5, 1, 0, 8, 65]], "invalid_outputs": 0, "n": 1995, "evaluation_seconds": 10.521353147923946}, "test": {"accuracy": 0.9195, "macro_f1": 0.8669157377743897, "per_class_f1": [0.9565217391304348, 0.9447592067988668, 0.8344370860927153, 0.9128014842300557, 0.8755555555555555, 0.6774193548387096], "confusion_matrix": [[0, 0, 0, 0, 0, 0, 0], [0, 561, 6, 1, 9, 4, 0], [0, 4, 667, 16, 3, 2, 3], [0, 2, 31, 126, 0, 0, 0], [0, 14, 4, 0, 246, 11, 0], [0, 8, 1, 0, 5, 197, 13], [0, 3, 8, 0, 1, 12, 42]], "invalid_outputs": 0, "n": 2000, "evaluation_seconds": 10.43965023662895}}
+`torch_dtype` is deprecated! Use `dtype` instead!
+TRAIN {"step": 1, "epoch": 0.0020058923086566788, "train_loss": 1.0107067429691279, "lr": 4.000000000000001e-06}
+TRAIN {"step": 20, "epoch": 0.04011784617313358, "train_loss": 0.691526703066654, "lr": 8e-05}
+TRAIN {"step": 40, "epoch": 0.08023569234626717, "train_loss": 0.3188131295821883, "lr": 0.00016}
+TRAIN {"step": 60, "epoch": 0.12035353851940074, "train_loss": 0.3122536103736173, "lr": 0.0001978902953586498}
+TRAIN {"step": 80, "epoch": 0.1604713846925343, "train_loss": 0.31260107098413364, "lr": 0.00019367088607594938}
+TRAIN {"step": 100, "epoch": 0.20058923086566788, "train_loss": 0.2380251254990836, "lr": 0.00018945147679324894}
+TRAIN {"step": 120, "epoch": 0.24070707703880145, "train_loss": 0.29109840109234764, "lr": 0.00018523206751054855}
+TRAIN {"step": 140, "epoch": 0.28082492321193503, "train_loss": 0.2538657264899364, "lr": 0.00018101265822784813}
+TRAIN {"step": 160, "epoch": 0.3209427693850686, "train_loss": 0.16233480816537685, "lr": 0.00017679324894514769}
+TRAIN {"step": 180, "epoch": 0.3610606155582022, "train_loss": 0.22353145288764883, "lr": 0.00017257383966244727}
+TRAIN {"step": 200, "epoch": 0.4011784617313358, "train_loss": 0.14199360574150946, "lr": 0.00016835443037974685}
+TRAIN {"step": 220, "epoch": 0.4412963079044694, "train_loss": 0.20644363313913344, "lr": 0.0001641350210970464}
+TRAIN {"step": 240, "epoch": 0.48141415407760296, "train_loss": 0.1132465825331482, "lr": 0.000159915611814346}
+TRAIN {"step": 260, "epoch": 0.5215320002507365, "train_loss": 0.12646976668663598, "lr": 0.0001556962025316456}
+TRAIN {"step": 280, "epoch": 0.5616498464238701, "train_loss": 0.11862588183836895, "lr": 0.00015147679324894515}
+TRAIN {"step": 300, "epoch": 0.6017676925970037, "train_loss": 0.1181338619636862, "lr": 0.00014725738396624473}
+TRAIN {"step": 320, "epoch": 0.6418855387701372, "train_loss": 0.14103143502558982, "lr": 0.00014303797468354432}
+TRAIN {"step": 340, "epoch": 0.6820033849432708, "train_loss": 0.09426324221148955, "lr": 0.00013881856540084387}
+TRAIN {"step": 360, "epoch": 0.7221212311164045, "train_loss": 0.11644123928113417, "lr": 0.00013459915611814345}
+TRAIN {"step": 380, "epoch": 0.762239077289538, "train_loss": 0.20795104720375754, "lr": 0.00013037974683544306}
+TRAIN {"step": 400, "epoch": 0.8023569234626716, "train_loss": 0.07146703358739614, "lr": 0.00012616033755274262}
+TRAIN {"step": 420, "epoch": 0.8424747696358051, "train_loss": 0.13622506301511417, "lr": 0.0001219409282700422}
+TRAIN {"step": 440, "epoch": 0.8825926158089388, "train_loss": 0.09522226722334075, "lr": 0.00011772151898734178}
+TRAIN {"step": 460, "epoch": 0.9227104619820723, "train_loss": 0.1373054198267167, "lr": 0.00011350210970464135}
+TRAIN {"step": 480, "epoch": 0.9628283081552059, "train_loss": 0.07497266435005644, "lr": 0.00010928270042194093}
+TRAIN {"step": 499, "epoch": 1, "epoch_train_loss": 0.20825848954201104, "validation_loss": 0.08655197213102261, "training_seconds": 445.18975016847253, "peak_allocated_bytes": 5243782144, "peak_reserved_bytes": 12549357568}
+TRAIN {"step": 500, "epoch": 1.0020058923086568, "train_loss": 0.10140322168406687, "lr": 0.00010506329113924052}
+TRAIN {"step": 520, "epoch": 1.0421237384817903, "train_loss": 0.11372226288726738, "lr": 0.00010084388185654009}
+TRAIN {"step": 540, "epoch": 1.082241584654924, "train_loss": 0.03988544536430551, "lr": 9.662447257383967e-05}
+TRAIN {"step": 560, "epoch": 1.1223594308280576, "train_loss": 0.03267277751083129, "lr": 9.240506329113925e-05}
+TRAIN {"step": 580, "epoch": 1.162477277001191, "train_loss": 0.07749975792470232, "lr": 8.818565400843882e-05}
+TRAIN {"step": 600, "epoch": 1.2025951231743246, "train_loss": 0.12426822984574037, "lr": 8.39662447257384e-05}
+TRAIN {"step": 620, "epoch": 1.2427129693474583, "train_loss": 0.06203760459608988, "lr": 7.974683544303798e-05}
+TRAIN {"step": 640, "epoch": 1.2828308155205919, "train_loss": 0.0417684950599713, "lr": 7.552742616033755e-05}
+TRAIN {"step": 660, "epoch": 1.3229486616937254, "train_loss": 0.1620792639730251, "lr": 7.130801687763713e-05}
+TRAIN {"step": 680, "epoch": 1.3630665078668591, "train_loss": 0.11950756585068792, "lr": 6.708860759493672e-05}
+TRAIN {"step": 700, "epoch": 1.4031843540399926, "train_loss": 0.015739150929518723, "lr": 6.286919831223629e-05}
+TRAIN {"step": 720, "epoch": 1.4433022002131262, "train_loss": 0.048333845334127545, "lr": 5.8649789029535875e-05}
+TRAIN {"step": 740, "epoch": 1.4834200463862597, "train_loss": 0.0655781234892314, "lr": 5.4430379746835444e-05}
+TRAIN {"step": 760, "epoch": 1.5235378925593932, "train_loss": 0.11681198546986865, "lr": 5.021097046413502e-05}
+TRAIN {"step": 780, "epoch": 1.563655738732527, "train_loss": 0.10273615079643451, "lr": 4.59915611814346e-05}
+TRAIN {"step": 800, "epoch": 1.6037735849056605, "train_loss": 0.03912769486732055, "lr": 4.177215189873418e-05}
+TRAIN {"step": 820, "epoch": 1.643891431078794, "train_loss": 0.08535030224939456, "lr": 3.755274261603376e-05}
+TRAIN {"step": 840, "epoch": 1.6840092772519277, "train_loss": 0.02139344828039477, "lr": 3.3333333333333335e-05}
+TRAIN {"step": 860, "epoch": 1.7241271234250612, "train_loss": 0.12416222239179271, "lr": 2.9113924050632914e-05}
+TRAIN {"step": 880, "epoch": 1.7642449695981948, "train_loss": 0.016133352040170548, "lr": 2.4894514767932493e-05}
+TRAIN {"step": 900, "epoch": 1.8043628157713285, "train_loss": 0.08124944966583125, "lr": 2.067510548523207e-05}
+TRAIN {"step": 920, "epoch": 1.8444806619444618, "train_loss": 0.034323470637351625, "lr": 1.6455696202531644e-05}
+TRAIN {"step": 940, "epoch": 1.8845985081175956, "train_loss": 0.04990027088309284, "lr": 1.2236286919831224e-05}
+TRAIN {"step": 960, "epoch": 1.924716354290729, "train_loss": 0.06421852798555933, "lr": 8.016877637130803e-06}
+TRAIN {"step": 980, "epoch": 1.9648342004638626, "train_loss": 0.1016490867210401, "lr": 3.7974683544303802e-06}
+TRAIN {"step": 998, "epoch": 2.0, "train_loss": 0.04662113839294761, "lr": 0.0}
+TRAIN {"step": 998, "epoch": 2, "epoch_train_loss": 0.06103330542935003, "validation_loss": 0.05362958137520076, "training_seconds": 891.6450349176303, "peak_allocated_bytes": 5260887040, "peak_reserved_bytes": 12549357568}
+/tmp/hw4-experiment-0dtioht0/venv/lib/python3.11/site-packages/peft/utils/save_and_load.py:286: UserWarning: Could not find a config file in Qwen/Qwen2.5-1.5B-Instruct - will assume that the vocabulary was not modified.
+  warnings.warn(
+RESULT {"variant": "rank", "model": "Qwen/Qwen2.5-1.5B-Instruct", "model_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306", "seed": 42, "lora": {"r": 32, "lora_alpha": 16, "lora_dropout": 0.05, "target_modules": ["q_proj", "v_proj"]}, "learning_rate": 0.0002, "micro_batch": 8, "accumulation": 4, "max_length": 256, "trainable_parameters": 4358144, "total_parameters": 1548072448, "parameter_dtypes": {"torch.bfloat16": 338, "torch.float32": 112}, "gpu": "NVIDIA A100 80GB PCIe", "versions": {"torch": "2.6.0+cu124", "transformers": "4.56.1", "peft": "0.17.1", "datasets": "3.6.0", "huggingface-hub": "0.34.4", "accelerate": "1.6.0"}, "optimizer_steps": 998, "epochs": 2, "training_seconds": 891.6450349176303, "peak_allocated_bytes": 5260887040, "peak_reserved_bytes": 12549357568, "final_validation_loss": 0.05362958137520076, "validation": {"accuracy": 0.9308270676691729, "macro_f1": 0.9054313987225914, "per_class_f1": [0.9587813620071685, 0.9543509272467903, 0.8793103448275862, 0.9154411764705882, 0.8693586698337292, 0.8553459119496856], "confusion_matrix": [[0, 0, 0, 0, 0, 0, 0], [0, 535, 4, 0, 6, 5, 0], [0, 6, 669, 17, 4, 3, 3], [0, 2, 21, 153, 1, 0, 0], [0, 12, 2, 0, 249, 11, 0], [0, 10, 1, 0, 10, 183, 8], [0, 1, 3, 1, 0, 7, 68]], "invalid_outputs": 0, "n": 1995, "evaluation_seconds": 10.521581627428532}, "test": {"accuracy": 0.918, "macro_f1": 0.8713552942192124, "per_class_f1": [0.9556313993174061, 0.945273631840796, 0.8262295081967214, 0.9020332717190388, 0.8672566371681416, 0.7317073170731707], "confusion_matrix": [[0, 0, 0, 0, 0, 0, 0], [0, 560, 6, 1, 10, 4, 0], [0, 3, 665, 19, 3, 2, 3], [0, 3, 30, 126, 0, 0, 0], [0, 13, 4, 0, 244, 14, 0], [0, 10, 2, 0, 7, 196, 9], [0, 2, 5, 0, 2, 12, 45]], "invalid_outputs": 0, "n": 2000, "evaluation_seconds": 10.402303947135806}}
+`torch_dtype` is deprecated! Use `dtype` instead!
+TRAIN {"step": 1, "epoch": 0.0020058923086566788, "train_loss": 1.0107067429691279, "lr": 4.000000000000001e-06}
+TRAIN {"step": 20, "epoch": 0.04011784617313358, "train_loss": 0.465821904843455, "lr": 8e-05}
+TRAIN {"step": 40, "epoch": 0.08023569234626717, "train_loss": 0.30436889204111967, "lr": 0.00016}
+TRAIN {"step": 60, "epoch": 0.12035353851940074, "train_loss": 0.2658869454989562, "lr": 0.0001978902953586498}
+TRAIN {"step": 80, "epoch": 0.1604713846925343, "train_loss": 0.2845171358702438, "lr": 0.00019367088607594938}
+TRAIN {"step": 100, "epoch": 0.20058923086566788, "train_loss": 0.19593720667273085, "lr": 0.00018945147679324894}
+TRAIN {"step": 120, "epoch": 0.24070707703880145, "train_loss": 0.2703335429940905, "lr": 0.00018523206751054855}
+TRAIN {"step": 140, "epoch": 0.28082492321193503, "train_loss": 0.20829811679050986, "lr": 0.00018101265822784813}
+TRAIN {"step": 160, "epoch": 0.3209427693850686, "train_loss": 0.1209965544668111, "lr": 0.00017679324894514769}
+TRAIN {"step": 180, "epoch": 0.3610606155582022, "train_loss": 0.1946733480473177, "lr": 0.00017257383966244727}
+TRAIN {"step": 200, "epoch": 0.4011784617313358, "train_loss": 0.09153613025272214, "lr": 0.00016835443037974685}
+TRAIN {"step": 220, "epoch": 0.4412963079044694, "train_loss": 0.19623034190047872, "lr": 0.0001641350210970464}
+TRAIN {"step": 240, "epoch": 0.48141415407760296, "train_loss": 0.0911022629165514, "lr": 0.000159915611814346}
+TRAIN {"step": 260, "epoch": 0.5215320002507365, "train_loss": 0.13757259404519573, "lr": 0.0001556962025316456}
+TRAIN {"step": 280, "epoch": 0.5616498464238701, "train_loss": 0.09610436547983874, "lr": 0.00015147679324894515}
+TRAIN {"step": 300, "epoch": 0.6017676925970037, "train_loss": 0.07088214297893278, "lr": 0.00014725738396624473}
+TRAIN {"step": 320, "epoch": 0.6418855387701372, "train_loss": 0.09629865107126534, "lr": 0.00014303797468354432}
+TRAIN {"step": 340, "epoch": 0.6820033849432708, "train_loss": 0.07789959049725954, "lr": 0.00013881856540084387}
+TRAIN {"step": 360, "epoch": 0.7221212311164045, "train_loss": 0.08326899013058706, "lr": 0.00013459915611814345}
+TRAIN {"step": 380, "epoch": 0.762239077289538, "train_loss": 0.10890837250785394, "lr": 0.00013037974683544306}
+TRAIN {"step": 400, "epoch": 0.8023569234626716, "train_loss": 0.03489282727241516, "lr": 0.00012616033755274262}
+TRAIN {"step": 420, "epoch": 0.8424747696358051, "train_loss": 0.0817916573617946, "lr": 0.0001219409282700422}
+TRAIN {"step": 440, "epoch": 0.8825926158089388, "train_loss": 0.05298548666513072, "lr": 0.00011772151898734178}
+TRAIN {"step": 460, "epoch": 0.9227104619820723, "train_loss": 0.10319769207649586, "lr": 0.00011350210970464135}
+TRAIN {"step": 480, "epoch": 0.9628283081552059, "train_loss": 0.046038298047491696, "lr": 0.00010928270042194093}
+TRAIN {"step": 499, "epoch": 1, "epoch_train_loss": 0.170308552911764, "validation_loss": 0.0677447061864166, "training_seconds": 442.7394200200215, "peak_allocated_bytes": 5204558848, "peak_reserved_bytes": 12484345856}
+TRAIN {"step": 500, "epoch": 1.0020058923086568, "train_loss": 0.06922343819353141, "lr": 0.00010506329113924052}
+TRAIN {"step": 520, "epoch": 1.0421237384817903, "train_loss": 0.05576880600068483, "lr": 0.00010084388185654009}
+TRAIN {"step": 540, "epoch": 1.082241584654924, "train_loss": 0.0312212370017179, "lr": 9.662447257383967e-05}
+TRAIN {"step": 560, "epoch": 1.1223594308280576, "train_loss": 0.029623541580600158, "lr": 9.240506329113925e-05}
+TRAIN {"step": 580, "epoch": 1.162477277001191, "train_loss": 0.02896539389312399, "lr": 8.818565400843882e-05}
+TRAIN {"step": 600, "epoch": 1.2025951231743246, "train_loss": 0.08891103483326392, "lr": 8.39662447257384e-05}
+TRAIN {"step": 620, "epoch": 1.2427129693474583, "train_loss": 0.04252807143221208, "lr": 7.974683544303798e-05}
+TRAIN {"step": 640, "epoch": 1.2828308155205919, "train_loss": 0.03751577550013151, "lr": 7.552742616033755e-05}
+TRAIN {"step": 660, "epoch": 1.3229486616937254, "train_loss": 0.10671708581194414, "lr": 7.130801687763713e-05}
+TRAIN {"step": 680, "epoch": 1.3630665078668591, "train_loss": 0.06671475216955225, "lr": 6.708860759493672e-05}
+TRAIN {"step": 700, "epoch": 1.4031843540399926, "train_loss": 0.020545920505273072, "lr": 6.286919831223629e-05}
+TRAIN {"step": 720, "epoch": 1.4433022002131262, "train_loss": 0.03814201086061075, "lr": 5.8649789029535875e-05}
+TRAIN {"step": 740, "epoch": 1.4834200463862597, "train_loss": 0.0410711245627649, "lr": 5.4430379746835444e-05}
+TRAIN {"step": 760, "epoch": 1.5235378925593932, "train_loss": 0.12059077327342137, "lr": 5.021097046413502e-05}
+TRAIN {"step": 780, "epoch": 1.563655738732527, "train_loss": 0.07838518073601006, "lr": 4.59915611814346e-05}
+TRAIN {"step": 800, "epoch": 1.6037735849056605, "train_loss": 0.01862614052741071, "lr": 4.177215189873418e-05}
+TRAIN {"step": 820, "epoch": 1.643891431078794, "train_loss": 0.05167864048685711, "lr": 3.755274261603376e-05}
+TRAIN {"step": 840, "epoch": 1.6840092772519277, "train_loss": 0.030074689854195133, "lr": 3.3333333333333335e-05}
+TRAIN {"step": 860, "epoch": 1.7241271234250612, "train_loss": 0.09396013950130769, "lr": 2.9113924050632914e-05}
+TRAIN {"step": 880, "epoch": 1.7642449695981948, "train_loss": 0.007250033245581362, "lr": 2.4894514767932493e-05}
+TRAIN {"step": 900, "epoch": 1.8043628157713285, "train_loss": 0.08021782831478436, "lr": 2.067510548523207e-05}
+TRAIN {"step": 920, "epoch": 1.8444806619444618, "train_loss": 0.04654502744878695, "lr": 1.6455696202531644e-05}
+TRAIN {"step": 940, "epoch": 1.8845985081175956, "train_loss": 0.0414193187082038, "lr": 1.2236286919831224e-05}
+TRAIN {"step": 960, "epoch": 1.924716354290729, "train_loss": 0.03694197637516828, "lr": 8.016877637130803e-06}
+TRAIN {"step": 980, "epoch": 1.9648342004638626, "train_loss": 0.13313178258301975, "lr": 3.7974683544303802e-06}
+TRAIN {"step": 998, "epoch": 2.0, "train_loss": 0.036875383846927436, "lr": 0.0}
+TRAIN {"step": 998, "epoch": 2, "epoch_train_loss": 0.0451087350002735, "validation_loss": 0.04709733472353302, "training_seconds": 889.5005268314853, "peak_allocated_bytes": 5208589312, "peak_reserved_bytes": 12484345856}
+/tmp/hw4-experiment-0dtioht0/venv/lib/python3.11/site-packages/peft/utils/save_and_load.py:286: UserWarning: Could not find a config file in Qwen/Qwen2.5-1.5B-Instruct - will assume that the vocabulary was not modified.
+  warnings.warn(
+RESULT {"variant": "alpha", "model": "Qwen/Qwen2.5-1.5B-Instruct", "model_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306", "seed": 42, "lora": {"r": 8, "lora_alpha": 32, "lora_dropout": 0.05, "target_modules": ["q_proj", "v_proj"]}, "learning_rate": 0.0002, "micro_batch": 8, "accumulation": 4, "max_length": 256, "trainable_parameters": 1089536, "total_parameters": 1544803840, "parameter_dtypes": {"torch.bfloat16": 338, "torch.float32": 112}, "gpu": "NVIDIA A100 80GB PCIe", "versions": {"torch": "2.6.0+cu124", "transformers": "4.56.1", "peft": "0.17.1", "datasets": "3.6.0", "huggingface-hub": "0.34.4", "accelerate": "1.6.0"}, "optimizer_steps": 998, "epochs": 2, "training_seconds": 889.5005268314853, "peak_allocated_bytes": 5208589312, "peak_reserved_bytes": 12484345856, "final_validation_loss": 0.04709733472353302, "validation": {"accuracy": 0.9338345864661655, "macro_f1": 0.9055120336528218, "per_class_f1": [0.9585585585585585, 0.9608540925266904, 0.8914285714285715, 0.9289617486338798, 0.8557692307692307, 0.8375], "confusion_matrix": [[0, 0, 0, 0, 0, 0, 0], [0, 532, 3, 1, 7, 6, 1], [0, 7, 675, 14, 1, 3, 2], [0, 0, 20, 156, 1, 0, 0], [0, 8, 1, 1, 255, 9, 0], [0, 12, 1, 0, 11, 178, 10], [0, 1, 3, 1, 0, 8, 67]], "invalid_outputs": 0, "n": 1995, "evaluation_seconds": 10.464311080984771}, "test": {"accuracy": 0.9245, "macro_f1": 0.8728694038462126, "per_class_f1": [0.9606164383561644, 0.9466950959488273, 0.8355263157894737, 0.927007299270073, 0.8844444444444445, 0.6829268292682927], "confusion_matrix": [[0, 0, 0, 0, 0, 0, 0], [0, 561, 6, 0, 10, 4, 0], [0, 5, 666, 18, 1, 2, 3], [0, 1, 30, 127, 1, 0, 0], [0, 11, 3, 0, 254, 7, 0], [0, 6, 0, 0, 7, 199, 12], [0, 3, 7, 0, 0, 14, 42]], "invalid_outputs": 0, "n": 2000, "evaluation_seconds": 10.352599592879415}}
+`torch_dtype` is deprecated! Use `dtype` instead!
+TRAIN {"step": 1, "epoch": 0.0020058923086566788, "train_loss": 1.0107067429691279, "lr": 4.000000000000001e-06}
+TRAIN {"step": 20, "epoch": 0.04011784617313358, "train_loss": 0.6810985520347819, "lr": 8e-05}
+TRAIN {"step": 40, "epoch": 0.08023569234626717, "train_loss": 0.3243367574431679, "lr": 0.00016}
+TRAIN {"step": 60, "epoch": 0.12035353851940074, "train_loss": 0.29136928097084835, "lr": 0.0001978902953586498}
+TRAIN {"step": 80, "epoch": 0.1604713846925343, "train_loss": 0.30617871029036386, "lr": 0.00019367088607594938}
+TRAIN {"step": 100, "epoch": 0.20058923086566788, "train_loss": 0.23541307630382965, "lr": 0.00018945147679324894}
+TRAIN {"step": 120, "epoch": 0.24070707703880145, "train_loss": 0.3006129903452737, "lr": 0.00018523206751054855}
+TRAIN {"step": 140, "epoch": 0.28082492321193503, "train_loss": 0.2473472377895254, "lr": 0.00018101265822784813}
+TRAIN {"step": 160, "epoch": 0.3209427693850686, "train_loss": 0.1554446590217677, "lr": 0.00017679324894514769}
+TRAIN {"step": 180, "epoch": 0.3610606155582022, "train_loss": 0.22229760857897068, "lr": 0.00017257383966244727}
+TRAIN {"step": 200, "epoch": 0.4011784617313358, "train_loss": 0.12223738995758263, "lr": 0.00016835443037974685}
+TRAIN {"step": 220, "epoch": 0.4412963079044694, "train_loss": 0.21011289033022792, "lr": 0.0001641350210970464}
+TRAIN {"step": 240, "epoch": 0.48141415407760296, "train_loss": 0.11300010706552051, "lr": 0.000159915611814346}
+TRAIN {"step": 260, "epoch": 0.5215320002507365, "train_loss": 0.1140167223531063, "lr": 0.0001556962025316456}
+TRAIN {"step": 280, "epoch": 0.5616498464238701, "train_loss": 0.10896025457092233, "lr": 0.00015147679324894515}
+TRAIN {"step": 300, "epoch": 0.6017676925970037, "train_loss": 0.09536411858310825, "lr": 0.00014725738396624473}
+TRAIN {"step": 320, "epoch": 0.6418855387701372, "train_loss": 0.12466222613251635, "lr": 0.00014303797468354432}
+TRAIN {"step": 340, "epoch": 0.6820033849432708, "train_loss": 0.07824470369821102, "lr": 0.00013881856540084387}
+TRAIN {"step": 360, "epoch": 0.7221212311164045, "train_loss": 0.10574905096807263, "lr": 0.00013459915611814345}
+TRAIN {"step": 380, "epoch": 0.762239077289538, "train_loss": 0.20804019252007658, "lr": 0.00013037974683544306}
+TRAIN {"step": 400, "epoch": 0.8023569234626716, "train_loss": 0.0601047296077013, "lr": 0.00012616033755274262}
+TRAIN {"step": 420, "epoch": 0.8424747696358051, "train_loss": 0.10999483452601866, "lr": 0.0001219409282700422}
+TRAIN {"step": 440, "epoch": 0.8825926158089388, "train_loss": 0.08826662965151852, "lr": 0.00011772151898734178}
+TRAIN {"step": 460, "epoch": 0.9227104619820723, "train_loss": 0.10933346716327626, "lr": 0.00011350210970464135}
+TRAIN {"step": 480, "epoch": 0.9628283081552059, "train_loss": 0.045867324236209865, "lr": 0.00010928270042194093}
+TRAIN {"step": 499, "epoch": 1, "epoch_train_loss": 0.1998949652819306, "validation_loss": 0.08279477945416107, "training_seconds": 444.24113661330193, "peak_allocated_bytes": 5204558848, "peak_reserved_bytes": 12484345856}
+TRAIN {"step": 500, "epoch": 1.0020058923086568, "train_loss": 0.09462848639017657, "lr": 0.00010506329113924052}
+TRAIN {"step": 520, "epoch": 1.0421237384817903, "train_loss": 0.0957676432691179, "lr": 0.00010084388185654009}
+TRAIN {"step": 540, "epoch": 1.082241584654924, "train_loss": 0.057216778881442935, "lr": 9.662447257383967e-05}
+TRAIN {"step": 560, "epoch": 1.1223594308280576, "train_loss": 0.029867730164360777, "lr": 9.240506329113925e-05}
+TRAIN {"step": 580, "epoch": 1.162477277001191, "train_loss": 0.032177900705915106, "lr": 8.818565400843882e-05}
+TRAIN {"step": 600, "epoch": 1.2025951231743246, "train_loss": 0.1512940862310042, "lr": 8.39662447257384e-05}
+TRAIN {"step": 620, "epoch": 1.2427129693474583, "train_loss": 0.05272107829399612, "lr": 7.974683544303798e-05}
+TRAIN {"step": 640, "epoch": 1.2828308155205919, "train_loss": 0.03700959366480155, "lr": 7.552742616033755e-05}
+TRAIN {"step": 660, "epoch": 1.3229486616937254, "train_loss": 0.14652926745140446, "lr": 7.130801687763713e-05}
+TRAIN {"step": 680, "epoch": 1.3630665078668591, "train_loss": 0.10979435215138386, "lr": 6.708860759493672e-05}
+TRAIN {"step": 700, "epoch": 1.4031843540399926, "train_loss": 0.007987616736103188, "lr": 6.286919831223629e-05}
+TRAIN {"step": 720, "epoch": 1.4433022002131262, "train_loss": 0.04602032876573503, "lr": 5.8649789029535875e-05}
+TRAIN {"step": 740, "epoch": 1.4834200463862597, "train_loss": 0.05108398525861271, "lr": 5.4430379746835444e-05}
+TRAIN {"step": 760, "epoch": 1.5235378925593932, "train_loss": 0.11452491726402356, "lr": 5.021097046413502e-05}
+TRAIN {"step": 780, "epoch": 1.563655738732527, "train_loss": 0.0892232276037731, "lr": 4.59915611814346e-05}
+TRAIN {"step": 800, "epoch": 1.6037735849056605, "train_loss": 0.032463472826917354, "lr": 4.177215189873418e-05}
+TRAIN {"step": 820, "epoch": 1.643891431078794, "train_loss": 0.07506824890571134, "lr": 3.755274261603376e-05}
+TRAIN {"step": 840, "epoch": 1.6840092772519277, "train_loss": 0.020737418525472836, "lr": 3.3333333333333335e-05}
+TRAIN {"step": 860, "epoch": 1.7241271234250612, "train_loss": 0.1235965175021972, "lr": 2.9113924050632914e-05}
+TRAIN {"step": 880, "epoch": 1.7642449695981948, "train_loss": 0.009886575178956395, "lr": 2.4894514767932493e-05}
+TRAIN {"step": 900, "epoch": 1.8043628157713285, "train_loss": 0.07371571569382089, "lr": 2.067510548523207e-05}
+TRAIN {"step": 920, "epoch": 1.8444806619444618, "train_loss": 0.04432850432547055, "lr": 1.6455696202531644e-05}
+TRAIN {"step": 940, "epoch": 1.8845985081175956, "train_loss": 0.04508916289026363, "lr": 1.2236286919831224e-05}
+TRAIN {"step": 960, "epoch": 1.924716354290729, "train_loss": 0.05779121694864617, "lr": 8.016877637130803e-06}
+TRAIN {"step": 980, "epoch": 1.9648342004638626, "train_loss": 0.11292770628288791, "lr": 3.7974683544303802e-06}
+TRAIN {"step": 998, "epoch": 2.0, "train_loss": 0.04961915536550805, "lr": 0.0}
+TRAIN {"step": 998, "epoch": 2, "epoch_train_loss": 0.057231596853991804, "validation_loss": 0.055953424062187805, "training_seconds": 875.0709545630962, "peak_allocated_bytes": 5208589312, "peak_reserved_bytes": 12484345856}
+/tmp/hw4-experiment-0dtioht0/venv/lib/python3.11/site-packages/peft/utils/save_and_load.py:286: UserWarning: Could not find a config file in Qwen/Qwen2.5-1.5B-Instruct - will assume that the vocabulary was not modified.
+  warnings.warn(
+RESULT {"variant": "dropout", "model": "Qwen/Qwen2.5-1.5B-Instruct", "model_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306", "seed": 42, "lora": {"r": 8, "lora_alpha": 16, "lora_dropout": 0.1, "target_modules": ["q_proj", "v_proj"]}, "learning_rate": 0.0002, "micro_batch": 8, "accumulation": 4, "max_length": 256, "trainable_parameters": 1089536, "total_parameters": 1544803840, "parameter_dtypes": {"torch.bfloat16": 338, "torch.float32": 112}, "gpu": "NVIDIA A100 80GB PCIe", "versions": {"torch": "2.6.0+cu124", "transformers": "4.56.1", "peft": "0.17.1", "datasets": "3.6.0", "huggingface-hub": "0.34.4", "accelerate": "1.6.0"}, "optimizer_steps": 998, "epochs": 2, "training_seconds": 875.0709545630962, "peak_allocated_bytes": 5208589312, "peak_reserved_bytes": 12484345856, "final_validation_loss": 0.055953424062187805, "validation": {"accuracy": 0.9298245614035088, "macro_f1": 0.902090103474466, "per_class_f1": [0.9588550983899821, 0.9523131672597864, 0.8695652173913043, 0.922509225092251, 0.8705882352941177, 0.8387096774193549], "confusion_matrix": [[0, 0, 0, 0, 0, 0, 0], [0, 536, 4, 0, 5, 5, 0], [0, 8, 669, 17, 4, 3, 1], [0, 2, 23, 150, 2, 0, 0], [0, 11, 1, 0, 250, 12, 0], [0, 10, 1, 0, 7, 185, 9], [0, 1, 5, 1, 0, 8, 65]], "invalid_outputs": 0, "n": 1995, "evaluation_seconds": 10.513338865712285}, "test": {"accuracy": 0.914, "macro_f1": 0.8621187017559139, "per_class_f1": [0.951240376390077, 0.9396735273243435, 0.819672131147541, 0.9080882352941176, 0.8711111111111111, 0.6829268292682927], "confusion_matrix": [[0, 0, 0, 0, 0, 0, 0], [0, 556, 7, 1, 13, 4, 0], [0, 6, 662, 20, 2, 2, 3], [0, 2, 32, 125, 0, 0, 0], [0, 13, 4, 0, 247, 11, 0], [0, 9, 1, 0, 6, 196, 12], [0, 2, 8, 0, 1, 13, 42]], "invalid_outputs": 0, "n": 2000, "evaluation_seconds": 10.382427122443914}}
+`torch_dtype` is deprecated! Use `dtype` instead!
+TRAIN {"step": 1, "epoch": 0.0020058923086566788, "train_loss": 1.0107067429691279, "lr": 4.000000000000001e-06}
+TRAIN {"step": 20, "epoch": 0.04011784617313358, "train_loss": 0.29698673722980257, "lr": 8e-05}
+TRAIN {"step": 40, "epoch": 0.08023569234626717, "train_loss": 0.2842651069164276, "lr": 0.00016}
+TRAIN {"step": 60, "epoch": 0.12035353851940074, "train_loss": 0.26073908617904595, "lr": 0.0001978902953586498}
+TRAIN {"step": 80, "epoch": 0.1604713846925343, "train_loss": 0.26175969040819574, "lr": 0.00019367088607594938}
+TRAIN {"step": 100, "epoch": 0.20058923086566788, "train_loss": 0.11203175661302059, "lr": 0.00018945147679324894}
+TRAIN {"step": 120, "epoch": 0.24070707703880145, "train_loss": 0.17184262587910606, "lr": 0.00018523206751054855}
+TRAIN {"step": 140, "epoch": 0.28082492321193503, "train_loss": 0.1655726392250673, "lr": 0.00018101265822784813}
+TRAIN {"step": 160, "epoch": 0.3209427693850686, "train_loss": 0.05689727096733722, "lr": 0.00017679324894514769}
+TRAIN {"step": 180, "epoch": 0.3610606155582022, "train_loss": 0.08524202412729143, "lr": 0.00017257383966244727}
+TRAIN {"step": 200, "epoch": 0.4011784617313358, "train_loss": 0.05171461635781033, "lr": 0.00016835443037974685}
+TRAIN {"step": 220, "epoch": 0.4412963079044694, "train_loss": 0.18487407808954065, "lr": 0.0001641350210970464}
+TRAIN {"step": 240, "epoch": 0.48141415407760296, "train_loss": 0.046409721740267494, "lr": 0.000159915611814346}
+TRAIN {"step": 260, "epoch": 0.5215320002507365, "train_loss": 0.06424228366705831, "lr": 0.0001556962025316456}
+TRAIN {"step": 280, "epoch": 0.5616498464238701, "train_loss": 0.06320268461514297, "lr": 0.00015147679324894515}
+TRAIN {"step": 300, "epoch": 0.6017676925970037, "train_loss": 0.04180619039515589, "lr": 0.00014725738396624473}
+TRAIN {"step": 320, "epoch": 0.6418855387701372, "train_loss": 0.05293589309855763, "lr": 0.00014303797468354432}
+TRAIN {"step": 340, "epoch": 0.6820033849432708, "train_loss": 0.05360803857808356, "lr": 0.00013881856540084387}
+TRAIN {"step": 360, "epoch": 0.7221212311164045, "train_loss": 0.06110190664502707, "lr": 0.00013459915611814345}
+TRAIN {"step": 380, "epoch": 0.762239077289538, "train_loss": 0.05913793104277416, "lr": 0.00013037974683544306}
+TRAIN {"step": 400, "epoch": 0.8023569234626716, "train_loss": 0.024031440902035683, "lr": 0.00012616033755274262}
+TRAIN {"step": 420, "epoch": 0.8424747696358051, "train_loss": 0.041387520137835636, "lr": 0.0001219409282700422}
+TRAIN {"step": 440, "epoch": 0.8825926158089388, "train_loss": 0.04506770506979222, "lr": 0.00011772151898734178}
+TRAIN {"step": 460, "epoch": 0.9227104619820723, "train_loss": 0.07180535370124537, "lr": 0.00011350210970464135}
+TRAIN {"step": 480, "epoch": 0.9628283081552059, "train_loss": 0.02943600543883738, "lr": 0.00010928270042194093}
+TRAIN {"step": 499, "epoch": 1, "epoch_train_loss": 0.12133310362139528, "validation_loss": 0.03877231973461334, "training_seconds": 744.8003372522071, "peak_allocated_bytes": 5302338560, "peak_reserved_bytes": 12675186688}
+TRAIN {"step": 500, "epoch": 1.0020058923086568, "train_loss": 0.022390605497843864, "lr": 0.00010506329113924052}
+TRAIN {"step": 520, "epoch": 1.0421237384817903, "train_loss": 0.050415947659964766, "lr": 0.00010084388185654009}
+TRAIN {"step": 540, "epoch": 1.082241584654924, "train_loss": 0.010857946289014882, "lr": 9.662447257383967e-05}
+TRAIN {"step": 560, "epoch": 1.1223594308280576, "train_loss": 0.04498812507524669, "lr": 9.240506329113925e-05}
+TRAIN {"step": 580, "epoch": 1.162477277001191, "train_loss": 0.02879542047034257, "lr": 8.818565400843882e-05}
+TRAIN {"step": 600, "epoch": 1.2025951231743246, "train_loss": 0.03594542616004244, "lr": 8.39662447257384e-05}
+TRAIN {"step": 620, "epoch": 1.2427129693474583, "train_loss": 0.021827481541816796, "lr": 7.974683544303798e-05}
+TRAIN {"step": 640, "epoch": 1.2828308155205919, "train_loss": 0.04761362109067185, "lr": 7.552742616033755e-05}
+TRAIN {"step": 660, "epoch": 1.3229486616937254, "train_loss": 0.052999142802575915, "lr": 7.130801687763713e-05}
+TRAIN {"step": 680, "epoch": 1.3630665078668591, "train_loss": 0.0579934957133667, "lr": 6.708860759493672e-05}
+TRAIN {"step": 700, "epoch": 1.4031843540399926, "train_loss": 0.0060022074268834495, "lr": 6.286919831223629e-05}
+TRAIN {"step": 720, "epoch": 1.4433022002131262, "train_loss": 0.0386842884181533, "lr": 5.8649789029535875e-05}
+TRAIN {"step": 740, "epoch": 1.4834200463862597, "train_loss": 0.027074057363757963, "lr": 5.4430379746835444e-05}
+TRAIN {"step": 760, "epoch": 1.5235378925593932, "train_loss": 0.06908512955971831, "lr": 5.021097046413502e-05}
+TRAIN {"step": 780, "epoch": 1.563655738732527, "train_loss": 0.05672624891838141, "lr": 4.59915611814346e-05}
+TRAIN {"step": 800, "epoch": 1.6037735849056605, "train_loss": 0.008037487228310346, "lr": 4.177215189873418e-05}
+TRAIN {"step": 820, "epoch": 1.643891431078794, "train_loss": 0.045231187667882256, "lr": 3.755274261603376e-05}
+TRAIN {"step": 840, "epoch": 1.6840092772519277, "train_loss": 0.017670737720133427, "lr": 3.3333333333333335e-05}
+TRAIN {"step": 860, "epoch": 1.7241271234250612, "train_loss": 0.051288745016790926, "lr": 2.9113924050632914e-05}
+TRAIN {"step": 880, "epoch": 1.7642449695981948, "train_loss": 0.003516763947937671, "lr": 2.4894514767932493e-05}
+TRAIN {"step": 900, "epoch": 1.8043628157713285, "train_loss": 0.08686196823105777, "lr": 2.067510548523207e-05}
+TRAIN {"step": 920, "epoch": 1.8444806619444618, "train_loss": 0.022034702726331196, "lr": 1.6455696202531644e-05}
+TRAIN {"step": 940, "epoch": 1.8845985081175956, "train_loss": 0.03073843817620134, "lr": 1.2236286919831224e-05}
+TRAIN {"step": 960, "epoch": 1.924716354290729, "train_loss": 0.025873590571184952, "lr": 8.016877637130803e-06}
+TRAIN {"step": 980, "epoch": 1.9648342004638626, "train_loss": 0.014618825838641004, "lr": 3.7974683544303802e-06}
+TRAIN {"step": 998, "epoch": 2.0, "train_loss": 0.04165681533704628, "lr": 0.0}
+TRAIN {"step": 998, "epoch": 2, "epoch_train_loss": 0.029394249973108848, "validation_loss": 0.029012409324577864, "training_seconds": 1481.667858605273, "peak_allocated_bytes": 5337302016, "peak_reserved_bytes": 12675186688}
+/tmp/hw4-experiment-0dtioht0/venv/lib/python3.11/site-packages/peft/utils/save_and_load.py:286: UserWarning: Could not find a config file in Qwen/Qwen2.5-1.5B-Instruct - will assume that the vocabulary was not modified.
+  warnings.warn(
+RESULT {"variant": "targets", "model": "Qwen/Qwen2.5-1.5B-Instruct", "model_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306", "seed": 42, "lora": {"r": 8, "lora_alpha": 16, "lora_dropout": 0.05, "target_modules": ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]}, "learning_rate": 0.0002, "micro_batch": 8, "accumulation": 4, "max_length": 256, "trainable_parameters": 9232384, "total_parameters": 1552946688, "parameter_dtypes": {"torch.bfloat16": 338, "torch.float32": 392}, "gpu": "NVIDIA A100 80GB PCIe", "versions": {"torch": "2.6.0+cu124", "transformers": "4.56.1", "peft": "0.17.1", "datasets": "3.6.0", "huggingface-hub": "0.34.4", "accelerate": "1.6.0"}, "optimizer_steps": 998, "epochs": 2, "training_seconds": 1481.667858605273, "peak_allocated_bytes": 5337302016, "peak_reserved_bytes": 12675186688, "final_validation_loss": 0.029012409324577864, "validation": {"accuracy": 0.9428571428571428, "macro_f1": 0.9142675362659304, "per_class_f1": [0.9729241877256317, 0.9646892655367232, 0.8863636363636364, 0.9345454545454546, 0.8829268292682927, 0.8441558441558441], "confusion_matrix": [[0, 0, 0, 0, 0, 0, 0], [0, 539, 1, 0, 6, 3, 1], [0, 1, 683, 18, 0, 0, 0], [0, 0, 21, 156, 0, 0, 0], [0, 8, 2, 1, 257, 6, 0], [0, 9, 1, 0, 13, 181, 8], [0, 1, 6, 0, 0, 8, 65]], "invalid_outputs": 0, "n": 1995, "evaluation_seconds": 14.93878672271967}, "test": {"accuracy": 0.93, "macro_f1": 0.8782972800642525, "per_class_f1": [0.9718189581554227, 0.9493219129193433, 0.821656050955414, 0.9326047358834244, 0.8943820224719101, 0.7], "confusion_matrix": [[0, 0, 0, 0, 0, 0, 0], [0, 569, 0, 0, 9, 3, 0], [0, 2, 665, 26, 2, 0, 0], [0, 1, 29, 129, 0, 0, 0], [0, 10, 3, 0, 256, 6, 0], [0, 6, 0, 0, 7, 199, 12], [0, 2, 9, 0, 0, 13, 42]], "invalid_outputs": 0, "n": 2000, "evaluation_seconds": 14.79206812940538}}

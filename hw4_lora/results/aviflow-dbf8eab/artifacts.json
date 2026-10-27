@@ -1,0 +1,10 @@
+{
+  "run_id": "af2377b4-ae59-4553-b563-9a43c428eb6d",
+  "namespace": "students",
+  "source_commit": "dbf8eab3c056cd4b9d824bb7a8bd2cdfeb25f04a",
+  "results_uri": "s3://linguistics-new/homework/af2377b4-ae59-4553-b563-9a43c428eb6d/experiment/17505a38-ba93-45c0-b814-eda9973c17cc/results",
+  "results_bytes": 1248111,
+  "results_sha256": "5cd80d0f98ca62bd5829a080e109622dc853a0512881efb049159d939b188f5a",
+  "weights_uri": "s3://linguistics-new/homework/af2377b4-ae59-4553-b563-9a43c428eb6d/experiment/17505a38-ba93-45c0-b814-eda9973c17cc/weights",
+  "weights_bytes_reported_by_job": 6337894400
+}

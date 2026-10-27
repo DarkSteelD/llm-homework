@@ -1,0 +1,2 @@
+PASS: split leakage, strict output parser, four one-factor interventions
+PASS: six completion-only masks and EOS on the pinned Qwen tokenizer

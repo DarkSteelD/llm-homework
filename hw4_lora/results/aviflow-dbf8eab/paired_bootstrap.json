@@ -1,0 +1,18 @@
+{
+  "contrast": "Full FT minus baseline LoRA",
+  "comparison_variant": "lora",
+  "samples": 2000,
+  "unit": "test row",
+  "seed": 42,
+  "accuracy_delta": 0.013000000000000012,
+  "macro_f1_delta": 0.021090284831135286,
+  "accuracy_ci95": [
+    0.001987500000000004,
+    0.02400000000000002
+  ],
+  "macro_f1_ci95": [
+    0.0018025496858139287,
+    0.04161398737718013
+  ],
+  "limitation": "Conditional on these single training runs and fixed selection; does not measure seed or selection uncertainty."
+}

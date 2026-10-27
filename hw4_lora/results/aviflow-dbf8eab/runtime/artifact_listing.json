@@ -1,0 +1,47 @@
+{
+  "run_id": "af2377b4-ae59-4553-b563-9a43c428eb6d",
+  "artifacts": [
+    {
+      "execution": "prepare",
+      "name": "cache",
+      "type": "system.Artifact",
+      "uri": "s3://linguistics-new/homework/af2377b4-ae59-4553-b563-9a43c428eb6d/prepare/deac6019-6d91-4857-b3d1-8e94506fca7f/cache",
+      "data": null
+    },
+    {
+      "execution": "experiment",
+      "name": "",
+      "type": "system.Artifact",
+      "uri": "s3://linguistics-new/experiment/f8561448-8ec2-4313-b6e9-0322e688fe1d/prepare/9a0a6309-2fac-4376-ada0-ccfa7b5c15ee/torch_wheel",
+      "data": null
+    },
+    {
+      "execution": "experiment",
+      "name": "cache",
+      "type": "system.Artifact",
+      "uri": "s3://linguistics-new/homework/af2377b4-ae59-4553-b563-9a43c428eb6d/prepare/deac6019-6d91-4857-b3d1-8e94506fca7f/cache",
+      "data": null
+    },
+    {
+      "execution": "experiment",
+      "name": "results",
+      "type": "system.Artifact",
+      "uri": "s3://linguistics-new/homework/af2377b4-ae59-4553-b563-9a43c428eb6d/experiment/17505a38-ba93-45c0-b814-eda9973c17cc/results",
+      "data": null
+    },
+    {
+      "execution": "experiment",
+      "name": "weights",
+      "type": "system.Artifact",
+      "uri": "s3://linguistics-new/homework/af2377b4-ae59-4553-b563-9a43c428eb6d/experiment/17505a38-ba93-45c0-b814-eda9973c17cc/weights",
+      "data": null
+    },
+    {
+      "execution": "validate",
+      "name": "results",
+      "type": "system.Artifact",
+      "uri": "s3://linguistics-new/homework/af2377b4-ae59-4553-b563-9a43c428eb6d/experiment/17505a38-ba93-45c0-b814-eda9973c17cc/results",
+      "data": null
+    }
+  ]
+}
