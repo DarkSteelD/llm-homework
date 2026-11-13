@@ -91,13 +91,14 @@ def make_reward(tokenizer, mode, max_completion_length):
             else:
                 rewards.append(score_calls(None, [], mode))
                 continue
-            request = ChatCompletionRequest.model_validate(
-                {
-                    "model": "Qwen/Qwen3.5-2B",
-                    "messages": [{"role": "user", "content": ""}],
-                    "tools": json.loads(tools),
-                }
-            )
+            request_data = {
+                "model": "Qwen/Qwen3.5-2B",
+                "messages": [{"role": "user", "content": ""}],
+            }
+            tool_definitions = json.loads(tools)
+            if tool_definitions:
+                request_data["tools"] = tool_definitions
+            request = ChatCompletionRequest.model_validate(request_data)
             parser.tools = request.tools
             rewards.append(score_calls(parse_calls(text, parser, request), json.loads(gold), mode))
         return rewards
