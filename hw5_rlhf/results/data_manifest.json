@@ -1,0 +1,93 @@
+{
+  "source": {
+    "dataset": "Team-ACE/ToolACE",
+    "revision": "6bda777c88d21e5a204703c1ee45597a8fa4f734",
+    "split": "train"
+  },
+  "model": "Qwen/Qwen3.5-2B",
+  "model_revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+  "seed": 42,
+  "max_prompt_tokens": 1536,
+  "validation_fraction": 0.1,
+  "source_dialogues": 11300,
+  "target": "first user–assistant turn in each source dialogue",
+  "split_groups": "first user query, casefolded and whitespace-normalized",
+  "excluded": {
+    "empty_user_or_assistant_text": 5,
+    "invalid_tool_schema": 518,
+    "prompt_over_token_limit": 66,
+    "unparseable_call_list": 100
+  },
+  "splits": {
+    "train": {
+      "rows": 9548,
+      "unique_user_queries": 9479,
+      "sha256": "7e976b19c9ee5de4917901eb49ae7f98af51ed05003416ab255b887fd4d42561",
+      "tool_calls_per_target": {
+        "0": 1435,
+        "1": 4553,
+        "2": 1458,
+        "3": 1066,
+        "4": 798,
+        "5": 164,
+        "6": 55,
+        "7": 13,
+        "8": 5,
+        "9": 1
+      },
+      "available_tools_per_prompt": {
+        "0": 212,
+        "1": 2520,
+        "2": 1662,
+        "3": 1509,
+        "4": 1140,
+        "5": 1139,
+        "6": 990,
+        "7": 220,
+        "8": 137,
+        "9": 19
+      },
+      "prompt_tokens": {
+        "min": 21,
+        "median": 648,
+        "p95": 1161,
+        "max": 1530
+      }
+    },
+    "validation": {
+      "rows": 1063,
+      "unique_user_queries": 1053,
+      "sha256": "a398035422e538c226a74376389833fc3ad4e56d9a50ce544ddfc2c660f6d85c",
+      "tool_calls_per_target": {
+        "0": 161,
+        "1": 500,
+        "2": 151,
+        "3": 130,
+        "4": 93,
+        "5": 18,
+        "6": 4,
+        "7": 4,
+        "9": 1,
+        "12": 1
+      },
+      "available_tools_per_prompt": {
+        "0": 36,
+        "1": 258,
+        "2": 204,
+        "3": 151,
+        "4": 126,
+        "5": 110,
+        "6": 129,
+        "7": 17,
+        "8": 29,
+        "9": 3
+      },
+      "prompt_tokens": {
+        "min": 28,
+        "median": 655,
+        "p95": 1145,
+        "max": 1516
+      }
+    }
+  }
+}

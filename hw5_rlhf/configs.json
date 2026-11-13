@@ -1,0 +1,51 @@
+{
+  "model": "Qwen/Qwen3.5-2B",
+  "model_revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+  "lora": {
+    "r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.0,
+    "target_modules": "model\\.language_model\\.layers\\.\\d+\\.(self_attn\\.(q_proj|v_proj|o_proj)|linear_attn\\.(in_proj_qkv|out_proj))",
+    "bias": "none",
+    "task_type": "CAUSAL_LM"
+  },
+  "training": {
+    "seed": 42,
+    "data_seed": 42,
+    "max_steps": 48,
+    "per_device_train_batch_size": 4,
+    "gradient_accumulation_steps": 4,
+    "per_device_eval_batch_size": 8,
+    "num_generations": 4,
+    "num_generations_eval": 2,
+    "max_completion_length": 256,
+    "learning_rate": 0.00005,
+    "lr_scheduler_type": "constant_with_warmup",
+    "warmup_steps": 4,
+    "max_grad_norm": 1.0,
+    "temperature": 0.85,
+    "top_p": 1.0,
+    "top_k": 0,
+    "beta": 0.0,
+    "epsilon": 0.2,
+    "importance_sampling_level": "token",
+    "num_iterations": 1,
+    "mask_truncated_completions": true,
+    "bf16": true,
+    "gradient_checkpointing": true,
+    "gradient_checkpointing_kwargs": {"use_reentrant": false},
+    "disable_dropout": true,
+    "remove_unused_columns": false,
+    "multi_objective_aggregation": "sum_then_normalize",
+    "logging_steps": 1,
+    "eval_strategy": "no",
+    "save_strategy": "no",
+    "report_to": "none"
+  },
+  "validation_examples": 32,
+  "variants": {
+    "grpo_exact": {"loss_type": "grpo", "scale_rewards": "group", "reward": "exact"},
+    "grpo_shaped": {"loss_type": "grpo", "scale_rewards": "group", "reward": "shaped"},
+    "dr_grpo_shaped": {"loss_type": "dr_grpo", "scale_rewards": "none", "reward": "shaped"}
+  }
+}
