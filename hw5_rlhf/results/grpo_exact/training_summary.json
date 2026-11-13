@@ -1,0 +1,39 @@
+{
+  "steps": 48,
+  "trainable_parameters": 4767744,
+  "wall_time_seconds": 840.4755566697568,
+  "train": {
+    "train_runtime": 731.5218,
+    "train_samples_per_second": 1.05,
+    "train_steps_per_second": 0.066,
+    "total_flos": 0.0,
+    "train_loss": -0.0019527333788573742,
+    "epoch": 0.020108923334729786
+  },
+  "validation": {
+    "eval_loss": 0.0,
+    "eval_runtime": 103.7962,
+    "eval_samples_per_second": 0.308,
+    "eval_steps_per_second": 0.039,
+    "eval_num_tokens": 609090.0,
+    "eval_completions/mean_length": 42.265625,
+    "eval_completions/min_length": 26.625,
+    "eval_completions/max_length": 59.125,
+    "eval_completions/clipped_ratio": 0.0,
+    "eval_completions/mean_terminated_length": 42.265625,
+    "eval_completions/min_terminated_length": 26.625,
+    "eval_completions/max_terminated_length": 59.125,
+    "eval_rewards/exact_reward/mean": 0.703125,
+    "eval_rewards/exact_reward/std": 0.46714357659220695,
+    "eval_reward": 0.703125,
+    "eval_reward_std": 0.46714357659220695,
+    "eval_frac_reward_zero_std": 0.96875,
+    "eval_entropy": 0.0090542991674738,
+    "eval_clip_ratio/low_mean": 0.0,
+    "eval_clip_ratio/high_mean": 0.0,
+    "eval_clip_ratio/region_mean": 0.0,
+    "eval_clip_ratio/low_min": 0.0,
+    "eval_clip_ratio/high_max": 0.0,
+    "epoch": 0.020108923334729786
+  }
+}

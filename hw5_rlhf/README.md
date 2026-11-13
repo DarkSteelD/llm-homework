@@ -2,7 +2,14 @@
 
 Исходная модель Qwen3.5-2B и три варианта обучения с подкреплением оцениваются на одном учебном срезе BFCL из 350 примеров. [Условия задания](https://stepik.org/lesson/2663154/step/1?unit=2703098) · [PDF с критериями](https://drive.google.com/file/d/1GCFSSygmlVZvdhiRckeBrAcYDKxhLiHv/view)
 
-Подготовка данных проверена, [манифест ToolACE](results/data_manifest.json) сохранён. Прогоны на GPU продолжаются. После их завершения здесь появятся результаты BFCL и отчёт.
+Лучший результат у GRPO exact. Overall вырос с 68,53% до 72,80% (+4,27 п. п.). [Отчёт с графиками и разбором ошибок](report.pdf)
+
+| Вариант | BFCL Overall |
+| --- | ---: |
+| [Baseline](results/base/metrics.json) | 68,53% |
+| [GRPO exact](results/grpo_exact/metrics.json) | **72,80%** |
+| [GRPO shaped](results/grpo_shaped/metrics.json) | 67,47% |
+| [Dr. GRPO shaped](results/dr_grpo_shaped/metrics.json) | 70,27% |
 
 ## Данные и эксперименты
 
@@ -13,7 +20,7 @@
 
 ## Воспроизведение
 
-Скачайте `Dockerfile`, `evaluate.py` и `bfcl.jsonl` в `source/hw5/`. Команды выполняются из корня репозитория на Linux с Docker и одной CUDA GPU с BF16. [Файлы курса](https://drive.google.com/drive/folders/1Ps26iBLmLtfUhbZ6pLAZ98WA6mH0Yh-K)
+Скачайте `Dockerfile`, `evaluate.py` и `bfcl.jsonl` в `source/hw5/`. Команды выполняются из корня репозитория на Linux с Docker и одной CUDA GPU с BF16. Для каждого повтора укажите новый `run`. [Файлы курса](https://drive.google.com/drive/folders/1Ps26iBLmLtfUhbZ6pLAZ98WA6mH0Yh-K)
 
 ```bash
 docker build -t rlvr-homework source/hw5
@@ -21,13 +28,16 @@ docker run --rm --gpus device=0 --ipc=host \
   -v "$PWD":/repo -v rlvr-hf-cache:/cache -w /repo/source/hw5 \
   rlvr-homework bash -euc '
     hw=/repo/hw5_rlhf
-    out="$hw/results"
+    run="$hw/data/reproduction"
+    mkdir -p "$hw/data"
+    mkdir "$run"
+    out="$run/results"
     export HF_HUB_DISABLE_IMPLICIT_TOKEN=1
-    python3 -u "$hw/prepare.py" --output "$hw/data/prepared" --seed 42 --max-prompt-tokens 1536
+    python3 -u "$hw/prepare.py" --output "$run/prepared" --seed 42 --max-prompt-tokens 1536
     python3 -u evaluate.py Qwen/Qwen3.5-2B --output "$out/base"
     for variant in grpo_exact grpo_shaped dr_grpo_shaped; do
-      model="$hw/data/checkpoints/$variant"
-      python3 -u "$hw/train.py" --data-dir "$hw/data/prepared" --variant "$variant" \
+      model="$run/checkpoints/$variant"
+      python3 -u "$hw/train.py" --data-dir "$run/prepared" --variant "$variant" \
         --output "$out/$variant" --export "$model"
       python3 -u evaluate.py "$model" --output "$out/$variant"
     done
@@ -35,4 +45,6 @@ docker run --rm --gpus device=0 --ipc=host \
   '
 ```
 
-В каталоге `results/<вариант>/` официальный скрипт сохраняет `metrics.json` и `predictions.jsonl`. Обучаемые варианты также сохраняют конфигурацию, кривые в `training.jsonl` и метрики на фиксированной части ToolACE validation в `training_summary.json`. Манифест подготовленных данных с размерами, распределениями и SHA-256 лежит в `data/prepared/manifest.json`.
+В каталоге `results/<вариант>/` лежат `metrics.json` и `predictions.jsonl` официального evaluator. Для каждого RL-варианта также сохранены конфигурация, `training.jsonl` с 48 шагами обучения и `training_summary.json` с метриками на фиксированных 32 запросах ToolACE validation. [Манифест подготовленных данных](results/data_manifest.json)
+
+Все четыре оценки выполнены на одной NVIDIA H100 PCIe 80 GB с vLLM 0.22.0, PyTorch 2.11.0+cu129, Transformers 5.9.0, TRL 1.16.0 и bfcl-eval 2026.3.23. Проверка `verify.py` сверила идентификаторы 1 400 предсказаний с исходным срезом и пересчитала групповые метрики и Overall.

@@ -1,0 +1,41 @@
+{
+  "steps": 48,
+  "trainable_parameters": 4767744,
+  "wall_time_seconds": 398.69509907625616,
+  "train": {
+    "train_runtime": 363.2617,
+    "train_samples_per_second": 2.114,
+    "train_steps_per_second": 0.132,
+    "total_flos": 0.0,
+    "train_loss": -0.016009269980713725,
+    "epoch": 0.020108923334729786
+  },
+  "validation": {
+    "eval_loss": 0.0,
+    "eval_runtime": 29.7969,
+    "eval_samples_per_second": 1.074,
+    "eval_steps_per_second": 0.134,
+    "eval_num_tokens": 610840.0,
+    "eval_completions/mean_length": 38.6875,
+    "eval_completions/min_length": 23.0,
+    "eval_completions/max_length": 57.5,
+    "eval_completions/clipped_ratio": 0.0,
+    "eval_completions/mean_terminated_length": 38.6875,
+    "eval_completions/min_terminated_length": 23.0,
+    "eval_completions/max_terminated_length": 57.5,
+    "eval_rewards/shaped_reward/mean": 0.7918526753783226,
+    "eval_rewards/shaped_reward/std": 0.3618338219821453,
+    "eval_rewards/exact_reward/mean": 0.75,
+    "eval_rewards/exact_reward/std": 0.4139978513121605,
+    "eval_reward": 0.7918526753783226,
+    "eval_reward_std": 0.3618338219821453,
+    "eval_frac_reward_zero_std": 0.875,
+    "eval_entropy": 0.046939569772803225,
+    "eval_clip_ratio/low_mean": 0.0,
+    "eval_clip_ratio/high_mean": 0.0,
+    "eval_clip_ratio/region_mean": 0.0,
+    "eval_clip_ratio/low_min": 0.0,
+    "eval_clip_ratio/high_max": 0.0,
+    "epoch": 0.020108923334729786
+  }
+}
