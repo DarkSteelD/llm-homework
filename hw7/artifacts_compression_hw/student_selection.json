@@ -1,0 +1,10 @@
+{
+  "rule": "Maximum dev Quality; ties follow configuration order",
+  "winner": "sft_full_lr3e5",
+  "student_quality": 0.6315059726962458,
+  "teacher_quality": 0.5860953976274166,
+  "baseline_quality": 0.17725653206650832,
+  "teacher_quality_retained": 1.07747983562515,
+  "target_met": true,
+  "beats_baseline": true
+}

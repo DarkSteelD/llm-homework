@@ -1,0 +1,26 @@
+default_stage:
+  default_modifiers:
+    GPTQModifier:
+      config_groups:
+        weights:
+          targets: [Linear]
+          weights:
+            num_bits: 4
+            type: int
+            symmetric: true
+            group_size: 128
+            strategy: group
+            block_structure: null
+            dynamic: false
+            actorder: static
+            observer: minmax
+            observer_kwargs: {}
+          input_activations: null
+          output_activations: null
+          format: null
+      targets: [Linear]
+      ignore: [lm_head]
+      block_size: 128
+      dampening_frac: 0.01
+      actorder: static
+      offload_hessians: false
